@@ -1,0 +1,1 @@
+{"label":"r11-one-workstation-b","box":"workstation-b","workload":"gamesim","n":144,"p":16,"t0":1794764442.625,"t1":1794764481.097,"makespan_s":38.472,"exit":0,"units":144,"digest":"cb1ef4a501c24f0c","busy_cpu_s":610.47,"own_cpu_s":599.15,"foreign_cpu_s":11.32,"load1_before":5.44}

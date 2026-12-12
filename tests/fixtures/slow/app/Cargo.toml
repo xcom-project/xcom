@@ -1,0 +1,10 @@
+[package]
+name = "app"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+spin1 = { path = "../spin1" }
+spin2 = { path = "../spin2" }
+spin3 = { path = "../spin3" }
+spin4 = { path = "../spin4" }

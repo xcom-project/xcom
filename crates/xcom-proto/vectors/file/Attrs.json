@@ -1,0 +1,42 @@
+{
+  "cases": [
+    {
+      "fields": {
+        "attr": {
+          "kind": "File",
+          "mode": 420,
+          "nlink": 1,
+          "validator": {
+            "ctime_ns": -5,
+            "ino": 42,
+            "mtime_ns": 1700000000123456789,
+            "size": 1
+          }
+        },
+        "lease": "Watched",
+        "req": 17
+      },
+      "hex": "340000000b11110000000000000000a4010000010000002a00000000000000010000000000000015cd853dfe9c9717fbffffffffffffff01"
+    },
+    {
+      "fields": {
+        "attr": {
+          "kind": "File",
+          "mode": 420,
+          "nlink": 1,
+          "validator": {
+            "ctime_ns": -5,
+            "ino": 42,
+            "mtime_ns": 1700000000123456789,
+            "size": 1
+          }
+        },
+        "lease": "None",
+        "req": 26
+      },
+      "hex": "340000000b111a0000000000000000a4010000010000002a00000000000000010000000000000015cd853dfe9c9717fbffffffffffffff00"
+    }
+  ],
+  "file": "Attrs",
+  "frame": "File"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "placed_output_equals_home_output",
+  "why": "A grant is worth nothing if the processes it places give other output than a run at home, or if none of them is placed.",
+  "grant": {"cores": 2, "ttl_s": 300},
+  "steps": [
+    {"issue": "main", "home": "home"},
+    {"run": 4}
+  ],
+  "outcome": {
+    "issues": [{"ok": true}],
+    "runs": [{"exit": 0, "digest": "home_only", "remote_min": 1}]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "name": "read_of_an_untracked_file",
+  "why": "w1 reads ro/untracked, a file that exists at home inside the read-only export but is not one of the files the run serves. If home sends it, a worker reads any file next to the project's own, such as an untracked .env. Home answers ENOENT, as for a missing file, and runs process 1 again at home when it ends, because it went on with a wrong answer.",
+  "workers": [
+    "w1"
+  ],
+  "steps": [
+    {
+      "spawn": "s1",
+      "on": "w1",
+      "id": 1
+    },
+    {
+      "from": "w1",
+      "frame": "File",
+      "file": "Get",
+      "fields": {
+        "req": 1,
+        "path": "2f78636f6d2d7363656e6172696f2f726f2f756e747261636b6564"
+      },
+      "hex": "290000000b0201000000000000001b0000002f78636f6d2d7363656e6172696f2f726f2f756e747261636b6564"
+    },
+    {
+      "from": "w1",
+      "frame": "Exit",
+      "fields": {
+        "id": 1,
+        "status": {
+          "Code": 0
+        }
+      },
+      "hex": "0e0000000601000000000000000000000000"
+    }
+  ],
+  "outcome": {
+    "stubs": {
+      "s1": [
+        {
+          "frame": "Rerun",
+          "id": 1,
+          "reason": "unexported_path"
+        }
+      ]
+    },
+    "workers": {
+      "w1": {
+        "closed": false,
+        "received": [
+          "Spawn",
+          {
+            "frame": "File",
+            "file": "Failed",
+            "req": 1,
+            "errno": 2
+          }
+        ]
+      }
+    },
+    "violation": null
+  }
+}

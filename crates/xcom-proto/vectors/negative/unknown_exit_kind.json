@@ -1,0 +1,7 @@
+{
+  "hex": "0e0000000601000000000000000200000000",
+  "name": "unknown_exit_kind",
+  "outcome": "reject",
+  "reason": "unknown_enum_code",
+  "why": "`Exit.status` kind is 2. Only 0 and 1 are assigned."
+}

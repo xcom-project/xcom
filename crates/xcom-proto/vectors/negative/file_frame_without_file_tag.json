@@ -1,0 +1,7 @@
+{
+  "hex": "010000000b",
+  "name": "file_frame_without_file_tag",
+  "outcome": "reject",
+  "reason": "truncated_field",
+  "why": "A `File` frame whose `len` is 1: the tag is there and the file tag is not."
+}

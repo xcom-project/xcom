@@ -1,0 +1,93 @@
+{
+  "name": "placement_from_a_worker",
+  "why": "w1 sends Placement, which only the broker sends.",
+  "workers": [
+    "w1",
+    "w2"
+  ],
+  "steps": [
+    {
+      "spawn": "s1",
+      "on": "w1",
+      "id": 1
+    },
+    {
+      "spawn": "s2",
+      "on": "w1",
+      "id": 2
+    },
+    {
+      "spawn": "s3",
+      "on": "w2",
+      "id": 3
+    },
+    {
+      "from": "w1",
+      "frame": "Placement",
+      "fields": {
+        "id": 3,
+        "place": "Home",
+        "reason": "forged",
+        "jobserver": ""
+      },
+      "hex": "180000000a03000000000000000006000000666f7267656400000000"
+    },
+    {
+      "from": "w2",
+      "frame": "Exit",
+      "fields": {
+        "id": 3,
+        "status": {
+          "Code": 0
+        }
+      },
+      "hex": "0e0000000603000000000000000000000000"
+    }
+  ],
+  "outcome": {
+    "stubs": {
+      "s1": [
+        {
+          "frame": "Rerun",
+          "id": 1
+        }
+      ],
+      "s2": [
+        {
+          "frame": "Rerun",
+          "id": 2
+        }
+      ],
+      "s3": [
+        {
+          "frame": "Exit",
+          "id": 3,
+          "status": {
+            "Code": 0
+          }
+        }
+      ]
+    },
+    "workers": {
+      "w1": {
+        "closed": true,
+        "received": [
+          "Spawn",
+          "Spawn"
+        ]
+      },
+      "w2": {
+        "closed": false,
+        "received": [
+          "Spawn"
+        ]
+      }
+    },
+    "violation": {
+      "worker": "w1",
+      "kind": "wrong_direction",
+      "frame": "Placement",
+      "id": 3
+    }
+  }
+}

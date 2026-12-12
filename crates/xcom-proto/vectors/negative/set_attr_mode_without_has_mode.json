@@ -1,0 +1,15 @@
+{
+  "fields": {
+    "atime": "Keep",
+    "mode": null,
+    "mtime": "Keep",
+    "path": "2f61",
+    "req": 14
+  },
+  "file": "SetAttr",
+  "frame": "File",
+  "hex": "270000000b0f0e00000000000000020000002f6100a4010000000000000000000000000000000000000000",
+  "name": "set_attr_mode_without_has_mode",
+  "outcome": "accept",
+  "why": "`has_mode` is 0 and `mode` is 0o644. The receiver ignores `mode` and reads no mode change. A sender writes 0."
+}

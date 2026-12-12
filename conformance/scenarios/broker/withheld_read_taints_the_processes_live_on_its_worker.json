@@ -1,0 +1,164 @@
+{
+  "name": "withheld_read_taints_the_processes_live_on_its_worker",
+  "why": "Processes 1 and 2 run on w1 and process 3 on w2. w1 reads ro/untracked, which home withholds; read frames name no process, so home cannot tell which of 1 and 2 asked, and both may have gone on with a wrong answer. Both run again at home when they end, however they end, and output of theirs after the read never reaches a stub. Process 4 starts on w1 after the read and process 3 runs on another worker, so both keep their real ends.",
+  "workers": [
+    "w1",
+    "w2"
+  ],
+  "steps": [
+    {
+      "spawn": "s1",
+      "on": "w1",
+      "id": 1
+    },
+    {
+      "spawn": "s2",
+      "on": "w1",
+      "id": 2
+    },
+    {
+      "spawn": "s3",
+      "on": "w2",
+      "id": 3
+    },
+    {
+      "from": "w1",
+      "frame": "Stdout",
+      "fields": {
+        "id": 1,
+        "bytes": "6265666f72650a"
+      },
+      "hex": "14000000040100000000000000070000006265666f72650a"
+    },
+    {
+      "from": "w1",
+      "frame": "File",
+      "file": "Get",
+      "fields": {
+        "req": 1,
+        "path": "2f78636f6d2d7363656e6172696f2f726f2f756e747261636b6564"
+      },
+      "hex": "290000000b0201000000000000001b0000002f78636f6d2d7363656e6172696f2f726f2f756e747261636b6564"
+    },
+    {
+      "from": "w1",
+      "frame": "Stdout",
+      "fields": {
+        "id": 2,
+        "bytes": "61667465720a"
+      },
+      "hex": "130000000402000000000000000600000061667465720a"
+    },
+    {
+      "spawn": "s4",
+      "on": "w1",
+      "id": 4
+    },
+    {
+      "from": "w1",
+      "frame": "Exit",
+      "fields": {
+        "id": 4,
+        "status": {
+          "Code": 0
+        }
+      },
+      "hex": "0e0000000604000000000000000000000000"
+    },
+    {
+      "from": "w1",
+      "frame": "Exit",
+      "fields": {
+        "id": 1,
+        "status": {
+          "Code": 0
+        }
+      },
+      "hex": "0e0000000601000000000000000000000000"
+    },
+    {
+      "from": "w1",
+      "frame": "Error",
+      "fields": {
+        "id": 2,
+        "message": "cannot read the output pipe"
+      },
+      "hex": "280000000902000000000000001b00000063616e6e6f74207265616420746865206f75747075742070697065"
+    },
+    {
+      "from": "w2",
+      "frame": "Exit",
+      "fields": {
+        "id": 3,
+        "status": {
+          "Code": 0
+        }
+      },
+      "hex": "0e0000000603000000000000000000000000"
+    }
+  ],
+  "outcome": {
+    "stubs": {
+      "s1": [
+        {
+          "frame": "Stdout",
+          "id": 1,
+          "bytes": "6265666f72650a"
+        },
+        {
+          "frame": "Rerun",
+          "id": 1,
+          "reason": "unexported_path"
+        }
+      ],
+      "s2": [
+        {
+          "frame": "Rerun",
+          "id": 2,
+          "reason": "unexported_path"
+        }
+      ],
+      "s3": [
+        {
+          "frame": "Exit",
+          "id": 3,
+          "status": {
+            "Code": 0
+          }
+        }
+      ],
+      "s4": [
+        {
+          "frame": "Exit",
+          "id": 4,
+          "status": {
+            "Code": 0
+          }
+        }
+      ]
+    },
+    "workers": {
+      "w1": {
+        "closed": false,
+        "received": [
+          "Spawn",
+          "Spawn",
+          {
+            "frame": "File",
+            "file": "Failed",
+            "req": 1,
+            "errno": 2
+          },
+          "Spawn"
+        ]
+      },
+      "w2": {
+        "closed": false,
+        "received": [
+          "Spawn"
+        ]
+      }
+    },
+    "violation": null
+  }
+}

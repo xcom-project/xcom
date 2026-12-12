@@ -1,0 +1,19 @@
+[workspace]
+members = ["cargo:."]
+
+# Config for cargo-dist (the `dist` tool). Regenerate .github/workflows/release.yml
+# with `dist generate` after any change here.
+[dist]
+cargo-dist-version = "0.34.0"
+ci = "github"
+installers = ["shell"]
+targets = ["x86_64-unknown-linux-musl", "aarch64-unknown-linux-musl", "aarch64-apple-darwin"]
+install-path = "CARGO_HOME"
+install-updater = false
+hosting = "github"
+checksum = "sha256"
+pr-run-mode = "plan"
+# release.yml is edited by hand: actions are pinned by commit SHA and the
+# token is read-only except in the host job. dist would regenerate it and
+# fail its check without this.
+allow-dirty = ["ci"]

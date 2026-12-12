@@ -1,0 +1,1 @@
+{"label":"r7-pool2","box":"workstation-a","workload":"sweep","n":144,"p":28,"t0":1794753768.418,"t1":1794753785.417,"makespan_s":16.999,"exit":0,"units":144,"digest":"a0eddfe0d71a8571","busy_cpu_s":193.34,"own_cpu_s":140.06,"foreign_cpu_s":53.28,"load1_before":6.80}

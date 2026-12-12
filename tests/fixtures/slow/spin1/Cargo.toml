@@ -1,0 +1,4 @@
+[package]
+name = "spin1"
+version.workspace = true
+edition.workspace = true

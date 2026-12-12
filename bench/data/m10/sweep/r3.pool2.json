@@ -1,0 +1,1 @@
+{"label":"r3-pool2","box":"workstation-a","workload":"sweep","n":144,"p":28,"t0":1794761236.082,"t1":1794761251.448,"makespan_s":15.365,"exit":0,"units":144,"digest":"a0eddfe0d71a8571","busy_cpu_s":160.16,"own_cpu_s":156.73,"foreign_cpu_s":3.43,"load1_before":2.19}

@@ -1,0 +1,42 @@
+{
+  "cases": [
+    {
+      "fields": {
+        "dir": "2f686f6d652f752f70",
+        "name": "",
+        "now": "Unknown"
+      },
+      "hex": "140000000b07090000002f686f6d652f752f700000000000"
+    },
+    {
+      "fields": {
+        "dir": "2f686f6d652f752f70",
+        "name": "61",
+        "now": {
+          "Is": {
+            "kind": "File",
+            "mode": 420,
+            "nlink": 1,
+            "validator": {
+              "ctime_ns": -5,
+              "ino": 42,
+              "mtime_ns": 1700000000123456789,
+              "size": 9
+            }
+          }
+        }
+      },
+      "hex": "3e0000000b07090000002f686f6d652f752f7001000000610200a4010000010000002a00000000000000090000000000000015cd853dfe9c9717fbffffffffffffff"
+    },
+    {
+      "fields": {
+        "dir": "2f686f6d652f752f70",
+        "name": "62",
+        "now": "Gone"
+      },
+      "hex": "150000000b07090000002f686f6d652f752f70010000006201"
+    }
+  ],
+  "file": "Invalidate",
+  "frame": "File"
+}

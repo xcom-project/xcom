@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="urn:x-series:pictures" data-frame="step" data-step="4"
+     data-title="Step 4: the output comes back"
+     data-alt="The workstation's program has finished. Its output moves back to the laptop, which shows the result as if the program had run there.">
+  <use href="#machine" x="16" y="96" width="80" height="120"/>
+  <use href="#process" x="24" y="104" width="64" height="48"/>
+  <use href="#arrow" x="112" y="136" width="64" height="16" data-motion="the output returns home"/>
+  <use href="#laptop" x="176" y="112" width="128" height="88"/>
+  <use href="#page" x="224" y="121" width="32" height="42"/>
+  <use href="#text-lines" x="230" y="131" width="20" height="16"/>
+  <x:label x="56" y="248">worker</x:label>
+  <x:label x="240" y="248">home</x:label>
+</svg>

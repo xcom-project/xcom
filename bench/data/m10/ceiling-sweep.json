@@ -1,0 +1,103 @@
+{
+ "workload": "sweep",
+ "idle_rates_cores": {
+  "workstation-a": 1.1035,
+  "workstation-b": 0.28733333333333333,
+  "laptop-d": 0.16083333333333333
+ },
+ "rounds": [],
+ "stats": null,
+ "ceilings": {
+  "units": 144,
+  "per_box": {
+   "workstation-a": {
+    "slots": 12,
+    "unit_s": {
+     "min": 2.4285,
+     "median": 3.1298,
+     "p90": 3.3947,
+     "max": 3.7873,
+     "mean": 3.1145034722222222
+    },
+    "replay_one_box_s": 38.250400000000006,
+    "gate_run": {
+     "repeat": 2,
+     "makespan_s": 38.391,
+     "foreign_excess_share": -0.0037
+    }
+   },
+   "workstation-b": {
+    "slots": 16,
+    "unit_s": {
+     "min": 2.3979,
+     "median": 2.4537,
+     "p90": 2.5345,
+     "max": 2.8054,
+     "mean": 2.47728125
+    },
+    "replay_one_box_s": 22.4423,
+    "gate_run": {
+     "repeat": 1,
+     "makespan_s": 22.501,
+     "foreign_excess_share": 0.0012
+    }
+   },
+   "laptop-d": {
+    "slots": 8,
+    "unit_s": {
+     "min": 5.2554,
+     "median": 5.8431,
+     "p90": 6.0519,
+     "max": 6.5978,
+     "mean": 5.851791666666667
+    },
+    "replay_one_box_s": 105.86459999999998,
+    "gate_run": {
+     "repeat": 3,
+     "makespan_s": 106.274,
+     "foreign_excess_share": -0.0148
+    }
+   }
+  },
+  "best_one_box": "workstation-b",
+  "pools": {
+   "pool2": {
+    "boxes": [
+     "workstation-a",
+     "workstation-b"
+    ],
+    "finish": {
+     "pool_s": 14.799199999999999,
+     "best_one_box_s": 22.4423,
+     "ceiling": 0.6594333022907634
+    },
+    "free": {
+     "pool_s": 15.2959,
+     "best_one_box_s": 22.4423,
+     "ceiling": 0.6815656149325158
+    },
+    "ceiling": 0.6594333022907634,
+    "above_go_line": false
+   },
+   "pool3": {
+    "boxes": [
+     "workstation-a",
+     "workstation-b",
+     "laptop-d"
+    ],
+    "finish": {
+     "pool_s": 12.5339,
+     "best_one_box_s": 22.4423,
+     "ceiling": 0.5584944502123222
+    },
+    "free": {
+     "pool_s": 12.9735,
+     "best_one_box_s": 22.4423,
+     "ceiling": 0.5780824603538853
+    },
+    "ceiling": 0.5584944502123222,
+    "above_go_line": false
+   }
+  }
+ }
+}

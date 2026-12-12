@@ -1,0 +1,17 @@
+{
+  "name": "another_grants_home_is_refused",
+  "why": "A grant is for one home. If grant A workers admit the home of grant B, a holder of one grant can use the cores of every other grant on the box.",
+  "grant": {"cores": 2, "ttl_s": 300},
+  "steps": [
+    {"issue": "A", "home": "home"},
+    {"issue": "B", "home": "other_home"},
+    {"connect": "home", "to": "A"},
+    {"connect": "other_home", "to": "A"},
+    {"connect": "other_home", "to": "B"},
+    {"connect": "home", "to": "B"}
+  ],
+  "outcome": {
+    "issues": [{"ok": true}, {"ok": true, "distinct_grant_from": 0}],
+    "connects": ["accepted", "access_denied", "accepted", "access_denied"]
+  }
+}

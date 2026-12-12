@@ -1,0 +1,137 @@
+{
+  "name": "read_after_the_last_process_ended",
+  "why": "w1's processes 1 and 2 have exited, and process 3 still runs on w2. w1 then reads a file and a listing. If home answers, a worker keeps reading the exports after its work is done.",
+  "workers": [
+    "w1",
+    "w2"
+  ],
+  "steps": [
+    {
+      "spawn": "s1",
+      "on": "w1",
+      "id": 1
+    },
+    {
+      "spawn": "s2",
+      "on": "w1",
+      "id": 2
+    },
+    {
+      "spawn": "s3",
+      "on": "w2",
+      "id": 3
+    },
+    {
+      "from": "w1",
+      "frame": "Exit",
+      "fields": {
+        "id": 1,
+        "status": {
+          "Code": 0
+        }
+      },
+      "hex": "0e0000000601000000000000000000000000"
+    },
+    {
+      "from": "w1",
+      "frame": "Exit",
+      "fields": {
+        "id": 2,
+        "status": {
+          "Code": 0
+        }
+      },
+      "hex": "0e0000000602000000000000000000000000"
+    },
+    {
+      "from": "w1",
+      "frame": "File",
+      "file": "Get",
+      "fields": {
+        "req": 1,
+        "path": "2f78636f6d2d7363656e6172696f2f772f66"
+      },
+      "hex": "200000000b020100000000000000120000002f78636f6d2d7363656e6172696f2f772f66"
+    },
+    {
+      "from": "w1",
+      "frame": "File",
+      "file": "Dir",
+      "fields": {
+        "req": 2,
+        "path": "2f78636f6d2d7363656e6172696f2f77"
+      },
+      "hex": "1e0000000b010200000000000000100000002f78636f6d2d7363656e6172696f2f77"
+    },
+    {
+      "from": "w2",
+      "frame": "Exit",
+      "fields": {
+        "id": 3,
+        "status": {
+          "Code": 0
+        }
+      },
+      "hex": "0e0000000603000000000000000000000000"
+    }
+  ],
+  "outcome": {
+    "stubs": {
+      "s1": [
+        {
+          "frame": "Exit",
+          "id": 1,
+          "status": {
+            "Code": 0
+          }
+        }
+      ],
+      "s2": [
+        {
+          "frame": "Exit",
+          "id": 2,
+          "status": {
+            "Code": 0
+          }
+        }
+      ],
+      "s3": [
+        {
+          "frame": "Exit",
+          "id": 3,
+          "status": {
+            "Code": 0
+          }
+        }
+      ]
+    },
+    "workers": {
+      "w1": {
+        "closed": false,
+        "received": [
+          "Spawn",
+          "Spawn",
+          {
+            "frame": "File",
+            "file": "Failed",
+            "req": 1,
+            "errno": 13
+          },
+          {
+            "frame": "File",
+            "file": "Failed",
+            "req": 2,
+            "errno": 13
+          }
+        ]
+      },
+      "w2": {
+        "closed": false,
+        "received": [
+          "Spawn"
+        ]
+      }
+    },
+    "violation": null
+  }
+}

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="pic-xcom-flow-2-t pic-xcom-flow-2-d" class="picture"><title id="pic-xcom-flow-2-t">Step 2: run a command</title><desc id="pic-xcom-flow-2-d">The home machine asks a workstation to start a program.</desc><style>:root {
+  --pic-line: 2px;
+  --pic-detail: 1.25px;
+  --pic-text: 2.5px;
+  --pic-heading: 4px;
+  --pic-thread: 3px;
+  --pic-thread-quiet: 1.5px;
+  --pic-arrow: 2.5px;
+  --text-default: #23201b;
+  --text-muted: #605c55;
+  --bg-canvas: #fdfaf5;
+  --bg-subtle: #f7f4ef;
+  --border-control: #807b73;
+  --accent-thread: #046571;
+  --accent-interactive-hover: #c3eef5;
+  --accent-text: #016571;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text-default: #f0ece7;
+    --text-muted: #bfbab2;
+    --bg-canvas: #191714;
+    --bg-subtle: #1f1d1a;
+    --border-control: #807b73;
+    --accent-thread: #63ccdd;
+    --accent-interactive-hover: #023239;
+    --accent-text: #63ccdd;
+  }
+}
+.p-line, .p-paper, .p-detail, .p-dotted, .p-outline, .p-text, .p-head, .p-region, .p-thread, .p-thread-quiet,
+.p-chip, .p-chip-text, .p-arrow { vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.p-ground { fill: var(--bg-subtle); }
+.p-line { fill: none; stroke: var(--text-default); stroke-width: var(--pic-line); }
+.p-paper { fill: var(--bg-canvas); }
+.p-detail { fill: none; stroke: var(--border-control); stroke-width: var(--pic-detail); }
+.p-dotted { fill: none; stroke: var(--border-control); stroke-width: var(--pic-detail); stroke-dasharray: 2 5; }
+.p-outline { fill: none; stroke: var(--border-control); stroke-width: var(--pic-detail); stroke-dasharray: 4 4; }
+.p-text { fill: none; stroke: var(--text-muted); stroke-width: var(--pic-text); }
+.p-head { fill: none; stroke: var(--text-default); stroke-width: var(--pic-heading); }
+.p-region { fill: var(--accent-interactive-hover); stroke: var(--accent-thread); stroke-width: var(--pic-detail); }
+.p-thread { fill: none; stroke: var(--accent-thread); stroke-width: var(--pic-thread); }
+.p-thread-quiet { fill: none; stroke: var(--border-control); stroke-width: var(--pic-thread-quiet); }
+.p-knot { fill: var(--accent-thread); }
+.p-knot-quiet { fill: var(--border-control); }
+.p-chip { fill: var(--accent-interactive-hover); stroke: none; }
+.p-chip-text { fill: none; stroke: var(--accent-text); stroke-width: var(--pic-text); }
+.p-arrow { fill: none; stroke: var(--text-default); stroke-width: var(--pic-arrow); }
+.p-label { font-family: "Source Sans 3", system-ui, sans-serif; font-weight: 500; fill: var(--text-muted); }
+.p-step { font-family: "Source Sans 3", system-ui, sans-serif; font-weight: 600; fill: var(--text-default); font-variant-numeric: lining-nums; }
+</style><defs><symbol id="xcom-flow-2-arrow" viewBox="0 0 48 16"><path class="p-arrow" d="M3 8H43" /><path class="p-arrow" d="M35 2L44 8L35 14" /></symbol><symbol id="xcom-flow-2-laptop" viewBox="0 0 128 88"><rect class="p-paper p-line" x="13" y="1" width="102" height="72" rx="6" /><rect class="p-detail" x="21" y="9" width="86" height="56" rx="2" /><path class="p-paper p-line" d="M1 79H127L121 87H7Z" /></symbol><symbol id="xcom-flow-2-machine" viewBox="0 0 80 120"><rect class="p-paper p-line" x="1" y="1" width="78" height="118" rx="6" /><rect class="p-detail" x="8" y="8" width="64" height="48" rx="2" /><path class="p-detail" d="M16 72H64M16 80H64M16 88H64" /><circle class="p-detail" cx="40" cy="106" r="6" /></symbol><symbol id="xcom-flow-2-process" viewBox="0 0 64 48"><rect class="p-paper p-line" x="1" y="1" width="62" height="46" rx="2" /><path class="p-detail" d="M1 13H63" /><path class="p-paper p-line" d="M25 21L25 41L43 31Z" /></symbol></defs><rect class="p-ground" width="320" height="320" rx="10" /><use href="#xcom-flow-2-laptop" x="16" y="112" width="128" height="88" /><use href="#xcom-flow-2-process" x="37" y="121" width="64" height="48" /><rect class="p-region" x="228" y="108" width="72" height="56" rx="3" /><use href="#xcom-flow-2-machine" x="224" y="96" width="80" height="120" /><use href="#xcom-flow-2-process" x="232" y="104" width="64" height="48" /><use href="#xcom-flow-2-arrow" x="152" y="80" width="48" height="16" /><text class="p-label" x="80" y="248" font-size="20" text-anchor="middle">home</text><text class="p-label" x="264" y="248" font-size="20" text-anchor="middle">worker</text><text class="p-step" x="16" y="43" font-size="36">2</text><g class="p-wipe" style="--i:0;transform-origin:0% 50%"><path class="p-thread" d="M104 145C152 145 192 128 232 128" /><circle class="p-knot" cx="104" cy="145" r="5" /><circle class="p-knot" cx="232" cy="128" r="5" /></g></svg>

@@ -1,0 +1,24 @@
+--- 2026-11-17 00:41:07 local time, rounds stop 03:10
+Round time = 45 s overhead + 3 s per worker + slowest one-box arm (the one-box arms run side by side) + each pool arm + 10 s between phases.
+One-box and pool times are the gate's replayed makespans (derived), pool x 1.05 + 3 s; workstation-c has no gate yet, so its row assumes workstation-a's per-unit times on 32 slots.
+
+group load   series          slowest    pools    round
+g23   sweep  pool2+pool3        106s      36s     223s
+g23   gamesim   pool2+pool3        164s      59s     303s
+g4    sweep  pool4              200s      17s     292s  (workstation-c assumed)
+g4    gamesim   pool4              310s      24s     408s  (workstation-c assumed)
+
+One pass (every group and workload once): 1226 s = 20.4 min.
+Budget for rounds: 130 min, so 5.5 passes at the safety factor 1.15; 9 valid rounds each are not within reach: the scheduler levels the counts instead.
+--- 2026-11-17 01:05:12 local time, rounds stop 03:10
+Round time = 45 s overhead + 3 s per worker + slowest one-box arm (the one-box arms run side by side) + each pool arm + 10 s between phases.
+One-box and pool times are the gate's replayed makespans (derived), pool x 1.05 + 3 s; workstation-c has no gate yet, so its row assumes workstation-a's per-unit times on 32 slots.
+
+group load   series          slowest    pools    round
+g23   sweep  pool2               38s      19s     125s
+g23   gamesim   pool2               50s      28s     146s
+g4    sweep  pool3h              64s      15s     151s
+g4    gamesim   pool3h              84s      18s     173s
+
+One pass (every group and workload once): 595 s = 9.9 min.
+Budget for rounds: 125 min, so 11.0 passes at the safety factor 1.15; 9 valid rounds each are within reach.

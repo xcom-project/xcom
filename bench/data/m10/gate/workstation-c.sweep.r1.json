@@ -1,0 +1,1 @@
+{"label":"gate-sweep-r1","box":"workstation-c","workload":"sweep","n":144,"p":32,"t0":1794848623.188,"t1":1794848637.561,"makespan_s":14.373,"exit":0,"units":144,"digest":"a0eddfe0d71a8571","busy_cpu_s":419.60,"own_cpu_s":418.21,"foreign_cpu_s":1.39,"load1_before":1.17}

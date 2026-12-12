@@ -1,0 +1,23 @@
+{
+  "cases": [
+    {
+      "fields": {
+        "id": 3,
+        "jobserver": "",
+        "place": "Remote",
+        "reason": "eligible"
+      },
+      "hex": "1a0000000a03000000000000000108000000656c696769626c6500000000"
+    },
+    {
+      "fields": {
+        "id": 3,
+        "jobserver": "-j --jobserver-auth=fifo:/run/x",
+        "place": "Home",
+        "reason": "crate_type_bin"
+      },
+      "hex": "3f0000000a0300000000000000000e00000063726174655f747970655f62696e1f0000002d6a202d2d6a6f627365727665722d617574683d6669666f3a2f72756e2f78"
+    }
+  ],
+  "frame": "Placement"
+}

@@ -1,0 +1,1 @@
+{"label":"w-g23-gamesim-r8-pool2","box":"workstation-a","workload":"gamesim","n":144,"p":28,"t0":1794851843.490,"t1":1794851865.571,"makespan_s":22.080,"exit":0,"units":144,"digest":"cb1ef4a501c24f0c","busy_cpu_s":222.35,"own_cpu_s":217.87,"foreign_cpu_s":4.48,"load1_before":6.47}

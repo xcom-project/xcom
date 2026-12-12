@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="urn:x-series:pictures" data-frame="step" data-step="2"
+     data-title="Step 2: run a command"
+     data-alt="The home machine asks a workstation to start a program.">
+  <use href="#laptop" x="16" y="112" width="128" height="88"/>
+  <use href="#process" x="37" y="121" width="64" height="48"/>
+  <x:box x="228" y="108" w="72" h="56" radius="region" fill="region" edge="region"/>
+  <use href="#machine" x="224" y="96" width="80" height="120"/>
+  <use href="#process" x="232" y="104" width="64" height="48"/>
+  <use href="#arrow" x="152" y="80" width="48" height="16" data-motion="the program starts on the workstation"/>
+  <x:thread d="M104 145C152 145 192 128 232 128" knots="both"/>
+  <x:label x="80" y="248">home</x:label>
+  <x:label x="264" y="248">worker</x:label>
+</svg>

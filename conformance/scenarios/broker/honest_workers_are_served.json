@@ -1,0 +1,184 @@
+{
+  "name": "honest_workers_are_served",
+  "why": "Control: two workers speak only of their own processes, and every frame reaches its stub. A check that refuses honest frames fails here.",
+  "workers": [
+    "w1",
+    "w2"
+  ],
+  "steps": [
+    {
+      "spawn": "s1",
+      "on": "w1",
+      "id": 1
+    },
+    {
+      "spawn": "s2",
+      "on": "w2",
+      "id": 2
+    },
+    {
+      "from": "w1",
+      "frame": "Started",
+      "fields": {
+        "id": 1,
+        "queued_us": 5,
+        "start_us": 40
+      },
+      "hex": "1900000003010000000000000005000000000000002800000000000000"
+    },
+    {
+      "from": "w2",
+      "frame": "Started",
+      "fields": {
+        "id": 2,
+        "queued_us": 0,
+        "start_us": 30
+      },
+      "hex": "1900000003020000000000000000000000000000001e00000000000000"
+    },
+    {
+      "from": "w1",
+      "frame": "Stdout",
+      "fields": {
+        "id": 1,
+        "bytes": "6f6e650a"
+      },
+      "hex": "11000000040100000000000000040000006f6e650a"
+    },
+    {
+      "from": "w2",
+      "frame": "Stderr",
+      "fields": {
+        "id": 2,
+        "bytes": "74776f0a"
+      },
+      "hex": "110000000502000000000000000400000074776f0a"
+    },
+    {
+      "from": "w1",
+      "frame": "File",
+      "file": "Create",
+      "fields": {
+        "req": 1,
+        "path": "2f78636f6d2d7363656e6172696f2f772f6d616465",
+        "mode": 420,
+        "exclusive": false,
+        "writer": 1
+      },
+      "hex": "300000000b0a0100000000000000150000002f78636f6d2d7363656e6172696f2f772f6d616465a4010000000100000000000000"
+    },
+    {
+      "from": "w1",
+      "frame": "File",
+      "file": "Mkdir",
+      "fields": {
+        "req": 2,
+        "path": "2f78636f6d2d7363656e6172696f2f772f6d6164652d646972",
+        "mode": 493,
+        "writer": null
+      },
+      "hex": "330000000b0b0200000000000000190000002f78636f6d2d7363656e6172696f2f772f6d6164652d646972ed0100000000000000000000"
+    },
+    {
+      "from": "w1",
+      "frame": "Stats",
+      "fields": {
+        "id": 1,
+        "stats": {
+          "put_bytes": 0,
+          "put_us": 0,
+          "home_requests": 0,
+          "home_wait_us": 0,
+          "cold_misses": 0,
+          "cold_miss_us": 0
+        },
+        "times": {
+          "run_us": 1,
+          "flush_us": 1
+        }
+      },
+      "hex": "490000000d010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000100000000000000"
+    },
+    {
+      "from": "w1",
+      "frame": "Exit",
+      "fields": {
+        "id": 1,
+        "status": {
+          "Code": 0
+        }
+      },
+      "hex": "0e0000000601000000000000000000000000"
+    },
+    {
+      "from": "w2",
+      "frame": "Heartbeat",
+      "fields": {
+        "capacity_milli": 4000,
+        "running": 1,
+        "speed_milli": 1000
+      },
+      "hex": "0d00000008a00f000001000000e8030000"
+    },
+    {
+      "from": "w2",
+      "frame": "Exit",
+      "fields": {
+        "id": 2,
+        "status": {
+          "Code": 3
+        }
+      },
+      "hex": "0e0000000602000000000000000003000000"
+    }
+  ],
+  "outcome": {
+    "stubs": {
+      "s1": [
+        {
+          "frame": "Stdout",
+          "id": 1,
+          "bytes": "6f6e650a"
+        },
+        {
+          "frame": "Exit",
+          "id": 1,
+          "status": {
+            "Code": 0
+          }
+        }
+      ],
+      "s2": [
+        {
+          "frame": "Stderr",
+          "id": 2,
+          "bytes": "74776f0a"
+        },
+        {
+          "frame": "Exit",
+          "id": 2,
+          "status": {
+            "Code": 3
+          }
+        }
+      ]
+    },
+    "workers": {
+      "w1": {
+        "closed": false,
+        "received": [
+          "Spawn",
+          "File/Attrs",
+          "File/Attrs"
+        ]
+      },
+      "w2": {
+        "closed": false,
+        "received": [
+          "Spawn"
+        ]
+      }
+    },
+    "violation": null
+  }
+}

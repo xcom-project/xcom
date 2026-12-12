@@ -1,0 +1,91 @@
+{
+  "name": "stdout_for_another_workers_process",
+  "why": "w1 sends output for process 3, which runs on w2. Unchecked, the bytes reach the stub of process 3.",
+  "workers": [
+    "w1",
+    "w2"
+  ],
+  "steps": [
+    {
+      "spawn": "s1",
+      "on": "w1",
+      "id": 1
+    },
+    {
+      "spawn": "s2",
+      "on": "w1",
+      "id": 2
+    },
+    {
+      "spawn": "s3",
+      "on": "w2",
+      "id": 3
+    },
+    {
+      "from": "w1",
+      "frame": "Stdout",
+      "fields": {
+        "id": 3,
+        "bytes": "666f726765640a"
+      },
+      "hex": "1400000004030000000000000007000000666f726765640a"
+    },
+    {
+      "from": "w2",
+      "frame": "Exit",
+      "fields": {
+        "id": 3,
+        "status": {
+          "Code": 0
+        }
+      },
+      "hex": "0e0000000603000000000000000000000000"
+    }
+  ],
+  "outcome": {
+    "stubs": {
+      "s1": [
+        {
+          "frame": "Rerun",
+          "id": 1
+        }
+      ],
+      "s2": [
+        {
+          "frame": "Rerun",
+          "id": 2
+        }
+      ],
+      "s3": [
+        {
+          "frame": "Exit",
+          "id": 3,
+          "status": {
+            "Code": 0
+          }
+        }
+      ]
+    },
+    "workers": {
+      "w1": {
+        "closed": true,
+        "received": [
+          "Spawn",
+          "Spawn"
+        ]
+      },
+      "w2": {
+        "closed": false,
+        "received": [
+          "Spawn"
+        ]
+      }
+    },
+    "violation": {
+      "worker": "w1",
+      "kind": "other_worker",
+      "frame": "Stdout",
+      "id": 3
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "hex": "0b0000000b09080000000000000000",
+  "name": "trailing_bytes_in_file_frame",
+  "outcome": "reject",
+  "reason": "trailing_bytes",
+  "why": "A `Roots` file frame with one byte after its last field. The check holds inside a `File` frame too."
+}

@@ -1,0 +1,1 @@
+laptop-d: probe: FAIL laptop-d: 60 result lines, 0 differ from the plain run, 0 units placed there

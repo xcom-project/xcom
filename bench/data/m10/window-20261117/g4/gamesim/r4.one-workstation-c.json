@@ -1,0 +1,1 @@
+{"label":"w-g4-gamesim-r4-one-workstation-c","box":"workstation-c","workload":"gamesim","n":240,"p":32,"t0":1794850369.489,"t1":1794850390.884,"makespan_s":21.395,"exit":0,"units":240,"digest":"ffd496ba9cbc5c7b","busy_cpu_s":655.08,"own_cpu_s":651.21,"foreign_cpu_s":3.87,"load1_before":10.21}

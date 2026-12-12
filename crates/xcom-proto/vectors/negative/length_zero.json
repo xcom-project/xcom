@@ -1,0 +1,7 @@
+{
+  "hex": "00000000",
+  "name": "length_zero",
+  "outcome": "reject",
+  "reason": "length_out_of_range",
+  "why": "`len` is 0, so the frame has no tag."
+}

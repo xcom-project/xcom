@@ -1,0 +1,20 @@
+{
+ "sources": [
+  "m6b-ab-workstation-b-1-run-uLzjYC.jsonl",
+  "m6b-ab-workstation-b-2-run-uLzjYC.jsonl",
+  "m6b-main-run-IKbK1D.jsonl"
+ ],
+ "n": 90,
+ "method": "least squares of placed - local on local, bench/m5_tools.py fit",
+ "fitted": {
+  "c": 0.15512056599088367,
+  "slope": 0.05536369190150839
+ },
+ "fit_failed": false,
+ "c": 0.1551,
+ "slope": 0.0554,
+ "short_rule_bar_s": 1.034,
+ "tax_all": 1.134,
+ "tax_short_rule": 1.082,
+ "rows_kept_by_short_rule": 24
+}

@@ -1,0 +1,7 @@
+{
+  "hex": "340000000b04010000000000000002a401000001000000000000000000000000000000000000000000000000000000000000000000000000",
+  "name": "unknown_file_kind",
+  "outcome": "reject",
+  "reason": "unknown_enum_code",
+  "why": "`Attr.kind` is 2 inside a `Content` frame. Only 0 and 1 are assigned."
+}

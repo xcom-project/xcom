@@ -1,0 +1,7 @@
+{
+  "hex": "1000000009010000000000000003000000eda080",
+  "name": "not_utf8_surrogate",
+  "outcome": "reject",
+  "reason": "not_utf8",
+  "why": "The message is the three bytes `ed a0 80`, which encode the surrogate U+D800. RFC 3629 forbids it."
+}

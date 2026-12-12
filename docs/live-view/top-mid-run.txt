@@ -1,0 +1,7 @@
+xcom top 20261116T194728-119d  cargo  0:04 running
+jobs  3 done, 16 running, 0 queued; home 7, remote 9; 0.7/s
+
+MACHINE  STATE  SLOTS           PLACED  DONE  FAILED  RERAN  BUSY   RATE  NOTE
+home     busy   [########] 7/7      10     3       -      0  0:03  0.7/s
+lab-1    busy   [####....] 4/8       4     0       0      0  0:03      -
+lab-2    busy   [#####...] 5/8       5     0       0      0  0:03      -

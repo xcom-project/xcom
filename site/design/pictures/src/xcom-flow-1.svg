@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="urn:x-series:pictures" data-frame="step" data-step="1"
+     data-title="Step 1: pair two machines"
+     data-alt="A laptop and a workstation, each with a key above it. A blue line with a knot at each end joins them: they now trust each other.">
+  <use href="#device-key" x="48" y="72" width="64" height="24"/>
+  <use href="#laptop" x="16" y="112" width="128" height="88"/>
+  <use href="#device-key" x="216" y="64" width="64" height="24"/>
+  <use href="#machine" x="224" y="96" width="80" height="120"/>
+  <x:thread d="M152 160C176 160 192 160 216 160" knots="both"/>
+  <x:label x="80" y="248">home</x:label>
+  <x:label x="264" y="248">worker</x:label>
+</svg>

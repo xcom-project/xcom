@@ -1,0 +1,1 @@
+{"label":"w-g23-sweep-r9-pool2","box":"workstation-a","workload":"sweep","n":144,"p":28,"t0":1794852206.743,"t1":1794852222.125,"makespan_s":15.383,"exit":0,"units":144,"digest":"a0eddfe0d71a8571","busy_cpu_s":161.48,"own_cpu_s":155.81,"foreign_cpu_s":5.67,"load1_before":8.70}

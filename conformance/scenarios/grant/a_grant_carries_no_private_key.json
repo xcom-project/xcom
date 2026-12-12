@@ -1,0 +1,14 @@
+{
+  "name": "a_grant_carries_no_private_key",
+  "why": "The reply goes to the client and may be logged, kept and sent on. If it holds a private key, a copy of the grant is a copy of the compute. Every key of every reply must be one the contract names, and no value may be a PKCS#8 key.",
+  "grant": {"cores": 2, "ttl_s": 300},
+  "steps": [
+    {"issue": "main", "home": "home"},
+    {"status": "main"},
+    {"revoke": "main"}
+  ],
+  "outcome": {
+    "issues": [{"ok": true}],
+    "replies": "contract_only"
+  }
+}

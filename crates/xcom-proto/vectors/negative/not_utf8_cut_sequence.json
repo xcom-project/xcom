@@ -1,0 +1,7 @@
+{
+  "hex": "0f00000009010000000000000002000000e282",
+  "name": "not_utf8_cut_sequence",
+  "outcome": "reject",
+  "reason": "not_utf8",
+  "why": "The message is `e2 82`, the start of a three-byte sequence with its last byte missing."
+}

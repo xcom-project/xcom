@@ -1,0 +1,7 @@
+{
+  "hex": "250000000b0f0100000000000000000000000000000000030000000000000000000000000000000000",
+  "name": "unknown_time_code",
+  "outcome": "reject",
+  "reason": "unknown_enum_code",
+  "why": "`SetAttr.atime` has code 3. Only 0, 1 and 2 are assigned. The `u64` after it is present, so the code is the only fault."
+}

@@ -1,0 +1,1 @@
+{"label":"gate-gamesim-r1","box":"workstation-b","workload":"gamesim","n":144,"p":16,"t0":1794750695.553,"t1":1794750736.167,"makespan_s":40.614,"exit":0,"units":144,"digest":"cb1ef4a501c24f0c","busy_cpu_s":642.95,"own_cpu_s":617.90,"foreign_cpu_s":25.05,"load1_before":10.29}

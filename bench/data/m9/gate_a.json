@@ -1,0 +1,26 @@
+{
+ "worker": "192.0.2.204",
+ "runs": 200,
+ "run_true": {
+  "n": 200,
+  "median_ms": 407.1,
+  "p90_ms": 667.4
+ },
+ "run_true_placements_in_last_run_log": {},
+ "placed_wall": {
+  "n": 200,
+  "median_ms": 22.8,
+  "p90_ms": 29.1
+ },
+ "placed_start_us": {
+  "n": 200,
+  "median_ms": 5.1,
+  "p90_ms": 7.0
+ },
+ "placed_exit": 0,
+ "ssh_true": {
+  "n": 200,
+  "median_ms": 18.6,
+  "p90_ms": 32.1
+ }
+}

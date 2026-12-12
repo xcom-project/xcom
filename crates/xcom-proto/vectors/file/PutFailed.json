@@ -1,0 +1,13 @@
+{
+  "cases": [
+    {
+      "fields": {
+        "errno": 28,
+        "path": "2f702f6f7574"
+      },
+      "hex": "100000000b14060000002f702f6f75741c000000"
+    }
+  ],
+  "file": "PutFailed",
+  "frame": "File"
+}

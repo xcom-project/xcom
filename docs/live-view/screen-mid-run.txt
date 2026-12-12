@@ -1,0 +1,28 @@
+   Compiling a7 v0.1.0 (/tmp/lv-demo/proj/a7)
+   Compiling a9 v0.1.0 (/tmp/lv-demo/proj/a9)
+   Compiling a11 v0.1.0 (/tmp/lv-demo/proj/a11)
+   Compiling a3 v0.1.0 (/tmp/lv-demo/proj/a3)
+   Compiling a1 v0.1.0 (/tmp/lv-demo/proj/a1)
+   Compiling a2 v0.1.0 (/tmp/lv-demo/proj/a2)
+   Compiling a10 v0.1.0 (/tmp/lv-demo/proj/a10)
+   Compiling a4 v0.1.0 (/tmp/lv-demo/proj/a4)
+   Compiling a6 v0.1.0 (/tmp/lv-demo/proj/a6)
+   Compiling a0 v0.1.0 (/tmp/lv-demo/proj/a0)
+   Compiling a8 v0.1.0 (/tmp/lv-demo/proj/a8)
+   Compiling a5 v0.1.0 (/tmp/lv-demo/proj/a5)
+   Compiling b6 v0.1.0 (/tmp/lv-demo/proj/b6)
+   Compiling b2 v0.1.0 (/tmp/lv-demo/proj/b2)
+   Compiling b1 v0.1.0 (/tmp/lv-demo/proj/b1)
+   Compiling b5 v0.1.0 (/tmp/lv-demo/proj/b5)
+    Building [                            ] 0/25: a7, a5, a3, b1, a10, a0, a9, b6, a1, b5, a4, a8…
+
+
+
+
+
+xcom 20261116T194728-119d  cargo  0:04 running \
+jobs  3 done, 16 running, 0 queued; home 7, remote 9; 0.8/s
+MACHINE  STATE  SLOTS           DONE  RATE   NOTE
+home     busy   [########] 7/7     3  0.8/s
+lab-1    busy   [####....] 4/8     0  -
+lab-2    busy   [#####...] 5/8     0  -

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>xcom: run heavy work on your other Linux machines</title>
+<meta name="description" content="xcom spreads Rust build processes and other long-running tasks across your own Linux machines. Workers read input files as needed and send results back.">
+<meta name="theme-color" content="#fdfaf5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191714" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="design/fonts/source-serif-4-roman-opsz-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="design/fonts/source-sans-3-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="design/system.css">
+<link rel="stylesheet" href="page.css">
+<script>
+  try { var t = localStorage.getItem("xcom-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to Content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<!-- symbols:begin -->
+<symbol id="wm-xcom" viewBox="-8.0 -746.0 2258.0 768.0"><defs><clipPath id="wm-xcom-box"><rect x="502.0" y="-140.0" width="382.0" height="160.0"/></clipPath><mask id="wm-xcom-gap" maskUnits="userSpaceOnUse" x="-8.0" y="-746.0" width="2258.0" height="768.0"><rect x="-8.0" y="-746.0" width="2258.0" height="768.0" fill="#fff"/><path d="M662 13H702V-47H662Z" fill="#000" stroke="#000" stroke-width="44" stroke-linejoin="round"/></mask></defs><path fill="currentColor" d="M7.9 0V-18.6L73.9 -27.9H86.6L155.2 -17.9V0Z M46 0 218.6 -248.5 227.9 -240.9 237.2 -234.5 158.2 -117.2 78.6 0Z M246.1 0V-17.9L333.4 -31.9H389.1L467.1 -18.6V0Z M245.1 -206.0 236.5 -213.3 227.8 -220.0 306.5 -337.3 385.8 -454.6H418.4Z M320.1 0 195.3 -211.3 42.6 -454.6H158.3L276.7 -253.3L435.8 0Z M13.3 -436V-454.6H235.0V-436.6L144.3 -422.6H89.3Z M310.5 -436.6V-454.6H453.8V-436L390.5 -426.6H377.8Z M1153.2 13.3Q1090.0 13.3 1040.8 -14.9Q991.7 -43.3 963.5 -96.8Q935.3 -150.2 935.3 -225.9Q935.3 -301.6 964.5 -355.8Q993.7 -409.9 1043.0 -438.9Q1092.3 -467.9 1153.2 -467.9Q1216.8 -467.9 1265.8 -439.6Q1314.8 -411.3 1342.9 -358.1Q1371.1 -305.0 1371.1 -228.6Q1371.1 -153.9 1341.6 -99.3Q1312.1 -44.6 1262.8 -15.6Q1213.5 13.3 1153.2 13.3Z M1153.2 -9.9Q1188 -9.9 1213.0 -33.0Q1238.0 -56.0 1251.4 -104.3Q1264.8 -152.7 1264.8 -228.6Q1264.8 -304.9 1251.4 -352.2Q1238.0 -399.6 1213.0 -422.1Q1188 -444.6 1153.2 -444.6Q1118.5 -444.6 1093.1 -421.6Q1067.7 -398.6 1054.4 -350.2Q1041.0 -301.9 1041.0 -225.9Q1041.0 -150.7 1054.4 -102.8Q1067.7 -55.0 1093.1 -32.5Q1118.5 -9.9 1153.2 -9.9Z M1430.0 0V-18.6L1520.7 -31.9H1565.1L1653.9 -18.6V0Z M1490.8 0Q1493.1 -24.3 1493.8 -61.4Q1494.4 -98.6 1494.9 -138.3Q1495.4 -178.0 1495.4 -210.6V-249.4Q1495.4 -279.0 1495.1 -302.2Q1494.7 -325.3 1494.2 -345.8Q1493.7 -366.3 1492.7 -387.3L1426.0 -404.0V-420L1582.5 -467.9L1593.1 -458.6V-365.9V-359.9V-210.6Q1593.1 -178.0 1593.6 -138.3Q1594.1 -98.6 1595.1 -61.4Q1596.1 -24.3 1597.8 0Z M1713.3 0V-18.6L1802.1 -31.9H1846.5L1935.2 -18.6V0Z M1771.4 0Q1773.8 -24.3 1774.9 -61.4Q1776.1 -98.6 1776.4 -138.3Q1776.8 -178.0 1776.8 -210.6V-309.9Q1776.8 -366.0 1760.4 -386.0Q1744.1 -406.0 1706.7 -406.0Q1685.3 -406.0 1663.8 -398.0Q1642.3 -390.0 1621.1 -374.5Q1599.9 -359.0 1577.9 -337.3L1572.5 -356.6H1579.1Q1601.1 -388.6 1628.3 -413.7Q1655.5 -438.9 1687.6 -453.4Q1719.8 -467.9 1755.2 -467.9Q1812.2 -467.9 1843.3 -431.9Q1874.5 -395.9 1874.5 -311.6V-210.6Q1874.5 -178.0 1875.0 -138.3Q1875.5 -98.6 1876.5 -61.4Q1877.5 -24.3 1879.1 0Z M1994.0 0V-18.6L2083.4 -31.9H2127.1L2216.5 -18.6V0Z M2052.8 0Q2055.1 -24.3 2056.3 -61.4Q2057.4 -98.6 2057.4 -138.3Q2057.4 -178.0 2057.4 -210.6V-309.9Q2057.4 -366.0 2041.4 -386.0Q2025.4 -406.0 1988.0 -406.0Q1966.6 -406.0 1945.1 -397.9Q1923.6 -389.7 1902.4 -374.0Q1881.2 -358.3 1859.2 -336.0L1853.2 -356.6H1859.8Q1881.8 -388.6 1909.3 -413.7Q1936.8 -438.9 1969.0 -453.4Q2001.2 -467.9 2036.5 -467.9Q2093.5 -467.9 2124.6 -431.9Q2155.8 -395.9 2155.8 -311.6V-210.6Q2155.8 -178.0 2156.1 -138.3Q2156.5 -98.6 2157.6 -61.4Q2158.8 -24.3 2160.5 0Z"/><mask id="wm-xcom-cut" maskUnits="userSpaceOnUse" x="-8.0" y="-746.0" width="2258.0" height="768.0"><rect x="-8.0" y="-746.0" width="2258.0" height="768.0" fill="#fff"/><rect x="702.0" y="-140.0" width="204.0" height="160.0" fill="#000"/></mask><path fill="currentColor" mask="url(#wm-xcom-cut)" d="M712.6 13.3Q651.6 13.3 604.0 -13.8Q556.3 -41.0 529.1 -93.5Q502.0 -146 502.0 -221.3Q502.0 -301.9 533.3 -356.9Q564.7 -411.9 616.0 -439.9Q667.3 -467.9 728.2 -467.9Q772.2 -467.9 804.3 -452.6Q836.5 -437.3 855.7 -410.8Q874.8 -384.3 878.9 -351.3Q875.5 -331.3 864.1 -321.3Q852.6 -311.4 832.6 -311.4Q813.0 -311.4 798.2 -325.5Q783.4 -339.6 779.4 -371.8L766.0 -448.5L805.5 -420.6Q788.5 -435.6 769.7 -439.8Q750.8 -443.9 733.5 -443.9Q695.1 -443.9 666.0 -419.2Q637.0 -394.5 621.0 -349.2Q605.0 -303.8 605.0 -241.2Q605.0 -185.9 621.2 -141.7Q637.3 -97.6 669.5 -72.4Q701.7 -47.2 749.8 -47.2Q775.8 -47.2 797.2 -54.5Q818.5 -61.9 836.4 -75.6Q854.2 -89.3 869.2 -108L883.6 -98.0Q865.9 -59.6 840.4 -35.0Q814.9 -10.3 782.9 1.4Q750.9 13.3 712.6 13.3Z"/><g clip-path="url(#wm-xcom-box)"><line x1="672.0" y1="-4.0" x2="884.0" y2="-98.0" mask="url(#wm-xcom-gap)" style="stroke:var(--accent-thread);stroke-width:var(--wm-thread-w, 40px)"/></g></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="lib-page" viewBox="0 0 96 128" preserveAspectRatio="none"><rect class="p-paper p-line" x="1" y="1" width="94" height="126" rx="6" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="lib-text-lines" viewBox="0 0 64 24" preserveAspectRatio="none"><path class="p-text" d="M2 4H62" /><path class="p-text" d="M2 12H62" /><path class="p-text" d="M2 20H42" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="lib-heading-bar" viewBox="0 0 48 8" preserveAspectRatio="none"><path class="p-head" d="M2 4H46" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="lib-paragraph" viewBox="0 0 64 40" preserveAspectRatio="none"><path class="p-text" d="M2 4H62" /><path class="p-text" d="M2 14H62" /><path class="p-text" d="M2 24H62" /><path class="p-text" d="M2 34H40" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="lib-formula" viewBox="0 0 48 24"><path class="p-line" d="M12 3H3L9 12L3 21H12" /><path class="p-line" d="M18 12H46" /><path class="p-text" d="M24 4H40" /><path class="p-text" d="M22 20H42" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="lib-table" viewBox="0 0 64 40" preserveAspectRatio="none"><rect class="p-detail" x="1" y="1" width="62" height="38" rx="2" /><path class="p-detail" d="M1 14H63M1 27H63M22 1V39M43 1V39" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="lib-figure" viewBox="0 0 48 40"><rect class="p-detail" x="1" y="1" width="46" height="38" rx="3" /><path class="p-detail" d="M5 34L17 19L25 27L32 17L44 34" /><circle class="p-detail" cx="36" cy="10" r="3.5" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="lib-scan" viewBox="0 0 112 144"><path class="p-detail" d="M4 14V4H14M98 4H108V14M108 130V140H98M14 140H4V130" /><rect class="p-paper p-line" x="12" y="10" width="88" height="124" rx="2" transform="rotate(-2.5 56 72)" /><path class="p-text" d="M26 34H86" transform="rotate(-2.5 56 72)" /><path class="p-text" d="M26 46H86" transform="rotate(-2.5 56 72)" /><path class="p-text" d="M26 58H72" transform="rotate(-2.5 56 72)" /><path class="p-dotted" d="M26 76H86M26 88H86M26 100H64" transform="rotate(-2.5 56 72)" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="lib-file" viewBox="0 0 64 80" preserveAspectRatio="none"><path class="p-paper p-line" d="M1 1H44L63 20V79H1Z" /><path class="p-line" d="M44 1V20H63" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="lib-folder" viewBox="0 0 80 64"><path class="p-paper p-line" d="M1 12V4H28L34 12H79V63H1Z" /><path class="p-line" d="M1 20H79" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="lib-laptop" viewBox="0 0 128 88"><rect class="p-paper p-line" x="13" y="1" width="102" height="72" rx="6" /><rect class="p-detail" x="21" y="9" width="86" height="56" rx="2" /><path class="p-paper p-line" d="M1 79H127L121 87H7Z" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="lib-machine" viewBox="0 0 80 120"><rect class="p-paper p-line" x="1" y="1" width="78" height="118" rx="6" /><rect class="p-detail" x="8" y="8" width="64" height="48" rx="2" /><path class="p-detail" d="M16 72H64M16 80H64M16 88H64" /><circle class="p-detail" cx="40" cy="106" r="6" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="lib-mini-box" viewBox="0 0 96 64"><rect class="p-paper p-line" x="1" y="1" width="94" height="62" rx="6" /><rect class="p-detail" x="8" y="8" width="64" height="48" rx="2" /><circle class="p-detail" cx="84" cy="32" r="5" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="lib-process" viewBox="0 0 64 48"><rect class="p-paper p-line" x="1" y="1" width="62" height="46" rx="2" /><path class="p-detail" d="M1 13H63" /><path class="p-paper p-line" d="M25 21L25 41L43 31Z" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="lib-device-key" viewBox="0 0 64 24"><circle class="p-line" cx="12" cy="12" r="8" /><path class="p-line" d="M20 12H60M48 12V21M56 12V19" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="lib-search-box" viewBox="0 0 160 32"><rect class="p-paper p-line" x="1" y="1" width="158" height="30" rx="15" /><circle class="p-line" cx="16" cy="15" r="5.5" /><path class="p-line" d="M20 19L24 23" /><path class="p-text" d="M34 16H112" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="lib-assistant-reply" viewBox="0 0 160 80"><path class="p-paper p-line" d="M11 1H149Q159 1 159 11V59Q159 69 149 69H28L14 79V69H11Q1 69 1 59V11Q1 1 11 1Z" /><path class="p-text" d="M14 18H146" /><path class="p-text" d="M14 30H146" /><path class="p-text" d="M14 42H146" /><path class="p-text" d="M14 54H90" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="lib-citation-chip" viewBox="0 0 40 16" preserveAspectRatio="none"><rect class="p-chip" x="1" y="1" width="38" height="14" rx="4" /><path class="p-thread" d="M8 11L13 5" /><path class="p-chip-text" d="M19 8H32" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="lib-thread" viewBox="0 0 96 16"><path class="p-thread" d="M8 8C40 8 56 8 88 8" /><circle class="p-knot" cx="8" cy="8" r="5" /><circle class="p-knot" cx="88" cy="8" r="5" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="lib-step-number" viewBox="0 0 40 40"><text class="p-step" x="4" y="34" font-size="36">1</text></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="lib-arrow" viewBox="0 0 48 16"><path class="p-arrow" d="M3 8H43" /><path class="p-arrow" d="M35 2L44 8L35 14" /></symbol>
+<!-- symbols:end -->
+</svg>
+
+<header id="top" class="wrap" tabindex="-1">
+  <nav class="nav" aria-label="Main">
+    <a class="wordmark wordmark--small" href="#top" aria-label="xcom, top of page"><svg viewBox="0 0 2258 768" aria-hidden="true"><use href="#wm-xcom"/></svg></a>
+    <button class="theme-toggle" type="button" data-theme-toggle hidden aria-label="Switch to dark theme">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 2a7 7 0 0 1 0 14z" fill="currentColor"/></svg>
+      <span class="theme-toggle__label">Dark</span>
+    </button>
+    <ul class="nav__links" role="list">
+      <li><a href="#good">Use Cases</a></li>
+      <li><a href="#install">Install</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#protocol">Protocol</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main-content" class="article" tabindex="-1">
+  <div class="full hero-panel">
+    <div class="hero">
+      <h1 class="hero__title">Run Heavy Work on Your Other Linux Machines</h1>
+      <div class="hero__copy">
+        <p class="hero__dek"><span translate="no">xcom</span> spreads Rust build processes and other long-running tasks across your machines that share a CPU architecture. Workers fetch inputs and send results back.</p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#install">Install</a>
+          <a href="#how">See How It Works</a>
+        </div>
+      </div>
+      <div class="hero__art pic-frame" data-draw="idle">
+<!-- picture:xcom-pool:begin -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-labelledby="pic-xcom-pool-t pic-xcom-pool-d" class="picture"><title id="pic-xcom-pool-t">A home machine shares work with a pool</title><desc id="pic-xcom-pool-d">A laptop sends work to a small computer, a tower and a workstation. In this example the workstation runs more tasks than the other workers.</desc><g id="pic-xcom-pool-art"><rect class="p-ground" width="480" height="320" rx="10" /><use href="#lib-laptop" x="176" y="8" width="128" height="88" /><use href="#lib-mini-box" x="24" y="200" width="96" height="64" /><use href="#lib-process" x="36" y="208" width="56" height="42" /><use href="#lib-machine" x="176" y="144" width="80" height="120" /><use href="#lib-process" x="184" y="152" width="56" height="42" /><use href="#lib-machine" x="328" y="120" width="96" height="144" /><rect class="p-region" x="336" y="128" width="80" height="62" rx="3" /><use href="#lib-process" x="340" y="130" width="56" height="42" /><use href="#lib-process" x="354" y="144" width="56" height="42" /><text class="p-label" x="256" y="124" font-size="20" text-anchor="middle">home</text><text class="p-label" x="72" y="296" font-size="20" text-anchor="middle">small box</text><text class="p-label" x="216" y="296" font-size="20" text-anchor="middle">tower</text><text class="p-label" x="376" y="296" font-size="20" text-anchor="middle">workstation</text><g class="p-wipe" style="--i:0;transform-origin:0% 50%"><path class="p-thread" d="M300 56C340 56 366 84 376 128" /><circle class="p-knot" cx="300" cy="56" r="5" /><circle class="p-knot" cx="376" cy="128" r="5" /></g><g class="p-wipe" style="--i:1;transform-origin:100% 50%"><path class="p-thread-quiet" d="M184 60C120 60 76 112 76 204" /><circle class="p-knot-quiet" cx="184" cy="60" r="3.5" /><circle class="p-knot-quiet" cx="76" cy="204" r="3.5" /></g><g class="p-wipe" style="--i:2;transform-origin:0% 50%"><path class="p-thread-quiet" d="M204 94C204 116 212 130 216 150" /><circle class="p-knot-quiet" cx="204" cy="94" r="3.5" /><circle class="p-knot-quiet" cx="216" cy="150" r="3.5" /></g></g></svg>
+<!-- picture:xcom-pool:end -->
+      </div>
+    </div>
+  </div>
+
+  <div class="section-header" id="good">
+    <h2>Use Cases</h2>
+  </div>
+  <p>Use <span translate="no">xcom</span> to spread eligible Cargo compiler processes across your machines. You can also set it up to run individual tasks from a batch, such as independent simulations or parameter sweeps. It suits tasks that run long enough to justify the cost of starting them on another machine.</p>
+  <p>The machine that starts the run and its workers need Linux and the same CPU architecture.</p>
+
+  <figure class="figure figure--pic pic-frame" data-draw="idle">
+<!-- picture:xcom-promise:begin -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-labelledby="pic-xcom-promise-t pic-xcom-promise-d" class="picture"><title id="pic-xcom-promise-t">A worker runs the program</title><desc id="pic-xcom-promise-d">The illustration shows the program running on a workstation and its output returning to the home machine.</desc><g id="pic-xcom-promise-art"><rect class="p-ground" width="480" height="320" rx="10" /><use href="#lib-laptop" x="32" y="104" width="224" height="154" /><rect class="p-outline" x="82" y="124" width="132" height="90" rx="3" /><use href="#lib-process" x="96" y="132" width="96" height="72" /><use href="#lib-machine" x="344" y="56" width="112" height="168" /><rect class="p-region" x="352" y="72" width="96" height="72" rx="3" /><use href="#lib-process" x="352" y="72" width="96" height="72" /><text class="p-label" x="144" y="288" font-size="20" text-anchor="middle">home</text><text class="p-label" x="400" y="264" font-size="20" text-anchor="middle">worker</text><g class="p-wipe" style="--i:0;transform-origin:0% 50%"><path class="p-thread" d="M192 168C256 168 280 108 352 108" /><circle class="p-knot" cx="192" cy="168" r="5" /><circle class="p-knot" cx="352" cy="108" r="5" /></g></g></svg>
+<!-- picture:xcom-promise:end -->
+    <figcaption>The worker runs the program and returns its output to the machine that started it.</figcaption>
+  </figure>
+
+  <div class="section-header" id="install">
+    <h2>Install</h2>
+  </div>
+  <div class="install wide">
+    <p class="install__label">When the <a href="https://github.com/xcom-project/xcom/releases/latest">latest GitHub release</a> includes the shell installer, paste this into a Bash terminal.</p>
+    <div class="install__command">
+      <code id="install-cmd" translate="no">installer=$(curl --proto '=https' --tlsv1.2 -fsSL https://github.com/xcom-project/xcom/releases/latest/download/xcom-cli-installer.sh) &amp;&amp; printf '%s\n' "$installer" | sh</code>
+      <button class="copy" type="button" data-copy="#install-cmd" aria-label="Copy the install command" hidden>Copy</button>
+    </div>
+    <p class="install__status" role="status" aria-live="polite" data-copy-status></p>
+  </div>
+
+  <div class="section-header" id="how">
+    <h2>How It Works</h2>
+  </div>
+  <ol class="wide pic-flow" role="list">
+    <li class="pic-frame" data-draw="idle"><!-- picture:xcom-flow-1:begin -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="pic-xcom-flow-1-t pic-xcom-flow-1-d" class="picture"><title id="pic-xcom-flow-1-t">Step 1: pair two machines</title><desc id="pic-xcom-flow-1-d">A laptop and a workstation, each with a key above it. A blue line with a knot at each end joins them: they now trust each other.</desc><g id="pic-xcom-flow-1-art"><rect class="p-ground" width="320" height="320" rx="10" /><use href="#lib-device-key" x="48" y="72" width="64" height="24" /><use href="#lib-laptop" x="16" y="112" width="128" height="88" /><use href="#lib-device-key" x="216" y="64" width="64" height="24" /><use href="#lib-machine" x="224" y="96" width="80" height="120" /><text class="p-label" x="80" y="248" font-size="20" text-anchor="middle">home</text><text class="p-label" x="264" y="248" font-size="20" text-anchor="middle">worker</text><text class="p-step" x="16" y="43" font-size="36">1</text><g class="p-wipe" style="--i:0;transform-origin:0% 50%"><path class="p-thread" d="M152 160C176 160 192 160 216 160" /><circle class="p-knot" cx="152" cy="160" r="5" /><circle class="p-knot" cx="216" cy="160" r="5" /></g></g></svg>
+<!-- picture:xcom-flow-1:end --><p>Pair your machines. Each saves the other’s device key.</p></li>
+    <li class="pic-frame" data-draw="idle"><!-- picture:xcom-flow-2:begin -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="pic-xcom-flow-2-t pic-xcom-flow-2-d" class="picture"><title id="pic-xcom-flow-2-t">Step 2: run a command</title><desc id="pic-xcom-flow-2-d">The home machine asks a workstation to start a program.</desc><g id="pic-xcom-flow-2-art"><rect class="p-ground" width="320" height="320" rx="10" /><use href="#lib-laptop" x="16" y="112" width="128" height="88" /><use href="#lib-process" x="37" y="121" width="64" height="48" /><rect class="p-region" x="228" y="108" width="72" height="56" rx="3" /><use href="#lib-machine" x="224" y="96" width="80" height="120" /><use href="#lib-process" x="232" y="104" width="64" height="48" /><use href="#lib-arrow" x="152" y="80" width="48" height="16" /><text class="p-label" x="80" y="248" font-size="20" text-anchor="middle">home</text><text class="p-label" x="264" y="248" font-size="20" text-anchor="middle">worker</text><text class="p-step" x="16" y="43" font-size="36">2</text><g class="p-wipe" style="--i:0;transform-origin:0% 50%"><path class="p-thread" d="M104 145C152 145 192 128 232 128" /><circle class="p-knot" cx="104" cy="145" r="5" /><circle class="p-knot" cx="232" cy="128" r="5" /></g></g></svg>
+<!-- picture:xcom-flow-2:end --><p>Start a run on your own machine, called home. <span translate="no">xcom</span> starts eligible processes on workers with room to run them.</p></li>
+    <li class="pic-frame"><!-- picture:xcom-flow-3:begin -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="pic-xcom-flow-3-t pic-xcom-flow-3-d" class="picture"><title id="pic-xcom-flow-3-t">Step 3: files are read from home</title><desc id="pic-xcom-flow-3-d">A workstation fetches shared files from the home machine. A dashed outline shows a file that the run withholds.</desc><g id="pic-xcom-flow-3-art"><rect class="p-ground" width="320" height="320" rx="10" /><use href="#lib-file" x="32" y="56" width="32" height="40" /><use href="#lib-file" x="72" y="56" width="32" height="40" /><use href="#lib-folder" x="24" y="104" width="96" height="77" /><rect class="p-outline" x="40" y="232" width="32" height="40" rx="6" /><rect class="p-region" x="228" y="108" width="72" height="56" rx="3" /><use href="#lib-machine" x="224" y="96" width="80" height="120" /><use href="#lib-process" x="232" y="104" width="64" height="48" /><use href="#lib-arrow" x="136" y="136" width="64" height="16" /><text class="p-label" x="72" y="208" font-size="20" text-anchor="middle">shared</text><text class="p-label" x="56" y="300" font-size="20" text-anchor="middle">not served</text><text class="p-label" x="264" y="248" font-size="20" text-anchor="middle">worker</text><text class="p-step" x="16" y="43" font-size="36">3</text></g></svg>
+<!-- picture:xcom-flow-3:end --><p>Workers fetch the inputs they need from the files home shares for the run.</p></li>
+    <li class="pic-frame"><!-- picture:xcom-flow-4:begin -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="pic-xcom-flow-4-t pic-xcom-flow-4-d" class="picture"><title id="pic-xcom-flow-4-t">Step 4: the output comes back</title><desc id="pic-xcom-flow-4-d">The workstation's program has finished. Its output moves back to the laptop, which shows the result as if the program had run there.</desc><g id="pic-xcom-flow-4-art"><rect class="p-ground" width="320" height="320" rx="10" /><use href="#lib-machine" x="16" y="96" width="80" height="120" /><use href="#lib-process" x="24" y="104" width="64" height="48" /><use href="#lib-arrow" x="112" y="136" width="64" height="16" /><use href="#lib-laptop" x="176" y="112" width="128" height="88" /><use href="#lib-page" x="224" y="121" width="32" height="42" /><use href="#lib-text-lines" x="230" y="131" width="20" height="16" /><text class="p-label" x="56" y="248" font-size="20" text-anchor="middle">worker</text><text class="p-label" x="240" y="248" font-size="20" text-anchor="middle">home</text><text class="p-step" x="16" y="43" font-size="36">4</text></g></svg>
+<!-- picture:xcom-flow-4:end --><p>Workers send terminal output, build artefacts and exit codes back home.</p></li>
+  </ol>
+  <p>See the <a href="https://github.com/xcom-project/xcom#pairing-by-code">pairing guide</a> for pairing and running your first build.</p>
+
+  <div class="section-header" id="security">
+    <h2>Security</h2>
+  </div>
+  <p>Pair machines you trust. A worker runs the programs you send and can change the build outputs it sends back.</p>
+  <ul class="plain-list" role="list">
+    <li><strong>Device keys.</strong> Paired TLS connections encrypt traffic and verify each machine’s key. Compare a code on both screens or use a one-time join token to pair.</li>
+    <li><strong>File access.</strong> A worker can read the files a run shares while it has live work. In Git projects, <span translate="no">xcom</span> shares tracked source files by default and withholds source files with common secret names, such as <code translate="no">.env</code>, unless you explicitly share them.</li>
+    <li><strong>Revocation.</strong> Removing a paired key blocks new TLS connections. Workers also close active TLS sessions when they detect that you removed the home machine’s key from their trust store.</li>
+  </ul>
+
+  <div class="section-header" id="protocol">
+    <h2>An Open Protocol</h2>
+  </div>
+  <p>The public specification describes the wire format, each role and the security model. Use the conformance suite to check an implementation against the spec. You can use the code under the MIT or Apache 2.0 licence.</p>
+  <p class="links"><a href="https://github.com/xcom-project/xcom/tree/main/docs/spec">Read the Spec</a> <a href="https://github.com/xcom-project/xcom/tree/main/conformance">See the Conformance Suite</a></p>
+
+  <div class="section-header" id="follow">
+    <h2>Follow the Project</h2>
+  </div>
+  <p class="links">
+    <a class="button button--primary" href="https://github.com/xcom-project/xcom/releases">Releases</a>
+    <a class="button button--quiet" href="https://github.com/xcom-project/xcom/commits">Commits</a>
+    <a href="https://github.com/xcom-project/xcom">The repository</a>
+  </p>
+</main>
+
+<footer class="wrap colophon">
+  <span class="wordmark wordmark--small" style="block-size:30px"><svg viewBox="0 0 2258 768" role="img" aria-label="xcom"><use href="#wm-xcom"/></svg></span>
+  <p><a href="#top">Back to Top</a></p>
+</footer>
+
+<script src="page.js"></script>
+</body>
+</html>

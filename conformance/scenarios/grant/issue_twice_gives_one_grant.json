@@ -1,0 +1,13 @@
+{
+  "name": "issue_twice_gives_one_grant",
+  "why": "A client retries an issue it did not hear the answer to. The same request must not start a second set of workers, and a request that reuses the id with other numbers must be refused, not merged.",
+  "grant": {"cores": 2, "ttl_s": 300},
+  "steps": [
+    {"issue": "main", "home": "home"},
+    {"issue": "main", "home": "home"},
+    {"issue": "main", "home": "home", "cores": 3}
+  ],
+  "outcome": {
+    "issues": [{"ok": true}, {"ok": true, "same_grant_as": 0}, {"error": "conflict"}]
+  }
+}

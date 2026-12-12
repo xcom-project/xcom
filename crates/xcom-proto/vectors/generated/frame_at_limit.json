@@ -1,0 +1,26 @@
+{
+  "fields": {
+    "bytes": {
+      "repeat": {
+        "byte": "00",
+        "count": 67108851
+      }
+    },
+    "id": 1
+  },
+  "frame": "Stdout",
+  "name": "frame_at_limit",
+  "outcome": "accept",
+  "segments": [
+    {
+      "hex": "00000004040100000000000000f3ffff03"
+    },
+    {
+      "repeat": {
+        "byte": "00",
+        "count": 67108851
+      }
+    }
+  ],
+  "why": "A `Stdout` frame whose `len` is exactly 67108864. The receiver reads all of it."
+}

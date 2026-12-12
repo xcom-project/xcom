@@ -1,0 +1,1 @@
+{"label":"w-g23-sweep-r8-one-workstation-b","box":"workstation-b","workload":"sweep","n":144,"p":16,"t0":1794851783.600,"t1":1794851805.909,"makespan_s":22.309,"exit":0,"units":144,"digest":"a0eddfe0d71a8571","busy_cpu_s":354.39,"own_cpu_s":350.57,"foreign_cpu_s":3.82,"load1_before":8.03}

@@ -1,0 +1,92 @@
+{
+  "name": "read_through_dot_dot",
+  "why": "w1 asks for a path that climbs out of an export with `..`. No honest worker sends a `..` component, so it is closed.",
+  "workers": [
+    "w1",
+    "w2"
+  ],
+  "steps": [
+    {
+      "spawn": "s1",
+      "on": "w1",
+      "id": 1
+    },
+    {
+      "spawn": "s2",
+      "on": "w1",
+      "id": 2
+    },
+    {
+      "spawn": "s3",
+      "on": "w2",
+      "id": 3
+    },
+    {
+      "from": "w1",
+      "frame": "File",
+      "file": "Get",
+      "fields": {
+        "req": 1,
+        "path": "2f78636f6d2d7363656e6172696f2f772f2e2e2f2e2e2f2e2e2f6574632f706173737764"
+      },
+      "hex": "320000000b020100000000000000240000002f78636f6d2d7363656e6172696f2f772f2e2e2f2e2e2f2e2e2f6574632f706173737764"
+    },
+    {
+      "from": "w2",
+      "frame": "Exit",
+      "fields": {
+        "id": 3,
+        "status": {
+          "Code": 0
+        }
+      },
+      "hex": "0e0000000603000000000000000000000000"
+    }
+  ],
+  "outcome": {
+    "stubs": {
+      "s1": [
+        {
+          "frame": "Rerun",
+          "id": 1
+        }
+      ],
+      "s2": [
+        {
+          "frame": "Rerun",
+          "id": 2
+        }
+      ],
+      "s3": [
+        {
+          "frame": "Exit",
+          "id": 3,
+          "status": {
+            "Code": 0
+          }
+        }
+      ]
+    },
+    "workers": {
+      "w1": {
+        "closed": true,
+        "received": [
+          "Spawn",
+          "Spawn"
+        ]
+      },
+      "w2": {
+        "closed": false,
+        "received": [
+          "Spawn"
+        ]
+      }
+    },
+    "violation": {
+      "worker": "w1",
+      "kind": "bad_path",
+      "frame": "File/Get",
+      "id": null
+    }
+  }
+}

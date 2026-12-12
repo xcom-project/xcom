@@ -1,0 +1,273 @@
+{
+ "workload": "sweep",
+ "idle_rates_cores": {
+  "workstation-a": 1.1035,
+  "workstation-b": 0.28733333333333333,
+  "laptop-d": 0.16083333333333333
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "valid": false,
+   "why": [
+    "round did not run (box not quiet or cut off)"
+   ]
+  },
+  {
+   "round": 2,
+   "valid": false,
+   "why": [
+    "round did not run (box not quiet or cut off)"
+   ]
+  },
+  {
+   "round": 3,
+   "valid": true,
+   "why": [],
+   "placed_share": 0.6180555555555556,
+   "makespan_s": {
+    "one-workstation-a": 36.93,
+    "one-workstation-b": 22.277,
+    "pool2": 15.365
+   },
+   "foreign_excess_share": {
+    "one-workstation-a@workstation-a": -0.0616,
+    "one-workstation-b@workstation-b": -0.0078,
+    "pool2@workstation-a": -0.0734,
+    "pool2@workstation-b": 0.0057
+   },
+   "ratio": 0.6897248282982448,
+   "ratio_members": 0.6897248282982448,
+   "remote_units": 89
+  },
+  {
+   "round": 4,
+   "valid": false,
+   "why": [
+    "foreign CPU on pool2@workstation-a 5.2% of capacity above idle"
+   ],
+   "placed_share": 0.6666666666666666,
+   "makespan_s": {
+    "one-workstation-a": 40.317,
+    "one-workstation-b": 22.39,
+    "pool2": 15.582
+   },
+   "foreign_excess_share": {
+    "one-workstation-a@workstation-a": 0.0214,
+    "one-workstation-b@workstation-b": -0.0023,
+    "pool2@workstation-a": 0.0524,
+    "pool2@workstation-b": -0.0051
+   },
+   "ratio": 0.6959356855739169,
+   "ratio_members": 0.6959356855739169,
+   "remote_units": 96
+  },
+  {
+   "round": 5,
+   "valid": true,
+   "why": [],
+   "placed_share": 0.6180555555555556,
+   "makespan_s": {
+    "one-workstation-a": 36.872,
+    "one-workstation-b": 22.331,
+    "pool2": 15.316
+   },
+   "foreign_excess_share": {
+    "one-workstation-a@workstation-a": -0.0614,
+    "one-workstation-b@workstation-b": -0.0091,
+    "pool2@workstation-a": -0.0651,
+    "pool2@workstation-b": -0.0012
+   },
+   "ratio": 0.685862702073351,
+   "ratio_members": 0.685862702073351,
+   "remote_units": 89
+  },
+  {
+   "round": 6,
+   "valid": false,
+   "why": [
+    "foreign CPU on one-workstation-a@workstation-a 14.8% of capacity above idle",
+    "foreign CPU on pool2@workstation-a 16.9% of capacity above idle"
+   ],
+   "placed_share": 0.6666666666666666,
+   "makespan_s": {
+    "one-workstation-a": 47.777,
+    "one-workstation-b": 22.331,
+    "pool2": 17.514
+   },
+   "foreign_excess_share": {
+    "one-workstation-a@workstation-a": 0.1476,
+    "one-workstation-b@workstation-b": -0.0095,
+    "pool2@workstation-a": 0.1692,
+    "pool2@workstation-b": -0.0033
+   },
+   "ratio": 0.7842908960637679,
+   "ratio_members": 0.7842908960637679,
+   "remote_units": 96
+  },
+  {
+   "round": 7,
+   "valid": true,
+   "why": [],
+   "placed_share": 0.6180555555555556,
+   "makespan_s": {
+    "one-workstation-a": 39.26,
+    "one-workstation-b": 22.241,
+    "pool2": 15.495
+   },
+   "foreign_excess_share": {
+    "one-workstation-a@workstation-a": -0.0012,
+    "one-workstation-b@workstation-b": -0.0074,
+    "pool2@workstation-a": 0.0,
+    "pool2@workstation-b": 0.0002
+   },
+   "ratio": 0.6966863000764354,
+   "ratio_members": 0.6966863000764354,
+   "remote_units": 89
+  },
+  {
+   "round": 8,
+   "valid": true,
+   "why": [],
+   "placed_share": 0.625,
+   "makespan_s": {
+    "one-workstation-a": 37.054,
+    "one-workstation-b": 22.306,
+    "pool2": 15.807
+   },
+   "foreign_excess_share": {
+    "one-workstation-a@workstation-a": -0.0582,
+    "one-workstation-b@workstation-b": -0.0062,
+    "pool2@workstation-a": 0.0188,
+    "pool2@workstation-b": -0.0017
+   },
+   "ratio": 0.7086434143279835,
+   "ratio_members": 0.7086434143279835,
+   "remote_units": 90
+  },
+  {
+   "round": 9,
+   "valid": true,
+   "why": [],
+   "placed_share": 0.625,
+   "makespan_s": {
+    "one-workstation-a": 38.488,
+    "one-workstation-b": 22.322,
+    "pool2": 15.689
+   },
+   "foreign_excess_share": {
+    "one-workstation-a@workstation-a": -0.0035,
+    "one-workstation-b@workstation-b": -0.0059,
+    "pool2@workstation-a": 0.009,
+    "pool2@workstation-b": -0.0008
+   },
+   "ratio": 0.7028492070602993,
+   "ratio_members": 0.7028492070602993,
+   "remote_units": 90
+  }
+ ],
+ "stats": {
+  "valid_rounds": 5,
+  "median_ratio": 0.6966863000764354,
+  "ci95": [
+   0.685862702073351,
+   0.7086434143279835
+  ],
+  "below_1": 5,
+  "sign_p": 0.03125,
+  "go": true
+ },
+ "ceilings": {
+  "units": 144,
+  "per_box": {
+   "workstation-a": {
+    "slots": 12,
+    "unit_s": {
+     "min": 2.4285,
+     "median": 3.1298,
+     "p90": 3.3947,
+     "max": 3.7873,
+     "mean": 3.1145034722222222
+    },
+    "replay_one_box_s": 38.250400000000006,
+    "gate_run": {
+     "repeat": 2,
+     "makespan_s": 38.391,
+     "foreign_excess_share": -0.0037
+    }
+   },
+   "workstation-b": {
+    "slots": 16,
+    "unit_s": {
+     "min": 2.3979,
+     "median": 2.4537,
+     "p90": 2.5345,
+     "max": 2.8054,
+     "mean": 2.47728125
+    },
+    "replay_one_box_s": 22.4423,
+    "gate_run": {
+     "repeat": 1,
+     "makespan_s": 22.501,
+     "foreign_excess_share": 0.0012
+    }
+   },
+   "laptop-d": {
+    "slots": 8,
+    "unit_s": {
+     "min": 5.2554,
+     "median": 5.8431,
+     "p90": 6.0519,
+     "max": 6.5978,
+     "mean": 5.851791666666667
+    },
+    "replay_one_box_s": 105.86459999999998,
+    "gate_run": {
+     "repeat": 3,
+     "makespan_s": 106.274,
+     "foreign_excess_share": -0.0148
+    }
+   }
+  },
+  "best_one_box": "workstation-b",
+  "pools": {
+   "pool2": {
+    "boxes": [
+     "workstation-a",
+     "workstation-b"
+    ],
+    "finish": {
+     "pool_s": 14.799199999999999,
+     "best_one_box_s": 22.4423,
+     "ceiling": 0.6594333022907634
+    },
+    "free": {
+     "pool_s": 15.2959,
+     "best_one_box_s": 22.4423,
+     "ceiling": 0.6815656149325158
+    },
+    "ceiling": 0.6594333022907634,
+    "above_go_line": false
+   },
+   "pool3": {
+    "boxes": [
+     "workstation-a",
+     "workstation-b",
+     "laptop-d"
+    ],
+    "finish": {
+     "pool_s": 12.5339,
+     "best_one_box_s": 22.4423,
+     "ceiling": 0.5584944502123222
+    },
+    "free": {
+     "pool_s": 12.9735,
+     "best_one_box_s": 22.4423,
+     "ceiling": 0.5780824603538853
+    },
+    "ceiling": 0.5584944502123222,
+    "above_go_line": false
+   }
+  }
+ }
+}

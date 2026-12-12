@@ -1,0 +1,7 @@
+{
+  "hex": "01000004",
+  "name": "length_over_limit",
+  "outcome": "reject",
+  "reason": "length_out_of_range",
+  "why": "`len` is 67108865, one above the limit. The receiver rejects at the length, before any body byte."
+}

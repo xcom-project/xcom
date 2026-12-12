@@ -1,0 +1,7 @@
+{
+  "hex": "0a0000000b150100000000000000",
+  "name": "unknown_file_tag",
+  "outcome": "reject",
+  "reason": "unknown_file_tag",
+  "why": "File frame tag 21 is not assigned. The request id is present, so the tag is the only fault."
+}

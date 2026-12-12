@@ -1,0 +1,105 @@
+{
+  "name": "output_for_an_ended_process",
+  "why": "w1 ends its own process 1, then sends output for it.",
+  "workers": [
+    "w1",
+    "w2"
+  ],
+  "steps": [
+    {
+      "spawn": "s1",
+      "on": "w1",
+      "id": 1
+    },
+    {
+      "spawn": "s2",
+      "on": "w1",
+      "id": 2
+    },
+    {
+      "spawn": "s3",
+      "on": "w2",
+      "id": 3
+    },
+    {
+      "from": "w1",
+      "frame": "Exit",
+      "fields": {
+        "id": 1,
+        "status": {
+          "Code": 0
+        }
+      },
+      "hex": "0e0000000601000000000000000000000000"
+    },
+    {
+      "from": "w1",
+      "frame": "Stdout",
+      "fields": {
+        "id": 1,
+        "bytes": "6c6174650a"
+      },
+      "hex": "12000000040100000000000000050000006c6174650a"
+    },
+    {
+      "from": "w2",
+      "frame": "Exit",
+      "fields": {
+        "id": 3,
+        "status": {
+          "Code": 0
+        }
+      },
+      "hex": "0e0000000603000000000000000000000000"
+    }
+  ],
+  "outcome": {
+    "stubs": {
+      "s1": [
+        {
+          "frame": "Exit",
+          "id": 1,
+          "status": {
+            "Code": 0
+          }
+        }
+      ],
+      "s2": [
+        {
+          "frame": "Rerun",
+          "id": 2
+        }
+      ],
+      "s3": [
+        {
+          "frame": "Exit",
+          "id": 3,
+          "status": {
+            "Code": 0
+          }
+        }
+      ]
+    },
+    "workers": {
+      "w1": {
+        "closed": true,
+        "received": [
+          "Spawn",
+          "Spawn"
+        ]
+      },
+      "w2": {
+        "closed": false,
+        "received": [
+          "Spawn"
+        ]
+      }
+    },
+    "violation": {
+      "worker": "w1",
+      "kind": "ended",
+      "frame": "Stdout",
+      "id": 1
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+ "round": 9,
+ "series": {
+  "pool2": {
+   "valid": true,
+   "why": [],
+   "placed_share": 0.6180555555555556,
+   "placed_per_worker": {
+    "workstation-b": 89
+   },
+   "makespan_s": {
+    "one-workstation-a": 36.596,
+    "one-workstation-b": 22.31,
+    "pool2": 15.383
+   },
+   "foreign_excess_share": {
+    "one-workstation-a@workstation-a": -0.0726,
+    "one-workstation-b@workstation-b": -0.0075,
+    "pool2@workstation-a": -0.0612,
+    "pool2@workstation-b": -0.0003
+   },
+   "ratio": 0.6895114298520842,
+   "ratio_members": 0.6895114298520842
+  }
+ },
+ "valid_any": true,
+ "finished": 1794852224.0,
+ "seconds": 83.0
+}

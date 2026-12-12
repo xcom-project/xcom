@@ -1,0 +1,15 @@
+{
+  "fields": {
+    "fingerprints": {
+      "a": "1",
+      "b": "2"
+    },
+    "threads": 1,
+    "version": 5
+  },
+  "frame": "Hello",
+  "hex": "21000000010500000002000000010000006201000000320100000061010000003101000000",
+  "name": "map_unsorted_keys",
+  "outcome": "accept",
+  "why": "The keys arrive as `b`, `a`. The receiver accepts any order."
+}

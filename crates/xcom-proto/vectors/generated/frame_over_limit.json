@@ -1,0 +1,17 @@
+{
+  "name": "frame_over_limit",
+  "outcome": "reject",
+  "reason": "length_out_of_range",
+  "segments": [
+    {
+      "hex": "01000004040100000000000000f4ffff03"
+    },
+    {
+      "repeat": {
+        "byte": "00",
+        "count": 67108852
+      }
+    }
+  ],
+  "why": "A `Stdout` frame whose `len` is 67108865, with its whole body present. The receiver rejects at the length and does not read the body."
+}

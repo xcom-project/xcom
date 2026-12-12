@@ -1,0 +1,17 @@
+{
+  "fields": {
+    "req": 19,
+    "roots": [
+      {
+        "path": "2f77",
+        "writable": true
+      }
+    ]
+  },
+  "file": "RootList",
+  "frame": "File",
+  "hex": "150000000b13130000000000000001000000020000002f7702",
+  "name": "bool_of_2",
+  "outcome": "accept",
+  "why": "A `bool` byte of 2 is true. A receiver reads any non-zero value as true, so this is not a stream error."
+}

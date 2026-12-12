@@ -1,0 +1,7 @@
+{
+  "hex": "0d000000020000000000000000ffffffff",
+  "name": "list_count_larger_than_body",
+  "outcome": "reject",
+  "reason": "truncated_field",
+  "why": "`Spawn.argv` claims 4294967295 items and the body ends there. A receiver must not size memory from the count."
+}

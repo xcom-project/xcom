@@ -1,0 +1,1 @@
+{"label":"w-g4-sweep-r5-one-workstation-b","box":"workstation-b","workload":"sweep","n":240,"p":16,"t0":1794850644.188,"t1":1794850681.240,"makespan_s":37.052,"exit":0,"units":240,"digest":"578e353f03fe8db4","busy_cpu_s":590.46,"own_cpu_s":584.41,"foreign_cpu_s":6.05,"load1_before":8.91}

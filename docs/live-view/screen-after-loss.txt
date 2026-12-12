@@ -1,0 +1,28 @@
+   Compiling a7 v0.1.0 (/tmp/lv-demo/proj/a7)
+   Compiling a9 v0.1.0 (/tmp/lv-demo/proj/a9)
+   Compiling a11 v0.1.0 (/tmp/lv-demo/proj/a11)
+   Compiling a3 v0.1.0 (/tmp/lv-demo/proj/a3)
+   Compiling a1 v0.1.0 (/tmp/lv-demo/proj/a1)
+   Compiling a2 v0.1.0 (/tmp/lv-demo/proj/a2)
+   Compiling a10 v0.1.0 (/tmp/lv-demo/proj/a10)
+   Compiling a4 v0.1.0 (/tmp/lv-demo/proj/a4)
+   Compiling a6 v0.1.0 (/tmp/lv-demo/proj/a6)
+   Compiling a0 v0.1.0 (/tmp/lv-demo/proj/a0)
+   Compiling a8 v0.1.0 (/tmp/lv-demo/proj/a8)
+   Compiling a5 v0.1.0 (/tmp/lv-demo/proj/a5)
+   Compiling b6 v0.1.0 (/tmp/lv-demo/proj/b6)
+   Compiling b2 v0.1.0 (/tmp/lv-demo/proj/b2)
+   Compiling b1 v0.1.0 (/tmp/lv-demo/proj/b1)
+   Compiling b5 v0.1.0 (/tmp/lv-demo/proj/b5)
+   Compiling b0 v0.1.0 (/tmp/lv-demo/proj/b0)
+   Compiling b4 v0.1.0 (/tmp/lv-demo/proj/b4)
+   Compiling b7 v0.1.0 (/tmp/lv-demo/proj/b7)
+   Compiling b3 v0.1.0 (/tmp/lv-demo/proj/b3)
+xcom: worker lab-2 LOST (agent_exit); 7 processes there run again at home.
+
+xcom 20261116T194728-119d  cargo  0:06 running /
+jobs  3 done, 20 running, 0 queued; home 14, remote 6; 0.5/s; 7 ran again at home
+MACHINE  STATE  SLOTS            DONE  RATE   NOTE
+home     busy   [########] 14/7     3  0.5/s  took 7 reruns
+lab-1    busy   [######..] 6/8      0  -
+lab-2    LOST   [........] 0/8      0  -      lost (agent_exit); 7 ran again at home

@@ -1,0 +1,23 @@
+{
+  "cases": [
+    {
+      "fields": {
+        "id": 3,
+        "stats": {
+          "cold_miss_us": 18446744073709551615,
+          "cold_misses": 5,
+          "home_requests": 3,
+          "home_wait_us": 4,
+          "put_bytes": 1,
+          "put_us": 2
+        },
+        "times": {
+          "flush_us": 18446744073709551615,
+          "run_us": 7
+        }
+      },
+      "hex": "490000000d030000000000000001000000000000000200000000000000030000000000000004000000000000000500000000000000ffffffffffffffff0700000000000000ffffffffffffffff"
+    }
+  ],
+  "frame": "Stats"
+}

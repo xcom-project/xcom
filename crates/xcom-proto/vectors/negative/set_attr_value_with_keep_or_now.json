@@ -1,0 +1,15 @@
+{
+  "fields": {
+    "atime": "Keep",
+    "mode": null,
+    "mtime": "Now",
+    "path": "2f61",
+    "req": 14
+  },
+  "file": "SetAttr",
+  "frame": "File",
+  "hex": "270000000b0f0e00000000000000020000002f610000000000004d00000000000000015800000000000000",
+  "name": "set_attr_value_with_keep_or_now",
+  "outcome": "accept",
+  "why": "`atime` is `Keep` with value 77 and `mtime` is `Now` with value 88. The receiver ignores both values. A sender writes 0."
+}

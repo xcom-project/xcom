@@ -1,0 +1,6 @@
+xcom 20261116T194728-119d  cargo  0:04 running \
+jobs  3 done, 16 running, 0 queued; home 7, remote 9; 0.8/s
+MACHINE  STATE  SLOTS           DONE  RATE   NOTE
+home     busy   [########] 7/7     3  0.8/s
+lab-1    busy   [####....] 4/8     0  -
+lab-2    busy   [#####...] 5/8     0  -

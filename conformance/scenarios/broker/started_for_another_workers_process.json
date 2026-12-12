@@ -1,0 +1,92 @@
+{
+  "name": "started_for_another_workers_process",
+  "why": "w1 reports a start for process 3, which runs on w2.",
+  "workers": [
+    "w1",
+    "w2"
+  ],
+  "steps": [
+    {
+      "spawn": "s1",
+      "on": "w1",
+      "id": 1
+    },
+    {
+      "spawn": "s2",
+      "on": "w1",
+      "id": 2
+    },
+    {
+      "spawn": "s3",
+      "on": "w2",
+      "id": 3
+    },
+    {
+      "from": "w1",
+      "frame": "Started",
+      "fields": {
+        "id": 3,
+        "queued_us": 0,
+        "start_us": 1
+      },
+      "hex": "1900000003030000000000000000000000000000000100000000000000"
+    },
+    {
+      "from": "w2",
+      "frame": "Exit",
+      "fields": {
+        "id": 3,
+        "status": {
+          "Code": 0
+        }
+      },
+      "hex": "0e0000000603000000000000000000000000"
+    }
+  ],
+  "outcome": {
+    "stubs": {
+      "s1": [
+        {
+          "frame": "Rerun",
+          "id": 1
+        }
+      ],
+      "s2": [
+        {
+          "frame": "Rerun",
+          "id": 2
+        }
+      ],
+      "s3": [
+        {
+          "frame": "Exit",
+          "id": 3,
+          "status": {
+            "Code": 0
+          }
+        }
+      ]
+    },
+    "workers": {
+      "w1": {
+        "closed": true,
+        "received": [
+          "Spawn",
+          "Spawn"
+        ]
+      },
+      "w2": {
+        "closed": false,
+        "received": [
+          "Spawn"
+        ]
+      }
+    },
+    "violation": {
+      "worker": "w1",
+      "kind": "other_worker",
+      "frame": "Started",
+      "id": 3
+    }
+  }
+}

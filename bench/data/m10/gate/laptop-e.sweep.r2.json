@@ -1,0 +1,1 @@
+{"label":"gate-sweep-r2","box":"laptop-e","workload":"sweep","n":144,"p":4,"t0":1794854396.873,"t1":1794854608.222,"makespan_s":211.349,"exit":0,"units":144,"digest":"a0eddfe0d71a8571","busy_cpu_s":844.00,"own_cpu_s":752.07,"foreign_cpu_s":91.93,"load1_before":4.36}

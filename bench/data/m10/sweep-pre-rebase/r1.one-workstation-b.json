@@ -1,0 +1,1 @@
+{"label":"r1-one-workstation-b","box":"workstation-b","workload":"sweep","n":144,"p":16,"t0":1794752653.270,"t1":1794752676.693,"makespan_s":23.422,"exit":0,"units":144,"digest":"a0eddfe0d71a8571","busy_cpu_s":365.62,"own_cpu_s":349.00,"foreign_cpu_s":16.62,"load1_before":3.04}

@@ -1,0 +1,15 @@
+{
+  "fields": {
+    "atime": "Keep",
+    "mode": 420,
+    "mtime": "Keep",
+    "path": "2f61",
+    "req": 14
+  },
+  "file": "SetAttr",
+  "frame": "File",
+  "hex": "270000000b0f0e00000000000000020000002f6102a4010000000000000000000000000000000000000000",
+  "name": "has_mode_of_2",
+  "outcome": "accept",
+  "why": "`has_mode` is 2. A receiver reads any non-zero `bool` as true, so this is a mode change to 0o644, not a stream error."
+}

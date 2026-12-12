@@ -1,0 +1,13 @@
+{
+  "cases": [
+    {
+      "fields": {
+        "id": 3,
+        "jobserver": "-j --jobserver-auth=fifo:/run/x",
+        "reason": "heartbeat_timeout"
+      },
+      "hex": "410000000c0300000000000000110000006865617274626561745f74696d656f75741f0000002d6a202d2d6a6f627365727665722d617574683d6669666f3a2f72756e2f78"
+    }
+  ],
+  "frame": "Rerun"
+}

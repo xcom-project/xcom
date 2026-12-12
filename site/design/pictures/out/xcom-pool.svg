@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-labelledby="pic-xcom-pool-t pic-xcom-pool-d" class="picture"><title id="pic-xcom-pool-t">A home machine shares work with a pool</title><desc id="pic-xcom-pool-d">A laptop sends work to a small computer, a tower and a workstation. In this example the workstation runs more tasks than the other workers.</desc><style>:root {
+  --pic-line: 2px;
+  --pic-detail: 1.25px;
+  --pic-text: 2.5px;
+  --pic-heading: 4px;
+  --pic-thread: 3px;
+  --pic-thread-quiet: 1.5px;
+  --pic-arrow: 2.5px;
+  --text-default: #23201b;
+  --text-muted: #605c55;
+  --bg-canvas: #fdfaf5;
+  --bg-subtle: #f7f4ef;
+  --border-control: #807b73;
+  --accent-thread: #046571;
+  --accent-interactive-hover: #c3eef5;
+  --accent-text: #016571;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text-default: #f0ece7;
+    --text-muted: #bfbab2;
+    --bg-canvas: #191714;
+    --bg-subtle: #1f1d1a;
+    --border-control: #807b73;
+    --accent-thread: #63ccdd;
+    --accent-interactive-hover: #023239;
+    --accent-text: #63ccdd;
+  }
+}
+.p-line, .p-paper, .p-detail, .p-dotted, .p-outline, .p-text, .p-head, .p-region, .p-thread, .p-thread-quiet,
+.p-chip, .p-chip-text, .p-arrow { vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.p-ground { fill: var(--bg-subtle); }
+.p-line { fill: none; stroke: var(--text-default); stroke-width: var(--pic-line); }
+.p-paper { fill: var(--bg-canvas); }
+.p-detail { fill: none; stroke: var(--border-control); stroke-width: var(--pic-detail); }
+.p-dotted { fill: none; stroke: var(--border-control); stroke-width: var(--pic-detail); stroke-dasharray: 2 5; }
+.p-outline { fill: none; stroke: var(--border-control); stroke-width: var(--pic-detail); stroke-dasharray: 4 4; }
+.p-text { fill: none; stroke: var(--text-muted); stroke-width: var(--pic-text); }
+.p-head { fill: none; stroke: var(--text-default); stroke-width: var(--pic-heading); }
+.p-region { fill: var(--accent-interactive-hover); stroke: var(--accent-thread); stroke-width: var(--pic-detail); }
+.p-thread { fill: none; stroke: var(--accent-thread); stroke-width: var(--pic-thread); }
+.p-thread-quiet { fill: none; stroke: var(--border-control); stroke-width: var(--pic-thread-quiet); }
+.p-knot { fill: var(--accent-thread); }
+.p-knot-quiet { fill: var(--border-control); }
+.p-chip { fill: var(--accent-interactive-hover); stroke: none; }
+.p-chip-text { fill: none; stroke: var(--accent-text); stroke-width: var(--pic-text); }
+.p-arrow { fill: none; stroke: var(--text-default); stroke-width: var(--pic-arrow); }
+.p-label { font-family: "Source Sans 3", system-ui, sans-serif; font-weight: 500; fill: var(--text-muted); }
+.p-step { font-family: "Source Sans 3", system-ui, sans-serif; font-weight: 600; fill: var(--text-default); font-variant-numeric: lining-nums; }
+</style><defs><symbol id="xcom-pool-laptop" viewBox="0 0 128 88"><rect class="p-paper p-line" x="13" y="1" width="102" height="72" rx="6" /><rect class="p-detail" x="21" y="9" width="86" height="56" rx="2" /><path class="p-paper p-line" d="M1 79H127L121 87H7Z" /></symbol><symbol id="xcom-pool-machine" viewBox="0 0 80 120"><rect class="p-paper p-line" x="1" y="1" width="78" height="118" rx="6" /><rect class="p-detail" x="8" y="8" width="64" height="48" rx="2" /><path class="p-detail" d="M16 72H64M16 80H64M16 88H64" /><circle class="p-detail" cx="40" cy="106" r="6" /></symbol><symbol id="xcom-pool-mini-box" viewBox="0 0 96 64"><rect class="p-paper p-line" x="1" y="1" width="94" height="62" rx="6" /><rect class="p-detail" x="8" y="8" width="64" height="48" rx="2" /><circle class="p-detail" cx="84" cy="32" r="5" /></symbol><symbol id="xcom-pool-process" viewBox="0 0 64 48"><rect class="p-paper p-line" x="1" y="1" width="62" height="46" rx="2" /><path class="p-detail" d="M1 13H63" /><path class="p-paper p-line" d="M25 21L25 41L43 31Z" /></symbol></defs><rect class="p-ground" width="480" height="320" rx="10" /><use href="#xcom-pool-laptop" x="176" y="8" width="128" height="88" /><use href="#xcom-pool-mini-box" x="24" y="200" width="96" height="64" /><use href="#xcom-pool-process" x="36" y="208" width="56" height="42" /><use href="#xcom-pool-machine" x="176" y="144" width="80" height="120" /><use href="#xcom-pool-process" x="184" y="152" width="56" height="42" /><use href="#xcom-pool-machine" x="328" y="120" width="96" height="144" /><rect class="p-region" x="336" y="128" width="80" height="62" rx="3" /><use href="#xcom-pool-process" x="340" y="130" width="56" height="42" /><use href="#xcom-pool-process" x="354" y="144" width="56" height="42" /><text class="p-label" x="256" y="124" font-size="20" text-anchor="middle">home</text><text class="p-label" x="72" y="296" font-size="20" text-anchor="middle">small box</text><text class="p-label" x="216" y="296" font-size="20" text-anchor="middle">tower</text><text class="p-label" x="376" y="296" font-size="20" text-anchor="middle">workstation</text><g class="p-wipe" style="--i:0;transform-origin:0% 50%"><path class="p-thread" d="M300 56C340 56 366 84 376 128" /><circle class="p-knot" cx="300" cy="56" r="5" /><circle class="p-knot" cx="376" cy="128" r="5" /></g><g class="p-wipe" style="--i:1;transform-origin:100% 50%"><path class="p-thread-quiet" d="M184 60C120 60 76 112 76 204" /><circle class="p-knot-quiet" cx="184" cy="60" r="3.5" /><circle class="p-knot-quiet" cx="76" cy="204" r="3.5" /></g><g class="p-wipe" style="--i:2;transform-origin:0% 50%"><path class="p-thread-quiet" d="M204 94C204 116 212 130 216 150" /><circle class="p-knot-quiet" cx="204" cy="94" r="3.5" /><circle class="p-knot-quiet" cx="216" cy="150" r="3.5" /></g></svg>

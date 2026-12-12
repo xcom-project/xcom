@@ -1,0 +1,13 @@
+{
+  "name": "its_home_is_admitted",
+  "why": "A worker that refuses the home it was granted to is no worker. Without this case a refuse-everything issuer passes every refusal case.",
+  "grant": {"cores": 2, "ttl_s": 300},
+  "steps": [
+    {"issue": "main", "home": "home"},
+    {"connect": "home"}
+  ],
+  "outcome": {
+    "issues": [{"ok": true}],
+    "connects": ["accepted"]
+  }
+}

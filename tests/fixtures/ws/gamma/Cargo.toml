@@ -1,0 +1,8 @@
+[package]
+name = "gamma"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+beta = { path = "../beta" }
+xmacro = { path = "../xmacro" }

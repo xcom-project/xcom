@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="urn:x-series:pictures" data-frame="figure"
+     data-title="A home machine shares work with a pool"
+     data-alt="A laptop sends work to a small computer, a tower and a workstation. In this example the workstation runs more tasks than the other workers.">
+  <use href="#laptop" x="176" y="8" width="128" height="88"/>
+  <use href="#mini-box" x="24" y="200" width="96" height="64"/>
+  <use href="#process" x="36" y="208" width="56" height="42"/>
+  <use href="#machine" x="176" y="144" width="80" height="120"/>
+  <use href="#process" x="184" y="152" width="56" height="42"/>
+  <use href="#machine" x="328" y="120" width="96" height="144"/>
+  <x:box x="336" y="128" w="80" h="62" radius="region" fill="region" edge="region"/>
+  <use href="#process" x="340" y="130" width="56" height="42"/>
+  <use href="#process" x="354" y="144" width="56" height="42"/>
+  <x:thread d="M184 60C120 60 76 112 76 204" kind="quiet" knots="both"/>
+  <x:thread d="M204 94C204 116 212 130 216 150" kind="quiet" knots="both"/>
+  <x:thread d="M300 56C340 56 366 84 376 128" knots="both"/>
+  <x:label x="256" y="124">home</x:label>
+  <x:label x="72" y="296">small box</x:label>
+  <x:label x="216" y="296">tower</x:label>
+  <x:label x="376" y="296">workstation</x:label>
+</svg>

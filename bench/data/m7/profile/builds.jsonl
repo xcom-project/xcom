@@ -1,0 +1,5 @@
+{"target_dir": "/home/user/xcom-bench/m7/profile-1/target/nushell", "cpu_s": 0.02, "wall_s": 0.06, "exit": 0}
+{"target_dir": "/home/user/xcom-bench/m7/profile-1/target/nushell", "cpu_s": 0.65, "wall_s": 2.76, "exit": 0}
+{"target_dir": "/home/user/xcom-bench/m7/profile-1/target/tracker", "cpu_s": 618.46, "wall_s": 440.70, "exit": 0}
+{"target_dir": "/home/user/xcom-bench/m7/profile-1/target/rust-analyzer", "cpu_s": 1037.08, "wall_s": 441.79, "exit": 0}
+{"target_dir": "/home/user/xcom-bench/m7/profile-1/target/nushell", "cpu_s": 1629.30, "wall_s": 558.45, "exit": 0}

@@ -1,0 +1,1 @@
+{"label":"r8-pool2","box":"workstation-a","workload":"sweep","n":144,"p":28,"t0":1794753926.617,"t1":1794753944.074,"makespan_s":17.457,"exit":0,"units":144,"digest":"a0eddfe0d71a8571","busy_cpu_s":203.73,"own_cpu_s":144.13,"foreign_cpu_s":59.60,"load1_before":4.09}

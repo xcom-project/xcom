@@ -1,0 +1,61 @@
+{
+  "name": "read_of_the_git_directory",
+  "why": "w1 lists ro/.git. If home lists it, a worker learns the names of git's objects and refs, and then reads them. Home answers ENOENT, as for a missing directory, and runs process 1 again at home when it ends.",
+  "workers": [
+    "w1"
+  ],
+  "steps": [
+    {
+      "spawn": "s1",
+      "on": "w1",
+      "id": 1
+    },
+    {
+      "from": "w1",
+      "frame": "File",
+      "file": "Dir",
+      "fields": {
+        "req": 1,
+        "path": "2f78636f6d2d7363656e6172696f2f726f2f2e676974"
+      },
+      "hex": "240000000b010100000000000000160000002f78636f6d2d7363656e6172696f2f726f2f2e676974"
+    },
+    {
+      "from": "w1",
+      "frame": "Exit",
+      "fields": {
+        "id": 1,
+        "status": {
+          "Code": 0
+        }
+      },
+      "hex": "0e0000000601000000000000000000000000"
+    }
+  ],
+  "outcome": {
+    "stubs": {
+      "s1": [
+        {
+          "frame": "Rerun",
+          "id": 1,
+          "reason": "unexported_path"
+        }
+      ]
+    },
+    "workers": {
+      "w1": {
+        "closed": false,
+        "received": [
+          "Spawn",
+          {
+            "frame": "File",
+            "file": "Failed",
+            "req": 1,
+            "errno": 2
+          }
+        ]
+      }
+    },
+    "violation": null
+  }
+}

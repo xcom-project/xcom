@@ -1,0 +1,12 @@
+{
+  "name": "xcom",
+  "owner": { "name": "xcom project" },
+  "description": "xcom: place compile and batch processes on paired machines.",
+  "plugins": [
+    {
+      "name": "xcom",
+      "source": "./plugins/xcom",
+      "description": "Run long, independent, CPU-heavy processes across paired machines, and follow the run with xcom's MCP server."
+    }
+  ]
+}

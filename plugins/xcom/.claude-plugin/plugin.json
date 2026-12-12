@@ -1,0 +1,10 @@
+{
+  "name": "xcom",
+  "version": "0.1.0",
+  "description": "Run long, independent, CPU-heavy processes across paired machines, and follow the run with xcom's MCP server.",
+  "author": { "name": "xcom project" },
+  "homepage": "https://github.com/xcom-project/xcom",
+  "repository": "https://github.com/xcom-project/xcom",
+  "license": "MIT OR Apache-2.0",
+  "keywords": ["distributed", "build", "mcp", "compute"]
+}

@@ -1,0 +1,66 @@
+{
+  "name": "write_in_a_read_only_root",
+  "why": "w1 creates a file in the read-only export as its own process 1. Home refuses it with EROFS and changes nothing.",
+  "workers": [
+    "w1"
+  ],
+  "steps": [
+    {
+      "spawn": "s1",
+      "on": "w1",
+      "id": 1
+    },
+    {
+      "from": "w1",
+      "frame": "File",
+      "file": "Create",
+      "fields": {
+        "req": 1,
+        "path": "2f78636f6d2d7363656e6172696f2f726f2f6e6577",
+        "mode": 420,
+        "exclusive": false,
+        "writer": 1
+      },
+      "hex": "300000000b0a0100000000000000150000002f78636f6d2d7363656e6172696f2f726f2f6e6577a4010000000100000000000000"
+    },
+    {
+      "from": "w1",
+      "frame": "Exit",
+      "fields": {
+        "id": 1,
+        "status": {
+          "Code": 0
+        }
+      },
+      "hex": "0e0000000601000000000000000000000000"
+    }
+  ],
+  "outcome": {
+    "stubs": {
+      "s1": [
+        {
+          "frame": "Exit",
+          "id": 1,
+          "status": {
+            "Code": 0
+          }
+        }
+      ]
+    },
+    "workers": {
+      "w1": {
+        "closed": false,
+        "received": [
+          "Spawn",
+          {
+            "frame": "File",
+            "file": "Failed",
+            "req": 1,
+            "errno": 30
+          }
+        ]
+      }
+    },
+    "violation": null
+  }
+}

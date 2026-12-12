@@ -1,0 +1,74 @@
+{
+  "cases": [
+    {
+      "fields": {
+        "entries": [
+          {
+            "attr": {
+              "kind": "File",
+              "mode": 420,
+              "nlink": 1,
+              "validator": {
+                "ctime_ns": -5,
+                "ino": 42,
+                "mtime_ns": 1700000000123456789,
+                "size": 10
+              }
+            },
+            "name": "612e7273"
+          },
+          {
+            "attr": {
+              "kind": "Dir",
+              "mode": 420,
+              "nlink": 1,
+              "validator": {
+                "ctime_ns": -5,
+                "ino": 42,
+                "mtime_ns": 1700000000123456789,
+                "size": 4096
+              }
+            },
+            "name": "737263"
+          }
+        ],
+        "lease": "Watched",
+        "req": 3
+      },
+      "hex": "700000000b030300000000000000010200000004000000612e727300a4010000010000002a000000000000000a0000000000000015cd853dfe9c9717fbffffffffffffff0300000073726301a4010000010000002a00000000000000001000000000000015cd853dfe9c9717fbffffffffffffff"
+    },
+    {
+      "fields": {
+        "entries": [],
+        "lease": "Static",
+        "req": 4
+      },
+      "hex": "0f0000000b0304000000000000000200000000"
+    },
+    {
+      "fields": {
+        "entries": [
+          {
+            "attr": {
+              "kind": "File",
+              "mode": 420,
+              "nlink": 1,
+              "validator": {
+                "ctime_ns": -5,
+                "ino": 42,
+                "mtime_ns": 1700000000123456789,
+                "size": 10
+              }
+            },
+            "name": "612e7273"
+          }
+        ],
+        "lease": "None",
+        "req": 20
+      },
+      "hex": "400000000b031400000000000000000100000004000000612e727300a4010000010000002a000000000000000a0000000000000015cd853dfe9c9717fbffffffffffffff"
+    }
+  ],
+  "file": "Listing",
+  "frame": "File"
+}

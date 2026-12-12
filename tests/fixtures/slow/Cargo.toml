@@ -1,0 +1,7 @@
+[workspace]
+resolver = "2"
+members = ["spin1", "spin2", "spin3", "spin4", "app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"

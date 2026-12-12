@@ -1,0 +1,14 @@
+{
+  "name": "revoke_twice_gives_one_end",
+  "why": "A client retries a revoke it did not hear the answer to. The second revoke must give the same end as the first and no error.",
+  "grant": {"cores": 2, "ttl_s": 300},
+  "steps": [
+    {"issue": "main", "home": "home"},
+    {"revoke": "main"},
+    {"revoke": "main"}
+  ],
+  "outcome": {
+    "issues": [{"ok": true}],
+    "revokes": [{"final": "stopped"}, {"final": "stopped", "same_final_as": 0}]
+  }
+}

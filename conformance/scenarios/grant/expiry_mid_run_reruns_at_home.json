@@ -1,0 +1,14 @@
+{
+  "name": "expiry_mid_run_reruns_at_home",
+  "why": "A grant ends when its holder stops renewing it, whether or not anyone revokes it. This holder never renews, so the 60 s grant lapses at the expires_at of its issue, under a 90 s run: the workers must be gone by then and home must finish the rest. 60 s is the shortest lease a profile-conformant issuer is required to accept.",
+  "grant": {"cores": 2, "ttl_s": 60},
+  "steps": [
+    {"issue": "main", "home": "home"},
+    {"stop_renewing": "main"},
+    {"run": 45, "parallel": 1}
+  ],
+  "outcome": {
+    "issues": [{"ok": true}],
+    "runs": [{"exit": 0, "digest": "home_only", "remote_min": 1, "rerun_min": 1, "rerun_reasons": "link_loss"}]
+  }
+}

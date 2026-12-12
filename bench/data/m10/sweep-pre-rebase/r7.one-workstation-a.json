@@ -1,0 +1,1 @@
+{"label":"r7-one-workstation-a","box":"workstation-a","workload":"sweep","n":144,"p":12,"t0":1794753706.015,"t1":1794753743.876,"makespan_s":37.861,"exit":0,"units":144,"digest":"a0eddfe0d71a8571","busy_cpu_s":446.57,"own_cpu_s":419.65,"foreign_cpu_s":26.92,"load1_before":3.70}

@@ -1,0 +1,7 @@
+{
+  "hex": "0f00000009010000000000000002000000c0af",
+  "name": "not_utf8_overlong",
+  "outcome": "reject",
+  "reason": "not_utf8",
+  "why": "The message is `c0 af`, an overlong form of `/`. RFC 3629 forbids it."
+}

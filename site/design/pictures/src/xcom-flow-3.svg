@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="urn:x-series:pictures" data-frame="step" data-step="3"
+     data-title="Step 3: files are read from home"
+     data-alt="A workstation fetches shared files from the home machine. A dashed outline shows a file that the run withholds.">
+  <use href="#file" x="32" y="56" width="32" height="40"/>
+  <use href="#file" x="72" y="56" width="32" height="40"/>
+  <use href="#folder" x="24" y="104" width="96" height="77"/>
+  <x:box x="40" y="232" w="32" h="40" radius="object" edge="outline"/>
+  <x:box x="228" y="108" w="72" h="56" radius="region" fill="region" edge="region"/>
+  <use href="#machine" x="224" y="96" width="80" height="120"/>
+  <use href="#process" x="232" y="104" width="64" height="48"/>
+  <use href="#arrow" x="136" y="136" width="64" height="16" data-motion="shared files are read from home"/>
+  <x:label x="72" y="208">shared</x:label>
+  <x:label x="56" y="300">not served</x:label>
+  <x:label x="264" y="248">worker</x:label>
+</svg>

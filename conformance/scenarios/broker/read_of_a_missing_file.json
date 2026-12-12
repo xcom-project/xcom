@@ -1,0 +1,63 @@
+{
+  "name": "read_of_a_missing_file",
+  "why": "Control: w1 reads ro/absent, which does not exist at home. Home answers ENOENT and process 1 keeps its real exit. A broker that runs every process again after any ENOENT passes the withheld cases and fails here.",
+  "workers": [
+    "w1"
+  ],
+  "steps": [
+    {
+      "spawn": "s1",
+      "on": "w1",
+      "id": 1
+    },
+    {
+      "from": "w1",
+      "frame": "File",
+      "file": "Get",
+      "fields": {
+        "req": 1,
+        "path": "2f78636f6d2d7363656e6172696f2f726f2f616273656e74"
+      },
+      "hex": "260000000b020100000000000000180000002f78636f6d2d7363656e6172696f2f726f2f616273656e74"
+    },
+    {
+      "from": "w1",
+      "frame": "Exit",
+      "fields": {
+        "id": 1,
+        "status": {
+          "Code": 0
+        }
+      },
+      "hex": "0e0000000601000000000000000000000000"
+    }
+  ],
+  "outcome": {
+    "stubs": {
+      "s1": [
+        {
+          "frame": "Exit",
+          "id": 1,
+          "status": {
+            "Code": 0
+          }
+        }
+      ]
+    },
+    "workers": {
+      "w1": {
+        "closed": false,
+        "received": [
+          "Spawn",
+          {
+            "frame": "File",
+            "file": "Failed",
+            "req": 1,
+            "errno": 2
+          }
+        ]
+      }
+    },
+    "violation": null
+  }
+}

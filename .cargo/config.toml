@@ -1,0 +1,6 @@
+# ring compiles C and assembly for the musl target, and cc-rs looks for
+# x86_64-linux-musl-gcc, which the build host does not have. ring's code needs no libc
+# header, so the host gcc builds it and the result still links static (checked
+# on a NixOS build host, 2026-11-16). A set environment wins.
+[env]
+CC_x86_64_unknown_linux_musl = { value = "gcc", force = false }

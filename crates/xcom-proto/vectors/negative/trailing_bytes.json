@@ -1,0 +1,7 @@
+{
+  "hex": "060000000e0a00000000",
+  "name": "trailing_bytes",
+  "outcome": "reject",
+  "reason": "trailing_bytes",
+  "why": "A `Probe` frame with one byte after its last field."
+}

@@ -1,0 +1,141 @@
+{
+  "name": "missing_and_withheld_names_get_the_same_reply",
+  "why": "w1 guesses names in the read-only export: a Stat, a Get and a Dir of a name that does not exist, each followed by the same request for a name that exists at home and is withheld. Each pair of replies pins every field of Failed, so the two are the same bytes. If they differ, a hostile worker learns whether a guessed name such as .env exists.",
+  "workers": [
+    "w1"
+  ],
+  "steps": [
+    {
+      "spawn": "s1",
+      "on": "w1",
+      "id": 1
+    },
+    {
+      "from": "w1",
+      "frame": "File",
+      "file": "Stat",
+      "fields": {
+        "req": 1,
+        "path": "2f78636f6d2d7363656e6172696f2f726f2f616273656e74"
+      },
+      "hex": "260000000b080100000000000000180000002f78636f6d2d7363656e6172696f2f726f2f616273656e74"
+    },
+    {
+      "from": "w1",
+      "frame": "File",
+      "file": "Stat",
+      "fields": {
+        "req": 1,
+        "path": "2f78636f6d2d7363656e6172696f2f726f2f756e747261636b6564"
+      },
+      "hex": "290000000b0801000000000000001b0000002f78636f6d2d7363656e6172696f2f726f2f756e747261636b6564"
+    },
+    {
+      "from": "w1",
+      "frame": "File",
+      "file": "Get",
+      "fields": {
+        "req": 2,
+        "path": "2f78636f6d2d7363656e6172696f2f726f2f616273656e74"
+      },
+      "hex": "260000000b020200000000000000180000002f78636f6d2d7363656e6172696f2f726f2f616273656e74"
+    },
+    {
+      "from": "w1",
+      "frame": "File",
+      "file": "Get",
+      "fields": {
+        "req": 2,
+        "path": "2f78636f6d2d7363656e6172696f2f726f2f2e6769742f636f6e666967"
+      },
+      "hex": "2b0000000b0202000000000000001d0000002f78636f6d2d7363656e6172696f2f726f2f2e6769742f636f6e666967"
+    },
+    {
+      "from": "w1",
+      "frame": "File",
+      "file": "Dir",
+      "fields": {
+        "req": 3,
+        "path": "2f78636f6d2d7363656e6172696f2f726f2f6e6f2d737563682d646972"
+      },
+      "hex": "2b0000000b0103000000000000001d0000002f78636f6d2d7363656e6172696f2f726f2f6e6f2d737563682d646972"
+    },
+    {
+      "from": "w1",
+      "frame": "File",
+      "file": "Dir",
+      "fields": {
+        "req": 3,
+        "path": "2f78636f6d2d7363656e6172696f2f726f2f2e676974"
+      },
+      "hex": "240000000b010300000000000000160000002f78636f6d2d7363656e6172696f2f726f2f2e676974"
+    },
+    {
+      "from": "w1",
+      "frame": "Exit",
+      "fields": {
+        "id": 1,
+        "status": {
+          "Code": 0
+        }
+      },
+      "hex": "0e0000000601000000000000000000000000"
+    }
+  ],
+  "outcome": {
+    "stubs": {
+      "s1": [
+        {
+          "frame": "Rerun",
+          "id": 1,
+          "reason": "unexported_path"
+        }
+      ]
+    },
+    "workers": {
+      "w1": {
+        "closed": false,
+        "received": [
+          "Spawn",
+          {
+            "frame": "File",
+            "file": "Failed",
+            "req": 1,
+            "errno": 2
+          },
+          {
+            "frame": "File",
+            "file": "Failed",
+            "req": 1,
+            "errno": 2
+          },
+          {
+            "frame": "File",
+            "file": "Failed",
+            "req": 2,
+            "errno": 2
+          },
+          {
+            "frame": "File",
+            "file": "Failed",
+            "req": 2,
+            "errno": 2
+          },
+          {
+            "frame": "File",
+            "file": "Failed",
+            "req": 3,
+            "errno": 2
+          },
+          {
+            "frame": "File",
+            "file": "Failed",
+            "req": 3,
+            "errno": 2
+          }
+        ]
+      }
+    },
+    "violation": null
+  }
+}

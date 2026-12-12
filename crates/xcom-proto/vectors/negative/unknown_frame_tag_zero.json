@@ -1,0 +1,7 @@
+{
+  "hex": "09000000000000000000000000",
+  "name": "unknown_frame_tag_zero",
+  "outcome": "reject",
+  "reason": "unknown_frame_tag",
+  "why": "Frame tag 0 is not in use."
+}

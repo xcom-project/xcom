@@ -1,0 +1,7 @@
+{
+  "hex": "0f00000009010000000000000002000000fffe",
+  "name": "not_utf8_invalid_byte",
+  "outcome": "reject",
+  "reason": "not_utf8",
+  "why": "The message bytes `ff fe` are not UTF-8."
+}

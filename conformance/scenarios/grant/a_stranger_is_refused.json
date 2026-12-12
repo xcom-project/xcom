@@ -1,0 +1,14 @@
+{
+  "name": "a_stranger_is_refused",
+  "why": "Any device that can reach a worker address could start programs on it if the worker trusted more than the granted home. A stranger that the worker never paired must get access_denied.",
+  "grant": {"cores": 2, "ttl_s": 300},
+  "steps": [
+    {"issue": "main", "home": "home"},
+    {"connect": "home"},
+    {"connect": "stranger"}
+  ],
+  "outcome": {
+    "issues": [{"ok": true}],
+    "connects": ["accepted", "access_denied"]
+  }
+}

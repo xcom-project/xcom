@@ -1,0 +1,94 @@
+workstation-a busy cores 0.13
+workstation-b busy cores 0.30
+workstation-c busy cores 0.08
+workstation-a busy cores 0.15
+workstation-b busy cores 0.31
+workstation-a quiet after 21 s
+workstation-b quiet after 21 s
+workstation-c busy cores 0.06
+workstation-c quiet after 21 s
+workstation-b busy cores 0.95
+workstation-a busy cores 0.45
+workstation-c busy cores 0.07
+workstation-b busy cores 1.36
+workstation-a busy cores 1.27
+workstation-a quiet after 20 s
+workstation-c busy cores 1.36
+workstation-b busy cores 1.31
+workstation-c busy cores 0.78
+workstation-b busy cores 1.53
+workstation-c busy cores 0.07
+workstation-b busy cores 1.46
+workstation-c busy cores 0.07
+workstation-c quiet after 52 s
+workstation-b busy cores 1.50
+workstation-b busy cores 1.49
+workstation-b busy cores 1.45
+workstation-b busy cores 1.45
+workstation-b busy cores 1.66
+workstation-b busy cores 0.55
+workstation-b busy cores 0.32
+workstation-b quiet after 125 s
+workstation-b busy cores 0.29
+workstation-a busy cores 0.13
+workstation-c busy cores 0.08
+workstation-b busy cores 0.34
+workstation-a busy cores 0.13
+workstation-b quiet after 21 s
+workstation-a quiet after 21 s
+workstation-c busy cores 0.09
+workstation-c quiet after 21 s
+workstation-a busy cores 0.14
+workstation-c busy cores 0.08
+workstation-b busy cores 0.30
+workstation-c busy cores 0.07
+workstation-a busy cores 0.13
+workstation-c quiet after 21 s
+workstation-b busy cores 0.30
+workstation-a quiet after 21 s
+workstation-b quiet after 21 s
+workstation-a busy cores 0.14
+workstation-c busy cores 0.07
+workstation-b busy cores 0.31
+workstation-a busy cores 0.14
+workstation-a quiet after 20 s
+workstation-c busy cores 0.08
+workstation-b busy cores 0.38
+workstation-c quiet after 21 s
+workstation-b quiet after 21 s
+workstation-b busy cores 0.30
+workstation-a busy cores 0.14
+workstation-c busy cores 0.09
+workstation-a busy cores 0.14
+workstation-b busy cores 0.33
+workstation-a quiet after 20 s
+workstation-c busy cores 0.07
+workstation-b quiet after 20 s
+workstation-c quiet after 20 s
+workstation-a busy cores 0.15
+workstation-b busy cores 0.31
+workstation-c busy cores 0.07
+workstation-b busy cores 0.32
+workstation-b quiet after 20 s
+workstation-a busy cores 0.14
+workstation-a quiet after 20 s
+workstation-c busy cores 0.09
+workstation-c quiet after 20 s
+workstation-a busy cores 0.12
+workstation-b busy cores 0.35
+workstation-c busy cores 0.08
+workstation-a busy cores 0.13
+workstation-b busy cores 0.42
+workstation-a quiet after 20 s
+workstation-b quiet after 20 s
+workstation-c busy cores 0.07
+workstation-c quiet after 21 s
+workstation-a busy cores 0.12
+workstation-c busy cores 0.06
+workstation-b busy cores 0.31
+workstation-a busy cores 0.16
+workstation-a quiet after 21 s
+workstation-b busy cores 0.32
+workstation-c busy cores 0.07
+workstation-b quiet after 21 s
+workstation-c quiet after 21 s

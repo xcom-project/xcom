@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="urn:x-series:pictures" data-frame="figure"
+     data-title="A worker runs the program"
+     data-alt="The illustration shows the program running on a workstation and its output returning to the home machine.">
+  <use href="#laptop" x="32" y="104" width="224" height="154"/>
+  <x:box x="82" y="124" w="132" h="90" radius="region" edge="outline"/>
+  <use href="#process" x="96" y="132" width="96" height="72"/>
+  <use href="#machine" x="344" y="56" width="112" height="168"/>
+  <x:box x="352" y="72" w="96" h="72" radius="region" fill="region" edge="region"/>
+  <use href="#process" x="352" y="72" width="96" height="72"/>
+  <x:thread d="M192 168C256 168 280 108 352 108" knots="both"/>
+  <x:label x="144" y="288">home</x:label>
+  <x:label x="400" y="264">worker</x:label>
+</svg>

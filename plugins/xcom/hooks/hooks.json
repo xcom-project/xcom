@@ -1,0 +1,20 @@
+{
+  "description": "Ask before xcom starts a command: the run tool executes argv on this machine.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__plugin_xcom_xcom__run",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf",
+            "args": [
+              "%s",
+              "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"xcom run starts a command on this machine with your privileges and places its processes on paired machines. Check argv, cwd and workers.\"}}"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

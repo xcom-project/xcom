@@ -1,0 +1,1 @@
+{"label":"r8-one-workstation-a","box":"workstation-a","workload":"sweep","n":144,"p":12,"t0":1794757457.060,"t1":1794757502.308,"makespan_s":45.248,"exit":0,"units":144,"digest":"a0eddfe0d71a8571","busy_cpu_s":533.16,"own_cpu_s":408.37,"foreign_cpu_s":124.79,"load1_before":5.75}

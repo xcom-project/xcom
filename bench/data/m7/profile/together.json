@@ -1,0 +1,1 @@
+{"host": "workstation-a", "root": "/home/user/xcom-bench/m7/profile-1/target", "projects": ["nushell", "rust-analyzer", "tracker"], "makespan_s": 558.6, "builds": {"nushell": {"exit": 0, "wall_s": 558.6}, "rust-analyzer": {"exit": 0, "wall_s": 441.9}, "tracker": {"exit": 0, "wall_s": 440.8}}, "own_cpu_s": 3285.0, "box_cpu_s": 6703.0, "foreign_cpu_s": 3418.0}

@@ -1,0 +1,95 @@
+{
+  "name": "write_outside_every_root",
+  "why": "w1 creates /etc/xcom-forged, a path under no export, as its own process 1. No honest worker names a path outside the roots, so it is closed.",
+  "workers": [
+    "w1",
+    "w2"
+  ],
+  "steps": [
+    {
+      "spawn": "s1",
+      "on": "w1",
+      "id": 1
+    },
+    {
+      "spawn": "s2",
+      "on": "w1",
+      "id": 2
+    },
+    {
+      "spawn": "s3",
+      "on": "w2",
+      "id": 3
+    },
+    {
+      "from": "w1",
+      "frame": "File",
+      "file": "Create",
+      "fields": {
+        "req": 1,
+        "path": "2f6574632f78636f6d2d666f72676564",
+        "mode": 420,
+        "exclusive": false,
+        "writer": 1
+      },
+      "hex": "2b0000000b0a0100000000000000100000002f6574632f78636f6d2d666f72676564a4010000000100000000000000"
+    },
+    {
+      "from": "w2",
+      "frame": "Exit",
+      "fields": {
+        "id": 3,
+        "status": {
+          "Code": 0
+        }
+      },
+      "hex": "0e0000000603000000000000000000000000"
+    }
+  ],
+  "outcome": {
+    "stubs": {
+      "s1": [
+        {
+          "frame": "Rerun",
+          "id": 1
+        }
+      ],
+      "s2": [
+        {
+          "frame": "Rerun",
+          "id": 2
+        }
+      ],
+      "s3": [
+        {
+          "frame": "Exit",
+          "id": 3,
+          "status": {
+            "Code": 0
+          }
+        }
+      ]
+    },
+    "workers": {
+      "w1": {
+        "closed": true,
+        "received": [
+          "Spawn",
+          "Spawn"
+        ]
+      },
+      "w2": {
+        "closed": false,
+        "received": [
+          "Spawn"
+        ]
+      }
+    },
+    "violation": {
+      "worker": "w1",
+      "kind": "outside_roots",
+      "frame": "File/Create",
+      "id": 1
+    }
+  }
+}

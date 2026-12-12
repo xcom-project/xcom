@@ -1,0 +1,2054 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "$description": "Core layer shared by every product: type, space, neutrals, signal colours, motion, pictures. A product file adds the accent ramp and the wordmark. DTCG 2025.10. Edit, then run `python3 site/design/build.py`.",
+  "palette": {
+    "$type": "color",
+    "light": {
+      "grey": {
+        "$description": "Warm grey, hue 80: paper and ink.",
+        "1": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.985,
+              0.007,
+              80
+            ],
+            "alpha": 1,
+            "hex": "#fdfaf5"
+          }
+        },
+        "2": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.968,
+              0.008,
+              80
+            ],
+            "alpha": 1,
+            "hex": "#f7f4ef"
+          }
+        },
+        "3": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.944,
+              0.01,
+              80
+            ],
+            "alpha": 1,
+            "hex": "#f0ece5"
+          }
+        },
+        "4": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.921,
+              0.011,
+              80
+            ],
+            "alpha": 1,
+            "hex": "#e9e4dd"
+          }
+        },
+        "5": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.898,
+              0.012,
+              80
+            ],
+            "alpha": 1,
+            "hex": "#e2ddd5"
+          }
+        },
+        "6": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.868,
+              0.013,
+              80
+            ],
+            "alpha": 1,
+            "hex": "#d8d3ca"
+          }
+        },
+        "7": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.826,
+              0.014,
+              80
+            ],
+            "alpha": 1,
+            "hex": "#cbc5bc"
+          }
+        },
+        "8": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.752,
+              0.015,
+              80
+            ],
+            "alpha": 1,
+            "hex": "#b4aea4"
+          }
+        },
+        "9": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.585,
+              0.013,
+              80
+            ],
+            "alpha": 1,
+            "hex": "#807b73"
+          }
+        },
+        "10": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.545,
+              0.013,
+              80
+            ],
+            "alpha": 1,
+            "hex": "#746f68"
+          }
+        },
+        "11": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.475,
+              0.012,
+              80
+            ],
+            "alpha": 1,
+            "hex": "#605c55"
+          }
+        },
+        "12": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.245,
+              0.01,
+              80
+            ],
+            "alpha": 1,
+            "hex": "#23201b"
+          }
+        }
+      },
+      "green": {
+        "$description": "Success.",
+        "1": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.985,
+              0.008,
+              152
+            ],
+            "alpha": 1,
+            "hex": "#f6fcf7"
+          }
+        },
+        "2": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.968,
+              0.015,
+              152
+            ],
+            "alpha": 1,
+            "hex": "#edf8f0"
+          }
+        },
+        "3": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.944,
+              0.03,
+              152
+            ],
+            "alpha": 1,
+            "hex": "#def3e3"
+          }
+        },
+        "4": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.921,
+              0.045,
+              152
+            ],
+            "alpha": 1,
+            "hex": "#d0eed6"
+          }
+        },
+        "5": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.898,
+              0.055,
+              152
+            ],
+            "alpha": 1,
+            "hex": "#c3e8cc"
+          }
+        },
+        "6": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.868,
+              0.065,
+              152
+            ],
+            "alpha": 1,
+            "hex": "#b5e1bf"
+          }
+        },
+        "7": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.826,
+              0.08,
+              152
+            ],
+            "alpha": 1,
+            "hex": "#9fd6ad"
+          }
+        },
+        "8": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.752,
+              0.1,
+              152
+            ],
+            "alpha": 1,
+            "hex": "#7dc18f"
+          }
+        },
+        "9": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.53,
+              0.12,
+              152
+            ],
+            "alpha": 1,
+            "hex": "#267f47"
+          }
+        },
+        "10": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.49,
+              0.115,
+              152
+            ],
+            "alpha": 1,
+            "hex": "#1d723e"
+          }
+        },
+        "11": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.47,
+              0.11,
+              152
+            ],
+            "alpha": 1,
+            "hex": "#1b6c3a"
+          }
+        },
+        "12": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.27,
+              0.06,
+              152
+            ],
+            "alpha": 1,
+            "hex": "#0a2f17"
+          }
+        }
+      },
+      "amber": {
+        "$description": "Warning.",
+        "1": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.985,
+              0.01,
+              75
+            ],
+            "alpha": 1,
+            "hex": "#fef9f3"
+          }
+        },
+        "2": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.968,
+              0.02,
+              75
+            ],
+            "alpha": 1,
+            "hex": "#fdf3e6"
+          }
+        },
+        "3": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.944,
+              0.04,
+              75
+            ],
+            "alpha": 1,
+            "hex": "#fde9d0"
+          }
+        },
+        "4": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.921,
+              0.06,
+              75
+            ],
+            "alpha": 1,
+            "hex": "#fde0b9"
+          }
+        },
+        "5": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.898,
+              0.075,
+              75
+            ],
+            "alpha": 1,
+            "hex": "#fbd7a6"
+          }
+        },
+        "6": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.868,
+              0.085,
+              75
+            ],
+            "alpha": 1,
+            "hex": "#f5cc95"
+          }
+        },
+        "7": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.826,
+              0.1,
+              75
+            ],
+            "alpha": 1,
+            "hex": "#ecbd7b"
+          }
+        },
+        "8": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.752,
+              0.12,
+              75
+            ],
+            "alpha": 1,
+            "hex": "#dba350"
+          }
+        },
+        "9": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.79,
+              0.155,
+              75
+            ],
+            "alpha": 1,
+            "hex": "#f4aa2c"
+          }
+        },
+        "10": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.75,
+              0.15,
+              75
+            ],
+            "alpha": 1,
+            "hex": "#e49e22"
+          }
+        },
+        "11": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.5,
+              0.1,
+              75
+            ],
+            "alpha": 1,
+            "hex": "#845a0f"
+          }
+        },
+        "12": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.29,
+              0.05,
+              75
+            ],
+            "alpha": 1,
+            "hex": "#3a270b"
+          }
+        }
+      },
+      "red": {
+        "$description": "Danger.",
+        "1": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.985,
+              0.006,
+              27
+            ],
+            "alpha": 1,
+            "hex": "#fef9f8"
+          }
+        },
+        "2": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.968,
+              0.013,
+              27
+            ],
+            "alpha": 1,
+            "hex": "#fdf1f0"
+          }
+        },
+        "3": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.944,
+              0.03,
+              27
+            ],
+            "alpha": 1,
+            "hex": "#ffe6e2"
+          }
+        },
+        "4": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.921,
+              0.045,
+              27
+            ],
+            "alpha": 1,
+            "hex": "#fedcd7"
+          }
+        },
+        "5": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.898,
+              0.06,
+              27
+            ],
+            "alpha": 1,
+            "hex": "#fed1cb"
+          }
+        },
+        "6": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.868,
+              0.075,
+              27
+            ],
+            "alpha": 1,
+            "hex": "#fec3bb"
+          }
+        },
+        "7": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.826,
+              0.095,
+              27
+            ],
+            "alpha": 1,
+            "hex": "#feaea5"
+          }
+        },
+        "8": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.752,
+              0.12,
+              27
+            ],
+            "alpha": 1,
+            "hex": "#f19085"
+          }
+        },
+        "9": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.54,
+              0.185,
+              27
+            ],
+            "alpha": 1,
+            "hex": "#c3302c"
+          }
+        },
+        "10": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.5,
+              0.18,
+              27
+            ],
+            "alpha": 1,
+            "hex": "#b32322"
+          }
+        },
+        "11": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.5,
+              0.16,
+              27
+            ],
+            "alpha": 1,
+            "hex": "#ac312c"
+          }
+        },
+        "12": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.28,
+              0.08,
+              27
+            ],
+            "alpha": 1,
+            "hex": "#491512"
+          }
+        }
+      }
+    },
+    "dark": {
+      "grey": {
+        "$description": "Warm grey, hue 80: paper and ink.",
+        "1": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.205,
+              0.006,
+              80
+            ],
+            "alpha": 1,
+            "hex": "#191714"
+          }
+        },
+        "2": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.232,
+              0.007,
+              80
+            ],
+            "alpha": 1,
+            "hex": "#1f1d1a"
+          }
+        },
+        "3": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.265,
+              0.008,
+              80
+            ],
+            "alpha": 1,
+            "hex": "#272521"
+          }
+        },
+        "4": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.292,
+              0.009,
+              80
+            ],
+            "alpha": 1,
+            "hex": "#2e2b27"
+          }
+        },
+        "5": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.32,
+              0.01,
+              80
+            ],
+            "alpha": 1,
+            "hex": "#36322d"
+          }
+        },
+        "6": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.355,
+              0.011,
+              80
+            ],
+            "alpha": 1,
+            "hex": "#3f3b35"
+          }
+        },
+        "7": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.41,
+              0.012,
+              80
+            ],
+            "alpha": 1,
+            "hex": "#4e4a43"
+          }
+        },
+        "8": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.49,
+              0.013,
+              80
+            ],
+            "alpha": 1,
+            "hex": "#646058"
+          }
+        },
+        "9": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.585,
+              0.013,
+              80
+            ],
+            "alpha": 1,
+            "hex": "#807b73"
+          }
+        },
+        "10": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.635,
+              0.012,
+              80
+            ],
+            "alpha": 1,
+            "hex": "#8e8a83"
+          }
+        },
+        "11": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.79,
+              0.012,
+              80
+            ],
+            "alpha": 1,
+            "hex": "#bfbab2"
+          }
+        },
+        "12": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.945,
+              0.008,
+              80
+            ],
+            "alpha": 1,
+            "hex": "#f0ece7"
+          }
+        }
+      },
+      "green": {
+        "$description": "Success.",
+        "1": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.205,
+              0.015,
+              152
+            ],
+            "alpha": 1,
+            "hex": "#121914"
+          }
+        },
+        "2": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.232,
+              0.025,
+              152
+            ],
+            "alpha": 1,
+            "hex": "#142118"
+          }
+        },
+        "3": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.265,
+              0.04,
+              152
+            ],
+            "alpha": 1,
+            "hex": "#152b1b"
+          }
+        },
+        "4": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.292,
+              0.05,
+              152
+            ],
+            "alpha": 1,
+            "hex": "#17331f"
+          }
+        },
+        "5": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.32,
+              0.06,
+              152
+            ],
+            "alpha": 1,
+            "hex": "#183b23"
+          }
+        },
+        "6": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.355,
+              0.07,
+              152
+            ],
+            "alpha": 1,
+            "hex": "#1b4629"
+          }
+        },
+        "7": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.41,
+              0.085,
+              152
+            ],
+            "alpha": 1,
+            "hex": "#1f5733"
+          }
+        },
+        "8": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.49,
+              0.1,
+              152
+            ],
+            "alpha": 1,
+            "hex": "#2c7043"
+          }
+        },
+        "9": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.62,
+              0.13,
+              152
+            ],
+            "alpha": 1,
+            "hex": "#3d9c5e"
+          }
+        },
+        "10": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.66,
+              0.13,
+              152
+            ],
+            "alpha": 1,
+            "hex": "#4aa969"
+          }
+        },
+        "11": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.79,
+              0.11,
+              152
+            ],
+            "alpha": 1,
+            "hex": "#82cf98"
+          }
+        },
+        "12": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.93,
+              0.04,
+              152
+            ],
+            "alpha": 1,
+            "hex": "#d5f0db"
+          }
+        }
+      },
+      "amber": {
+        "$description": "Warning.",
+        "1": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.205,
+              0.015,
+              75
+            ],
+            "alpha": 1,
+            "hex": "#1b1610"
+          }
+        },
+        "2": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.232,
+              0.025,
+              75
+            ],
+            "alpha": 1,
+            "hex": "#241c10"
+          }
+        },
+        "3": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.265,
+              0.035,
+              75
+            ],
+            "alpha": 1,
+            "hex": "#2f2311"
+          }
+        },
+        "4": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.292,
+              0.045,
+              75
+            ],
+            "alpha": 1,
+            "hex": "#392810"
+          }
+        },
+        "5": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.32,
+              0.055,
+              75
+            ],
+            "alpha": 1,
+            "hex": "#432e0e"
+          }
+        },
+        "6": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.355,
+              0.065,
+              75
+            ],
+            "alpha": 1,
+            "hex": "#4f360e"
+          }
+        },
+        "7": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.41,
+              0.08,
+              75
+            ],
+            "alpha": 1,
+            "hex": "#63430c"
+          }
+        },
+        "8": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.49,
+              0.095,
+              75
+            ],
+            "alpha": 1,
+            "hex": "#7f5714"
+          }
+        },
+        "9": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.79,
+              0.155,
+              75
+            ],
+            "alpha": 1,
+            "hex": "#f4aa2c"
+          }
+        },
+        "10": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.83,
+              0.14,
+              75
+            ],
+            "alpha": 1,
+            "hex": "#fcb953"
+          }
+        },
+        "11": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.82,
+              0.12,
+              75
+            ],
+            "alpha": 1,
+            "hex": "#f2b966"
+          }
+        },
+        "12": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.94,
+              0.04,
+              75
+            ],
+            "alpha": 1,
+            "hex": "#fbe8ce"
+          }
+        }
+      },
+      "red": {
+        "$description": "Danger.",
+        "1": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.205,
+              0.02,
+              27
+            ],
+            "alpha": 1,
+            "hex": "#201412"
+          }
+        },
+        "2": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.232,
+              0.03,
+              27
+            ],
+            "alpha": 1,
+            "hex": "#2a1816"
+          }
+        },
+        "3": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.265,
+              0.045,
+              27
+            ],
+            "alpha": 1,
+            "hex": "#381c19"
+          }
+        },
+        "4": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.292,
+              0.06,
+              27
+            ],
+            "alpha": 1,
+            "hex": "#451f1b"
+          }
+        },
+        "5": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.32,
+              0.075,
+              27
+            ],
+            "alpha": 1,
+            "hex": "#53211d"
+          }
+        },
+        "6": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.355,
+              0.085,
+              27
+            ],
+            "alpha": 1,
+            "hex": "#612722"
+          }
+        },
+        "7": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.41,
+              0.1,
+              27
+            ],
+            "alpha": 1,
+            "hex": "#77312b"
+          }
+        },
+        "8": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.49,
+              0.12,
+              27
+            ],
+            "alpha": 1,
+            "hex": "#994139"
+          }
+        },
+        "9": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.62,
+              0.18,
+              27
+            ],
+            "alpha": 1,
+            "hex": "#de4f46"
+          }
+        },
+        "10": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.66,
+              0.17,
+              27
+            ],
+            "alpha": 1,
+            "hex": "#e86156"
+          }
+        },
+        "11": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.78,
+              0.12,
+              27
+            ],
+            "alpha": 1,
+            "hex": "#fb988d"
+          }
+        },
+        "12": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.93,
+              0.04,
+              27
+            ],
+            "alpha": 1,
+            "hex": "#fee0dc"
+          }
+        }
+      }
+    },
+    "$description": "Neutral and signal ramps. Each product supplies palette.<theme>.accent."
+  },
+  "theme": {
+    "$description": "Radix-style roles: bg 1-2, interactive 3-5, borders 6-8, solid 9-10, text 11-12.",
+    "light": {
+      "bg": {
+        "canvas": {
+          "$type": "color",
+          "$value": "{palette.light.grey.1}"
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{palette.light.grey.2}"
+        }
+      },
+      "interactive": {
+        "rest": {
+          "$type": "color",
+          "$value": "{palette.light.grey.3}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{palette.light.grey.4}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{palette.light.grey.5}"
+        }
+      },
+      "border": {
+        "subtle": {
+          "$type": "color",
+          "$value": "{palette.light.grey.6}"
+        },
+        "default": {
+          "$type": "color",
+          "$value": "{palette.light.grey.7}"
+        },
+        "strong": {
+          "$type": "color",
+          "$value": "{palette.light.grey.8}"
+        },
+        "control": {
+          "$type": "color",
+          "$value": "{palette.light.grey.9}",
+          "$description": "Edge of a control whose boundary carries meaning (WCAG 1.4.11)."
+        }
+      },
+      "solid": {
+        "rest": {
+          "$type": "color",
+          "$value": "{palette.light.grey.9}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{palette.light.grey.10}"
+        }
+      },
+      "text": {
+        "muted": {
+          "$type": "color",
+          "$value": "{palette.light.grey.11}"
+        },
+        "default": {
+          "$type": "color",
+          "$value": "{palette.light.grey.12}"
+        }
+      },
+      "accent": {
+        "bg": {
+          "$type": "color",
+          "$value": "{palette.light.accent.2}"
+        },
+        "interactive": {
+          "$type": "color",
+          "$value": "{palette.light.accent.3}"
+        },
+        "interactive-hover": {
+          "$type": "color",
+          "$value": "{palette.light.accent.4}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{palette.light.accent.7}"
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{palette.light.accent.9}"
+        },
+        "solid-hover": {
+          "$type": "color",
+          "$value": "{palette.light.accent.10}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{palette.light.accent.11}"
+        },
+        "text-strong": {
+          "$type": "color",
+          "$value": "{palette.light.accent.12}"
+        },
+        "thread": {
+          "$type": "color",
+          "$value": "{palette.light.accent.9}",
+          "$description": "The x-thread: wordmark stroke, citation lines in figures."
+        }
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{palette.light.accent.9}"
+      },
+      "on-solid": {
+        "$type": "color",
+        "$value": "{palette.light.grey.1}"
+      },
+      "on-solid-accent": {
+        "$type": "color",
+        "$value": "{palette.light.grey.1}"
+      },
+      "success": {
+        "bg": {
+          "$type": "color",
+          "$value": "{palette.light.green.2}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{palette.light.green.6}"
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{palette.light.green.9}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{palette.light.green.11}"
+        }
+      },
+      "warning": {
+        "bg": {
+          "$type": "color",
+          "$value": "{palette.light.amber.2}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{palette.light.amber.6}"
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{palette.light.amber.9}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{palette.light.amber.11}"
+        }
+      },
+      "danger": {
+        "bg": {
+          "$type": "color",
+          "$value": "{palette.light.red.2}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{palette.light.red.6}"
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{palette.light.red.9}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{palette.light.red.11}"
+        }
+      }
+    },
+    "dark": {
+      "bg": {
+        "canvas": {
+          "$type": "color",
+          "$value": "{palette.dark.grey.1}"
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{palette.dark.grey.2}"
+        }
+      },
+      "interactive": {
+        "rest": {
+          "$type": "color",
+          "$value": "{palette.dark.grey.3}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{palette.dark.grey.4}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{palette.dark.grey.5}"
+        }
+      },
+      "border": {
+        "subtle": {
+          "$type": "color",
+          "$value": "{palette.dark.grey.6}"
+        },
+        "default": {
+          "$type": "color",
+          "$value": "{palette.dark.grey.7}"
+        },
+        "strong": {
+          "$type": "color",
+          "$value": "{palette.dark.grey.8}"
+        },
+        "control": {
+          "$type": "color",
+          "$value": "{palette.dark.grey.9}",
+          "$description": "Edge of a control whose boundary carries meaning (WCAG 1.4.11)."
+        }
+      },
+      "solid": {
+        "rest": {
+          "$type": "color",
+          "$value": "{palette.dark.grey.9}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{palette.dark.grey.10}"
+        }
+      },
+      "text": {
+        "muted": {
+          "$type": "color",
+          "$value": "{palette.dark.grey.11}"
+        },
+        "default": {
+          "$type": "color",
+          "$value": "{palette.dark.grey.12}"
+        }
+      },
+      "accent": {
+        "bg": {
+          "$type": "color",
+          "$value": "{palette.dark.accent.2}"
+        },
+        "interactive": {
+          "$type": "color",
+          "$value": "{palette.dark.accent.3}"
+        },
+        "interactive-hover": {
+          "$type": "color",
+          "$value": "{palette.dark.accent.4}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{palette.dark.accent.7}"
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{palette.dark.accent.9}"
+        },
+        "solid-hover": {
+          "$type": "color",
+          "$value": "{palette.dark.accent.10}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{palette.dark.accent.11}"
+        },
+        "text-strong": {
+          "$type": "color",
+          "$value": "{palette.dark.accent.12}"
+        },
+        "thread": {
+          "$type": "color",
+          "$value": "{palette.dark.accent.11}",
+          "$description": "The x-thread: wordmark stroke, citation lines in figures."
+        }
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{palette.dark.accent.11}"
+      },
+      "on-solid": {
+        "$type": "color",
+        "$value": "{palette.dark.grey.12}"
+      },
+      "on-solid-accent": {
+        "$type": "color",
+        "$value": "{palette.dark.grey.12}"
+      },
+      "success": {
+        "bg": {
+          "$type": "color",
+          "$value": "{palette.dark.green.2}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{palette.dark.green.6}"
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{palette.dark.green.9}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{palette.dark.green.11}"
+        }
+      },
+      "warning": {
+        "bg": {
+          "$type": "color",
+          "$value": "{palette.dark.amber.2}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{palette.dark.amber.6}"
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{palette.dark.amber.9}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{palette.dark.amber.11}"
+        }
+      },
+      "danger": {
+        "bg": {
+          "$type": "color",
+          "$value": "{palette.dark.red.2}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{palette.dark.red.6}"
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{palette.dark.red.9}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{palette.dark.red.11}"
+        }
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "text": {
+        "$value": [
+          "Source Serif 4",
+          "Iowan Old Style",
+          "Georgia",
+          "serif"
+        ],
+        "$description": "Display and body. Optical size does the display/text split."
+      },
+      "ui": {
+        "$value": [
+          "Source Sans 3",
+          "system-ui",
+          "sans-serif"
+        ],
+        "$description": "Navigation, labels, buttons, table heads."
+      },
+      "code": {
+        "$value": [
+          "Source Code Pro",
+          "ui-monospace",
+          "Menlo",
+          "monospace"
+        ],
+        "$description": "Commands, Markdown, JSON."
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400
+      },
+      "medium": {
+        "$value": 500
+      },
+      "semibold": {
+        "$value": 600
+      },
+      "bold": {
+        "$value": 680
+      }
+    },
+    "line-height": {
+      "$type": "number",
+      "display": {
+        "$value": 1.06
+      },
+      "heading": {
+        "$value": 1.18
+      },
+      "body": {
+        "$value": 1.55
+      },
+      "caption": {
+        "$value": 1.42
+      },
+      "ui": {
+        "$value": 1.3
+      },
+      "code": {
+        "$value": 1.5
+      }
+    },
+    "measure": {
+      "$type": "dimension",
+      "body": {
+        "$value": {
+          "value": 29.5,
+          "unit": "em"
+        },
+        "$description": "About 64 characters of Source Serif 4 at text size (Bringhurst: 45-75, 66 ideal); matches the 600-640 px reading column of long-read web articles."
+      }
+    }
+  },
+  "fluid": {
+    "$description": "Utopia parameters. build.py derives every clamp() from these.",
+    "viewport": {
+      "$type": "dimension",
+      "min": {
+        "$value": {
+          "value": 360,
+          "unit": "px"
+        }
+      },
+      "max": {
+        "$value": {
+          "value": 1440,
+          "unit": "px"
+        }
+      }
+    },
+    "base": {
+      "$type": "dimension",
+      "min": {
+        "$value": {
+          "value": 18,
+          "unit": "px"
+        }
+      },
+      "max": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      }
+    },
+    "ratio": {
+      "$type": "number",
+      "min": {
+        "$value": 1.2
+      },
+      "max": {
+        "$value": 1.333
+      }
+    },
+    "type-steps": {
+      "$type": "number",
+      "$value": [
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "space-multipliers": {
+      "$type": "number",
+      "$value": {
+        "3xs": 0.25,
+        "2xs": 0.5,
+        "xs": 0.75,
+        "s": 1,
+        "m": 1.5,
+        "l": 2,
+        "xl": 3,
+        "2xl": 4,
+        "3xl": 6
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "s": {
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      }
+    },
+    "m": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      }
+    },
+    "l": {
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      }
+    },
+    "pill": {
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      }
+    }
+  },
+  "border": {
+    "$type": "dimension",
+    "hairline": {
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      }
+    },
+    "rule": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    }
+  },
+  "focus": {
+    "$type": "dimension",
+    "width": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    },
+    "offset": {
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      }
+    }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "instant": {
+        "$value": {
+          "value": 100,
+          "unit": "ms"
+        },
+        "$description": "Press feedback."
+      },
+      "quick": {
+        "$value": {
+          "value": 160,
+          "unit": "ms"
+        },
+        "$description": "Hover, colour change, copy confirmation."
+      },
+      "base": {
+        "$value": {
+          "value": 280,
+          "unit": "ms"
+        },
+        "$description": "Disclosure panels, menus."
+      },
+      "draw": {
+        "$value": {
+          "value": 900,
+          "unit": "ms"
+        },
+        "$description": "The one focal moment: a citation thread drawing from output to source."
+      },
+      "stagger": {
+        "$value": {
+          "value": 60,
+          "unit": "ms"
+        },
+        "$description": "Between threads in one figure."
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "out": {
+        "$value": [
+          0.16,
+          1,
+          0.3,
+          1
+        ],
+        "$description": "Entry and settle (exponential ease-out)."
+      },
+      "in": {
+        "$value": [
+          0.5,
+          0,
+          0.75,
+          0
+        ],
+        "$description": "Exit."
+      },
+      "in-out": {
+        "$value": [
+          0.65,
+          0,
+          0.35,
+          1
+        ],
+        "$description": "Position change."
+      },
+      "standard": {
+        "$value": [
+          0.25,
+          0.1,
+          0.25,
+          1
+        ],
+        "$description": "Hover and press."
+      }
+    }
+  },
+  "layout": {
+    "$type": "dimension",
+    "$description": "Article grid: text column = font.measure; figures break out to wide; page bounds chrome.",
+    "wide": {
+      "$value": {
+        "value": 56,
+        "unit": "rem"
+      }
+    },
+    "page": {
+      "$value": {
+        "value": 76,
+        "unit": "rem"
+      }
+    },
+    "gutter": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Minimum side gutter at phone width."
+    }
+  },
+  "picture": {
+    "$description": "Image system. Strokes are rendered pixels (vector-effect: non-scaling-stroke), so a line keeps its weight at every display size. Frames, knots and labels scale with the frame.",
+    "grid": {
+      "$type": "dimension",
+      "unit": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$description": "Every frame edge, margin and object position is a multiple of 8 viewBox units."
+      }
+    },
+    "frame": {
+      "step": {
+        "$description": "One IKEA step. Square, 40 x 40 units. Shown four across in the wide column, two across between 48 and 72 rem, one across below; never wider than 320 px.",
+        "width": {
+          "$type": "dimension",
+          "$value": {
+            "value": 320,
+            "unit": "px"
+          }
+        },
+        "height": {
+          "$type": "dimension",
+          "$value": {
+            "value": 320,
+            "unit": "px"
+          }
+        },
+        "min-render": {
+          "$type": "dimension",
+          "$value": {
+            "value": 206,
+            "unit": "px"
+          },
+          "$description": "(56 rem - 3 x 24 px gaps) / 4 at 20 px root."
+        },
+        "max-render": {
+          "$type": "dimension",
+          "$value": {
+            "value": 320,
+            "unit": "px"
+          }
+        }
+      },
+      "figure": {
+        "$description": "A single picture in the hero or a figure. 3:2, 60 x 40 units. Fills its column; below 48 rem it fills the phone width.",
+        "width": {
+          "$type": "dimension",
+          "$value": {
+            "value": 480,
+            "unit": "px"
+          }
+        },
+        "height": {
+          "$type": "dimension",
+          "$value": {
+            "value": 320,
+            "unit": "px"
+          }
+        },
+        "min-render": {
+          "$type": "dimension",
+          "$value": {
+            "value": 288,
+            "unit": "px"
+          },
+          "$description": "320 px phone minus two 16 px gutters."
+        },
+        "max-render": {
+          "$type": "dimension",
+          "$value": {
+            "value": 672,
+            "unit": "px"
+          },
+          "$description": "7/12 of the 76 rem page in the hero."
+        }
+      }
+    },
+    "stroke": {
+      "$type": "dimension",
+      "$description": "Rendered px.",
+      "line": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$description": "Object outlines in ink."
+      },
+      "detail": {
+        "$value": {
+          "value": 1.25,
+          "unit": "px"
+        },
+        "$description": "Grids, figure contents, folios."
+      },
+      "text": {
+        "$value": {
+          "value": 2.5,
+          "unit": "px"
+        },
+        "$description": "Text lines inside objects."
+      },
+      "heading": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$description": "Heading bars."
+      },
+      "thread": {
+        "$value": {
+          "value": 3,
+          "unit": "px"
+        },
+        "$description": "The active citation thread."
+      },
+      "thread-quiet": {
+        "$value": {
+          "value": 1.5,
+          "unit": "px"
+        },
+        "$description": "Inactive threads."
+      },
+      "arrow": {
+        "$value": {
+          "value": 2.5,
+          "unit": "px"
+        },
+        "$description": "Movement only."
+      }
+    },
+    "label": {
+      "$description": "Source Sans 3. Sizes are viewBox units chosen per frame so that size x min-render / width >= min-px.",
+      "min-px": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "step": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "figure": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "step-number": {
+        "$type": "dimension",
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        },
+        "$description": "Step numeral, Source Sans 3 600, in the frame top-left."
+      }
+    },
+    "knot": {
+      "$type": "dimension",
+      "$description": "Radius in viewBox units at each thread end.",
+      "active": {
+        "$value": {
+          "value": 5,
+          "unit": "px"
+        }
+      },
+      "quiet": {
+        "$value": {
+          "value": 3.5,
+          "unit": "px"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "object": {
+        "$value": {
+          "value": 6,
+          "unit": "px"
+        },
+        "$description": "Pages, laptop screens."
+      },
+      "region": {
+        "$value": {
+          "value": 3,
+          "unit": "px"
+        },
+        "$description": "Regions, outlines, figures."
+      },
+      "grid": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$description": "Table grids, inner screens, a scan."
+      },
+      "chip": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$description": "Citation chips."
+      }
+    }
+  },
+  "products": {
+    "$description": "Products that share this core. Each has tokens/products/<id>.json. The default product styles :root; the others apply under [data-product=\"<id>\"].",
+    "default": {
+      "$value": "xcom"
+    }
+  }
+}

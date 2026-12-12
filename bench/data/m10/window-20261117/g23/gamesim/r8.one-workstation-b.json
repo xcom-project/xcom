@@ -1,0 +1,1 @@
+{"label":"w-g23-gamesim-r8-one-workstation-b","box":"workstation-b","workload":"gamesim","n":144,"p":16,"t0":1794851873.127,"t1":1794851913.168,"makespan_s":40.041,"exit":0,"units":144,"digest":"cb1ef4a501c24f0c","busy_cpu_s":637.11,"own_cpu_s":625.48,"foreign_cpu_s":11.63,"load1_before":9.10}

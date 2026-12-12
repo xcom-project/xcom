@@ -1,0 +1,13 @@
+{
+  "cases": [
+    {
+      "fields": {
+        "capacity_milli": 4800,
+        "running": 3,
+        "speed_milli": 612500
+      },
+      "hex": "0d00000008c01200000300000094580900"
+    }
+  ],
+  "frame": "Heartbeat"
+}

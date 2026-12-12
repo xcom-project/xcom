@@ -1,0 +1,27 @@
+   Compiling a10 v0.1.0 (/tmp/lv-demo/proj/a10)
+   Compiling a4 v0.1.0 (/tmp/lv-demo/proj/a4)
+   Compiling a6 v0.1.0 (/tmp/lv-demo/proj/a6)
+   Compiling a0 v0.1.0 (/tmp/lv-demo/proj/a0)
+   Compiling a8 v0.1.0 (/tmp/lv-demo/proj/a8)
+   Compiling a5 v0.1.0 (/tmp/lv-demo/proj/a5)
+   Compiling b6 v0.1.0 (/tmp/lv-demo/proj/b6)
+   Compiling b2 v0.1.0 (/tmp/lv-demo/proj/b2)
+   Compiling b1 v0.1.0 (/tmp/lv-demo/proj/b1)
+   Compiling b5 v0.1.0 (/tmp/lv-demo/proj/b5)
+   Compiling b0 v0.1.0 (/tmp/lv-demo/proj/b0)
+   Compiling b4 v0.1.0 (/tmp/lv-demo/proj/b4)
+   Compiling b7 v0.1.0 (/tmp/lv-demo/proj/b7)
+   Compiling b3 v0.1.0 (/tmp/lv-demo/proj/b3)
+xcom: worker lab-2 LOST (agent_exit); 7 processes there run again at home.
+   Compiling c2 v0.1.0 (/tmp/lv-demo/proj/c2)
+   Compiling c3 v0.1.0 (/tmp/lv-demo/proj/c3)
+   Compiling c0 v0.1.0 (/tmp/lv-demo/proj/c0)
+   Compiling c1 v0.1.0 (/tmp/lv-demo/proj/c1)
+   Compiling app v0.1.0 (/tmp/lv-demo/proj/app)
+    Finished `dev` profile [optimized] target(s) in 19.29s
+xcom: run 20261116T194728-119d ended in 0:19; the command exited 0
+  MACHINE  STATE      PLACED  DONE  FAILED  RERAN  PEAK  BUSY  NOTE
+  home     idle           11    18       -      0  14/7  0:17  took 7 reruns
+  lab-1    connected      10    10       0      0   8/8  0:18
+  lab-2    LOST            7     0       0      7   7/8  0:04  lost (agent_exit)
+xcom: 1 worker problem. Add --strict to make a run like this exit 69.

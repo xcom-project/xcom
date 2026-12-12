@@ -1,0 +1,7 @@
+{
+  "hex": "090000000105000000e8030000",
+  "name": "map_count_larger_than_body",
+  "outcome": "reject",
+  "reason": "truncated_field",
+  "why": "`Hello.fingerprints` claims 1000 entries and the body holds none."
+}

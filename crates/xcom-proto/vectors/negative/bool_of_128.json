@@ -1,0 +1,14 @@
+{
+  "fields": {
+    "from": "2f61",
+    "noreplace": true,
+    "req": 11,
+    "to": "2f62"
+  },
+  "file": "Rename",
+  "frame": "File",
+  "hex": "170000000b0c0b00000000000000020000002f61020000002f6280",
+  "name": "bool_of_128",
+  "outcome": "accept",
+  "why": "A `bool` byte of 0x80 is true."
+}

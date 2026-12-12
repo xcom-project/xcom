@@ -1,0 +1,3 @@
+workstation-b busy cores 0.19
+workstation-b busy cores 0.30
+workstation-b quiet after 20 s

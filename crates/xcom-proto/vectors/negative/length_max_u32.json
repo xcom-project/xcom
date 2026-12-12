@@ -1,0 +1,7 @@
+{
+  "hex": "ffffffff",
+  "name": "length_max_u32",
+  "outcome": "reject",
+  "reason": "length_out_of_range",
+  "why": "`len` is 4294967295. A receiver that allocated the body first would fail on memory."
+}

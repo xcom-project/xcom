@@ -1,0 +1,7 @@
+{
+  "hex": "110000000401000000000000000500000061626364",
+  "name": "bytes_length_past_body",
+  "outcome": "reject",
+  "reason": "truncated_field",
+  "why": "`Stdout.bytes` claims 5 bytes and 4 follow."
+}

@@ -1,0 +1,18 @@
+{
+  "name": "a_grant_lapses_when_renewals_stop",
+  "why": "A home that dies stops renewing, and nobody revokes its grant. A renewed grant must outlive its first expires_at, and once renewals stop it must end within 15 s of the last expires_at, or a dead home keeps workers for as long as its run was planned to last.",
+  "grant": {"cores": 2, "ttl_s": 60},
+  "steps": [
+    {"issue": "main", "home": "home"},
+    {"wait_s": 80},
+    {"connect": "home"},
+    {"stop_renewing": "main"},
+    {"await_lapse": "main"},
+    {"connect": "home"}
+  ],
+  "outcome": {
+    "issues": [{"ok": true}],
+    "connects": ["accepted", "refused"],
+    "lapses": [{"final": "stopped"}]
+  }
+}

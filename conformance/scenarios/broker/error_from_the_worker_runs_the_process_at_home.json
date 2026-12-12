@@ -1,0 +1,42 @@
+{
+  "name": "error_from_the_worker_runs_the_process_at_home",
+  "why": "Control: w1 says it could not run its own process 1. Home does not forward the Error, and does not lose w1. The stub gets Rerun. A broker that forwards the Error fails the process, and one that loses w1 for it fails the worker's other processes.",
+  "workers": [
+    "w1"
+  ],
+  "steps": [
+    {
+      "spawn": "s1",
+      "on": "w1",
+      "id": 1
+    },
+    {
+      "from": "w1",
+      "frame": "Error",
+      "fields": {
+        "id": 1,
+        "message": "cannot run"
+      },
+      "hex": "170000000901000000000000000a00000063616e6e6f742072756e"
+    }
+  ],
+  "outcome": {
+    "stubs": {
+      "s1": [
+        {
+          "frame": "Rerun",
+          "id": 1
+        }
+      ]
+    },
+    "workers": {
+      "w1": {
+        "closed": false,
+        "received": [
+          "Spawn"
+        ]
+      }
+    },
+    "violation": null
+  }
+}

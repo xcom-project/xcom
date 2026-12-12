@@ -1,0 +1,40 @@
+PASS paired by explicit address, codes equal (172857 / 172857)
+PASS both pair commands exit 0
+PASS the home declared the pairing address ([['100.64.0.201:7620']])
+PASS the home remembered the pairing address ({"workers":{"RBBVBVJ-JKCQC62-SM5KTBB-4GSF2EN-V4NTU2I-5FKYLM7-K2XPT25-C6OYAAR":{"address":"100.64.0.201","port":7620}}})
+-- trust list on the home:
+NAME  ROLES   VIA   WHEN (UTC)        ADDRESSES            DEVICE ID
+workstation-b  worker  code  2026-11-16 23:31  100.64.0.201:7620  RBBVBVJ-JKCQC62-SM5KTBB-4GSF2EN-V4NTU2I-5FKYLM7-K2XPT25-C6OYAAR
+PASS auto admits workstation-b at its remembered and declared address (admitted at 100.64.0.201: over TLS as device RBBVBVJ)
+== building xcom (x86_64-unknown-linux-musl)
+PASS static binary (/home/user/xcom-dev/xcom-checkout/target/x86_64-unknown-linux-musl/release/xcom)
+== work directory /home/user/xcom-bench/m1/run-4V0bTZ
+PASS remote TLS worker (auto, home device FPXD6B4)
+== (a) identity: fixture workspace, plain then xcom --place remote
+PASS xcom build exits 0
+PASS (a) artefacts identical (55 files)
+== (b) exit code and stderr of a failing build, xcom --place remote
+PASS (b) failing build passes through (plain exit 101, xcom exit 101, stderr 427 bytes, remote 1)
+== (c) remote placements in the log
+PASS (c) log shows a remote placement (5 of 9 processes)
+== (d) a planted byte fails the identity check
+PASS (d) planted byte is caught (./release/libalpha.rlib)
+PASS M1 with --workers auto placed units on workstation-b via its remembered and declared address (exit 0, 5 processes finished remotely)
+PASS only the name is declared, and seen is emptied
+PASS auto admits worker at its declared name (admitted at worker.tailnet.example: over TLS as device RBBVBVJ)
+== building xcom (x86_64-unknown-linux-musl)
+PASS static binary (/home/user/xcom-dev/xcom-checkout/target/x86_64-unknown-linux-musl/release/xcom)
+== work directory /home/user/xcom-bench/m1/run-9SP1wg
+PASS remote TLS worker (auto, home device FPXD6B4)
+== (a) identity: fixture workspace, plain then xcom --place remote
+PASS xcom build exits 0
+PASS (a) artefacts identical (55 files)
+== (b) exit code and stderr of a failing build, xcom --place remote
+PASS (b) failing build passes through (plain exit 101, xcom exit 101, stderr 427 bytes, remote 1)
+== (c) remote placements in the log
+PASS (c) log shows a remote placement (5 of 9 processes)
+== (d) a planted byte fails the identity check
+PASS (d) planted byte is caught (./release/libalpha.rlib)
+PASS M1 with --workers auto placed units on workstation-b via its declared name (exit 0, 5 processes finished remotely)
+PASS the worker's serve is stopped (0 listeners on 7620)
+proof exit=0

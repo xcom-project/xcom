@@ -1,0 +1,7 @@
+{
+  "hex": "120000000401000000000000000500000068656c6c",
+  "name": "truncated_frame",
+  "outcome": "reject",
+  "reason": "end_of_stream_in_frame",
+  "why": "The stream ends one byte before the end of the body that `len` promises."
+}

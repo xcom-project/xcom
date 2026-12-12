@@ -1,0 +1,19 @@
+{
+  "name": "revoke_mid_run_reruns_at_home",
+  "why": "A revoked grant must stop its workers at once and must not break the run: home reruns the lost processes itself. A worker that outlives its revoke keeps spending cores nobody counts.",
+  "grant": {"cores": 2, "ttl_s": 300},
+  "steps": [
+    {"issue": "main", "home": "home"},
+    {"run": 4, "unit_s": 8, "background": "r"},
+    {"wait_placed": "r"},
+    {"revoke": "main"},
+    {"connect": "home", "until_refused_s": 15},
+    {"await": "r"}
+  ],
+  "outcome": {
+    "issues": [{"ok": true}],
+    "revokes": [{"final": "stopped"}],
+    "connects": ["refused"],
+    "runs": [{"exit": 0, "digest": "home_only", "placed_min": 1, "rerun_min": 1, "rerun_reasons": "link_loss", "ended_by": "revoke"}]
+  }
+}

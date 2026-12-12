@@ -1,0 +1,7 @@
+{
+  "hex": "120000000a0100000000000000020000000000000000",
+  "name": "unknown_place",
+  "outcome": "reject",
+  "reason": "unknown_enum_code",
+  "why": "`Placement.place` is 2. Only 0 and 1 are assigned."
+}

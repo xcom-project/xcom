@@ -1,0 +1,14 @@
+{
+  "fields": {
+    "fingerprints": {
+      "a": "2"
+    },
+    "threads": 1,
+    "version": 5
+  },
+  "frame": "Hello",
+  "hex": "21000000010500000002000000010000006101000000310100000061010000003201000000",
+  "name": "map_duplicate_key",
+  "outcome": "accept",
+  "why": "The key `a` appears twice. The reference receiver keeps the last value, so the map is `a` to `2`. A sender MUST NOT write this."
+}

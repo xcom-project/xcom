@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="urn:x-series:pictures" data-primitives="1.0">
+<!-- The object library. An object is a <symbol> built only from primitives (x:*), which
+     pictures.py expands into SVG. Primitive attributes take token names, never colours or
+     weights, so every object reads the theme and draws at the system's line weights.
+     Objects carry no words. Rules: pictures/README.md. -->
+<symbol id="page" viewBox="0 0 96 128" preserveAspectRatio="none" data-name="Page" data-min="20" data-status="stable"
+        data-alt="A page seen front-on.">
+  <x:box x="1" y="1" w="94" h="126" radius="object" fill="paper" edge="line"/>
+</symbol>
+<symbol id="text-lines" viewBox="0 0 64 24" preserveAspectRatio="none" data-name="Text lines" data-min="12" data-status="stable"
+        data-alt="Three lines of text, the last one short.">
+  <x:text-line x="2" y="4" w="60"/>
+  <x:text-line x="2" y="12" w="60"/>
+  <x:text-line x="2" y="20" w="40"/>
+</symbol>
+<symbol id="heading-bar" viewBox="0 0 48 8" preserveAspectRatio="none" data-name="Heading bar" data-min="12" data-status="stable"
+        data-alt="A heading, drawn as one heavy line.">
+  <x:text-line x="2" y="4" w="44" weight="heading"/>
+</symbol>
+<symbol id="paragraph" viewBox="0 0 64 40" preserveAspectRatio="none" data-name="Paragraph" data-min="20" data-status="stable"
+        data-alt="A paragraph of four lines.">
+  <x:text-line x="2" y="4" w="60"/>
+  <x:text-line x="2" y="14" w="60"/>
+  <x:text-line x="2" y="24" w="60"/>
+  <x:text-line x="2" y="34" w="38"/>
+</symbol>
+<symbol id="formula" viewBox="0 0 48 24" data-name="Formula" data-min="20" data-status="stable"
+        data-alt="A formula: a summation sign and a fraction.">
+  <x:stroke d="M12 3H3L9 12L3 21H12"/>
+  <x:stroke d="M18 12H46"/>
+  <x:text-line x="24" y="4" w="16"/>
+  <x:text-line x="22" y="20" w="20"/>
+</symbol>
+<symbol id="table" viewBox="0 0 64 40" preserveAspectRatio="none" data-name="Table" data-min="24" data-status="stable"
+        data-alt="A table of three rows and three columns.">
+  <x:box x="1" y="1" w="62" h="38" radius="grid" edge="detail"/>
+  <x:stroke d="M1 14H63M1 27H63M22 1V39M43 1V39" weight="detail"/>
+</symbol>
+<symbol id="figure" viewBox="0 0 48 40" data-name="Figure" data-min="20" data-status="stable"
+        data-alt="A figure: a framed picture of hills and a sun.">
+  <x:box x="1" y="1" w="46" h="38" radius="region" edge="detail"/>
+  <x:stroke d="M5 34L17 19L25 27L32 17L44 34" weight="detail"/>
+  <x:ring cx="36" cy="10" r="3.5" weight="detail"/>
+</symbol>
+<symbol id="scan" viewBox="0 0 112 144" data-name="Scan" data-min="32" data-status="stable"
+        data-alt="A scanned page, slightly askew inside crop marks, its lower lines faint.">
+  <x:stroke d="M4 14V4H14M98 4H108V14M108 130V140H98M14 140H4V130" weight="detail"/>
+  <x:box x="12" y="10" w="88" h="124" radius="grid" fill="paper" edge="line" rotate="-2.5 56 72"/>
+  <x:text-line x="26" y="34" w="60" rotate="-2.5 56 72"/>
+  <x:text-line x="26" y="46" w="60" rotate="-2.5 56 72"/>
+  <x:text-line x="26" y="58" w="46" rotate="-2.5 56 72"/>
+  <x:stroke d="M26 76H86M26 88H86M26 100H64" weight="dotted" rotate="-2.5 56 72"/>
+</symbol>
+<symbol id="file" viewBox="0 0 64 80" preserveAspectRatio="none" data-name="File" data-min="20" data-status="stable"
+        data-alt="A file with a folded corner.">
+  <x:shape d="M1 1H44L63 20V79H1Z"/>
+  <x:stroke d="M44 1V20H63"/>
+</symbol>
+<symbol id="folder" viewBox="0 0 80 64" data-name="Folder" data-min="24" data-status="stable"
+        data-alt="A folder with a tab.">
+  <x:shape d="M1 12V4H28L34 12H79V63H1Z"/>
+  <x:stroke d="M1 20H79"/>
+</symbol>
+<symbol id="laptop" viewBox="0 0 128 88" data-name="Laptop" data-min="48" data-status="stable"
+        data-alt="A laptop seen front-on, its screen open.">
+  <x:box x="13" y="1" w="102" h="72" radius="object" fill="paper" edge="line"/>
+  <x:box x="21" y="9" w="86" h="56" radius="grid" edge="detail"/>
+  <x:shape d="M1 79H127L121 87H7Z"/>
+</symbol>
+<symbol id="machine" viewBox="0 0 80 120" data-name="Machine" data-min="40" data-status="candidate"
+        data-alt="A workstation seen front-on: an empty bay at the top, vents, and a power button.">
+  <x:box x="1" y="1" w="78" h="118" radius="object" fill="paper" edge="line"/>
+  <x:box x="8" y="8" w="64" h="48" radius="grid" edge="detail"/>
+  <x:stroke d="M16 72H64M16 80H64M16 88H64" weight="detail"/>
+  <x:ring cx="40" cy="106" r="6" weight="detail"/>
+</symbol>
+<symbol id="mini-box" viewBox="0 0 96 64" data-name="Small box" data-min="48" data-status="candidate"
+        data-alt="A small desktop box seen front-on: a bay on the left and a power button on the right.">
+  <x:box x="1" y="1" w="94" h="62" radius="object" fill="paper" edge="line"/>
+  <x:box x="8" y="8" w="64" h="48" radius="grid" edge="detail"/>
+  <x:ring cx="84" cy="32" r="5" weight="detail"/>
+</symbol>
+<symbol id="process" viewBox="0 0 64 48" data-name="Process" data-min="32" data-status="candidate"
+        data-alt="A running program: a window with a title bar and a play mark.">
+  <x:box x="1" y="1" w="62" h="46" radius="grid" fill="paper" edge="line"/>
+  <x:stroke d="M1 13H63" weight="detail"/>
+  <x:shape d="M25 21L25 41L43 31Z"/>
+</symbol>
+<symbol id="device-key" viewBox="0 0 64 24" data-name="Device key" data-min="32" data-status="candidate"
+        data-alt="A key: a round bow and a shaft with two teeth.">
+  <x:ring cx="12" cy="12" r="8"/>
+  <x:stroke d="M20 12H60M48 12V21M56 12V19"/>
+</symbol>
+<symbol id="search-box" viewBox="0 0 160 32" data-name="Search box" data-min="64" data-status="stable"
+        data-alt="A search field with a magnifier and a typed query.">
+  <x:box x="1" y="1" w="158" h="30" radius="pill" fill="paper" edge="line"/>
+  <x:ring cx="16" cy="15" r="5.5"/>
+  <x:stroke d="M20 19L24 23"/>
+  <x:text-line x="34" y="16" w="78"/>
+</symbol>
+<symbol id="assistant-reply" viewBox="0 0 160 80" data-name="Assistant reply" data-min="64" data-status="stable"
+        data-alt="A speech bubble holding an assistant's answer.">
+  <x:shape d="M11 1H149Q159 1 159 11V59Q159 69 149 69H28L14 79V69H11Q1 69 1 59V11Q1 1 11 1Z"/>
+  <x:text-line x="14" y="18" w="132"/>
+  <x:text-line x="14" y="30" w="132"/>
+  <x:text-line x="14" y="42" w="132"/>
+  <x:text-line x="14" y="54" w="76"/>
+</symbol>
+<symbol id="citation-chip" viewBox="0 0 40 16" preserveAspectRatio="none" data-name="Citation chip" data-min="20" data-status="stable"
+        data-alt="A citation chip: a short thread mark and a page reference.">
+  <x:box x="1" y="1" w="38" h="14" radius="chip" fill="chip"/>
+  <x:thread d="M8 11L13 5" knots="none"/>
+  <x:text-line x="19" y="8" w="13" weight="chip"/>
+</symbol>
+<symbol id="thread" viewBox="0 0 96 16" data-name="Thread" data-min="24" data-status="stable"
+        data-alt="A citation thread with a knot at each end.">
+  <x:thread d="M8 8C40 8 56 8 88 8" knots="both"/>
+</symbol>
+<symbol id="step-number" viewBox="0 0 40 40" data-name="Step number" data-min="16" data-status="stable"
+        data-alt="A step numeral.">
+  <x:numeral x="4" y="34">1</x:numeral>
+</symbol>
+<symbol id="arrow" viewBox="0 0 48 16" data-name="Arrow" data-min="16" data-status="stable"
+        data-alt="An arrow pointing right, for movement only.">
+  <x:stroke d="M3 8H43" weight="arrow"/>
+  <x:arrowhead x="44" y="8" dir="right"/>
+</symbol>
+</svg>

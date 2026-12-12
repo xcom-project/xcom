@@ -1,0 +1,1 @@
+{"label":"gate-gamesim-r2","box":"laptop-e","workload":"gamesim","n":144,"p":4,"t0":1794855212.434,"t1":1794855591.461,"makespan_s":379.027,"exit":0,"units":144,"digest":"cb1ef4a501c24f0c","busy_cpu_s":1511.24,"own_cpu_s":1352.61,"foreign_cpu_s":158.63,"load1_before":4.53}

@@ -1,0 +1,5 @@
+presence ./release/.fingerprint/proc-macro-srv-6548d0e8b7bed9bb/lib-proc_macro_srv
+presence ./release/.fingerprint/proc-macro-srv-6548d0e8b7bed9bb/lib-proc_macro_srv.json
+presence ./release/.fingerprint/proc-macro-srv-8b64fa051b947b5e/run-build-script-build-script-build
+presence ./release/.fingerprint/proc-macro-srv-8b64fa051b947b5e/run-build-script-build-script-build.json
+presence ./.rustc_info.json

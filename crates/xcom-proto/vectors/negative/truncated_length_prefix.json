@@ -1,0 +1,7 @@
+{
+  "hex": "0a00",
+  "name": "truncated_length_prefix",
+  "outcome": "reject",
+  "reason": "end_of_stream_in_frame",
+  "why": "The stream ends after two of the four `len` bytes."
+}

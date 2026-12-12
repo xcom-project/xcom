@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {
+      "fields": {
+        "bytes": "",
+        "id": 18446744073709551615
+      },
+      "hex": "0d00000005ffffffffffffffff00000000"
+    }
+  ],
+  "frame": "Stderr"
+}
