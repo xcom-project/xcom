@@ -164,14 +164,7 @@ pub fn own_rustup() -> anyhow::Result<PathBuf> {
 
 /// The first executable `name` on this process's PATH.
 pub fn find_on_path(name: &str) -> anyhow::Result<PathBuf> {
-    use std::os::unix::fs::PermissionsExt;
-    let path = std::env::var_os("PATH").unwrap_or_default();
-    std::env::split_paths(&path)
-        .map(|dir| dir.join(name))
-        .find(|p| {
-            p.metadata()
-                .is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
-        })
+    crate::shell::find(name)
         .ok_or_else(|| anyhow::anyhow!("{name} is not on PATH; install it on this worker"))
 }
 

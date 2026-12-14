@@ -49,6 +49,29 @@ enum Commands {
         #[arg(long)]
         no_mdns: bool,
     },
+    /// Run one command as root once you approve it in a dialog that shows
+    /// the exact command. It is for a coding agent, which has no terminal
+    /// to type a password in. xcom runs `sudo -A -k -- COMMAND`, and sudo
+    /// asks xcom's dialog for the password, which goes to sudo alone. sudo
+    /// caches no login, so one approval runs one command. The command reads
+    /// xcom's standard input.
+    #[command(after_long_help = "\
+If a sudoers rule with NOPASSWD covers the command, sudo runs it with no dialog, \
+as a typed sudo would. On macOS the dialog is osascript. With no dialog, or a command \
+longer than 1000 characters, nothing runs: xcom prints the sudo line to run in your \
+own terminal and exits 75. A cancelled dialog or a refused password runs nothing and \
+exits 77. Every such case ends with a line that starts `xcom sudo: nothing ran`; read \
+that line, since the command's own status can be any number. If sudoers does not \
+allow the command, sudo says so itself and exits 1.")]
+    Sudo {
+        #[arg(
+            required = true,
+            trailing_var_arg = true,
+            allow_hyphen_values = true,
+            value_name = "COMMAND"
+        )]
+        command: Vec<String>,
+    },
 }
 
 #[derive(Subcommand)]
@@ -83,7 +106,11 @@ enum TrustAction {
 }
 
 pub fn main() {
-    let cli = match Cli::try_parse() {
+    let args: Vec<std::ffi::OsString> = std::env::args_os().collect();
+    if let Some(code) = xcom::sudo::as_askpass(&args) {
+        std::process::exit(code)
+    }
+    let cli = match Cli::try_parse_from(args) {
         Ok(cli) => cli,
         Err(e) => {
             let _ = e.print();
@@ -91,6 +118,7 @@ pub fn main() {
         }
     };
     let (what, result) = match cli.command {
+        Commands::Sudo { command } => std::process::exit(xcom::sudo::run(&command)),
         Commands::Id { json } => ("id", device_cmd::id(json)),
         Commands::Pair(args) => ("pair", xcom::pair_cmd::run(args)),
         Commands::Join(args) => ("join", xcom::join_cmd::run(args)),

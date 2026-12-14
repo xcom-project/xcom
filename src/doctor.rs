@@ -61,26 +61,30 @@ pub struct Report {
 
 /// Exit 0 only when every check of every host passes.
 pub fn run(args: &DoctorArgs) -> i32 {
-    let hosts = args.hosts.iter().map(|h| examine(h, args.user)).collect();
-    let report = Report::of(hosts);
-    match args.json {
-        true => println!("{}", serde_json::to_string(&report).unwrap_or_default()),
-        false => print!("{}", report.human()),
-    }
-    match report.ok {
-        true => 0,
-        false => 1,
-    }
+    print_report(&hosts_report(&args.hosts, args.user), args.json)
 }
 
 /// `xcom doctor` with no worker: this machine's device key and trust store.
 pub fn run_local(json: bool) -> i32 {
-    let report = Report::of(vec![HostReport {
+    print_report(&local_report(), json)
+}
+
+/// The checks of each worker in `hosts`.
+pub fn hosts_report(hosts: &[String], user: WorkerUser) -> Report {
+    Report::of(hosts.iter().map(|h| examine(h, user)).collect())
+}
+
+/// The checks of this machine alone.
+pub fn local_report() -> Report {
+    Report::of(vec![HostReport {
         host: "this machine".into(),
         checks: vec![check_device_key(), check_trust_store()],
-    }]);
+    }])
+}
+
+fn print_report(report: &Report, json: bool) -> i32 {
     match json {
-        true => println!("{}", serde_json::to_string(&report).unwrap_or_default()),
+        true => println!("{}", serde_json::to_string(report).unwrap_or_default()),
         false => print!("{}", report.human()),
     }
     match report.ok {

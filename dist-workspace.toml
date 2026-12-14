@@ -12,6 +12,9 @@ install-path = "CARGO_HOME"
 install-updater = false
 hosting = "github"
 checksum = "sha256"
+# .tar.gz, not the default .tar.xz: a minimal image (debian:stable-slim) has no
+# xz, and the installer then fails to unpack (2026-12-15).
+unix-archive = ".tar.gz"
 pr-run-mode = "plan"
 # release.yml is edited by hand: actions are pinned by commit SHA and the
 # token is read-only except in the host job. dist would regenerate it and

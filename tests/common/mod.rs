@@ -56,6 +56,24 @@ impl Scratch {
         std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755)).unwrap();
         path
     }
+
+    /// A directory `name` under the scratch holding links to the real
+    /// `tools`, found on this process's PATH. A PATH of fakes plus this
+    /// directory holds nothing else, so a program missing from the fakes is
+    /// missing, whatever the box has installed.
+    pub fn tools(&self, name: &str, tools: &[&str]) -> PathBuf {
+        let dir = self.0.join(name);
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = std::env::var_os("PATH").unwrap_or_default();
+        for tool in tools {
+            let real = std::env::split_paths(&path)
+                .map(|d| d.join(tool))
+                .find(|p| p.is_file())
+                .unwrap_or_else(|| panic!("{tool} is not on PATH"));
+            std::os::unix::fs::symlink(real, dir.join(tool)).unwrap();
+        }
+        dir
+    }
 }
 
 impl Drop for Scratch {

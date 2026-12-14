@@ -15,7 +15,9 @@ use xcom::launcher::{
 };
 use xcom::placement::PlaceMode;
 use xcom::ssh::WorkerUser;
-use xcom::{agent, broker, device_cmd, discover, doctor, fs, sessions, signals, stub};
+use xcom::{
+    agent, broker, device_cmd, discover, doctor, doctor_agent, fs, sessions, signals, stub,
+};
 
 #[derive(Parser)]
 #[command(
@@ -166,7 +168,8 @@ terminal also repairs it.")]
     /// Check that each worker is ready, with the fix for each problem; with
     /// --exports, list what a run started here would export. With neither,
     /// check this machine's device key and trust store. A worker over TLS
-    /// is written `tls:HOST[:PORT]`.
+    /// is written `tls:HOST[:PORT]`. With --agent, your own coding agent
+    /// then helps you fix what failed.
     Doctor {
         #[arg(conflicts_with = "show_exports", value_name = "HOST")]
         hosts: Vec<String>,
@@ -184,6 +187,43 @@ terminal also repairs it.")]
         show_exports: bool,
         #[command(flatten)]
         exports: ExportArgs,
+        /// Then start your coding agent, `claude` or `codex`, in a new
+        /// private directory that holds the report and a guide to fixing
+        /// xcom, to help you fix what failed. With no name, claude if it is
+        /// on PATH, else codex. xcom sends nothing over the network itself.
+        /// Put each HOST before --agent.
+        #[arg(
+            long,
+            value_enum,
+            value_name = "AGENT",
+            num_args = 0..=1,
+            conflicts_with_all = ["json", "show_exports"]
+        )]
+        agent: Option<Option<doctor_agent::AgentCli>>,
+    },
+    /// Run one command as root once you approve it in a dialog that shows
+    /// the exact command. It is for a coding agent, which has no terminal
+    /// to type a password in. xcom runs `sudo -A -k -- COMMAND`, and sudo
+    /// asks xcom's dialog for the password, which goes to sudo alone. sudo
+    /// caches no login, so one approval runs one command. The command reads
+    /// xcom's standard input.
+    #[command(after_long_help = "\
+If a sudoers rule with NOPASSWD covers the command, sudo runs it with no dialog, \
+as a typed sudo would. The dialog is zenity, else kdialog, on Linux with DISPLAY or \
+WAYLAND_DISPLAY set, and osascript on macOS. With none of them, or a command longer \
+than 1000 characters, nothing runs: xcom prints the sudo line to run in your own \
+terminal and exits 75. A cancelled dialog or a refused password runs nothing and \
+exits 77. Every such case ends with a line that starts `xcom sudo: nothing ran`; \
+read that line, since the command's own status can be any number. If sudoers does \
+not allow the command, sudo says so itself and exits 1.")]
+    Sudo {
+        #[arg(
+            required = true,
+            trailing_var_arg = true,
+            allow_hyphen_values = true,
+            value_name = "COMMAND"
+        )]
+        command: Vec<String>,
     },
     /// Print this machine's device ID, making its key on first use.
     Id {
@@ -405,6 +445,7 @@ const SUBCOMMANDS: &[&str] = &[
     "exec",
     "workers",
     "doctor",
+    "sudo",
     "worker",
     "exec-probe",
     "fs-worker",
@@ -414,6 +455,9 @@ const SUBCOMMANDS: &[&str] = &[
 
 pub fn main() {
     let args: Vec<OsString> = std::env::args_os().collect();
+    if let Some(code) = xcom::sudo::as_askpass(&args) {
+        std::process::exit(code)
+    }
     let code = match wrapper_argv(&args) {
         Some(argv) => stub::exec(argv),
         None => dispatch(args),
@@ -523,6 +567,12 @@ fn dispatch(args: Vec<OsString>) -> i32 {
             eprintln!("xcom: --export-untracked and --export-file go with doctor --exports");
             stub::XCOM_FAILED
         }
+        Commands::Doctor {
+            agent: Some(agent),
+            hosts,
+            worker_user,
+            ..
+        } => doctor_with_agent(agent, hosts, worker_user),
         Commands::Doctor { hosts, json, .. } if hosts.is_empty() => doctor::run_local(json),
         Commands::Doctor {
             hosts,
@@ -534,6 +584,7 @@ fn dispatch(args: Vec<OsString>) -> i32 {
             user: worker_user,
             json,
         }),
+        Commands::Sudo { command } => xcom::sudo::run(&command),
         Commands::Id { json } => exit_code("id", device_cmd::id(json)),
         Commands::Pair(args) => exit_code("pair", xcom::pair_cmd::run(args)),
         Commands::Join(args) => exit_code("join", xcom::join_cmd::run(args)),
@@ -584,6 +635,42 @@ fn detached(events: Option<&broker::EventsTo>) -> i32 {
             stub::XCOM_FAILED
         }
     }
+}
+
+/// `xcom doctor --agent`: the checks, then the agent with their report. An
+/// agent that is not on PATH stops it before any check runs.
+fn doctor_with_agent(
+    requested: Option<doctor_agent::AgentCli>,
+    hosts: Vec<String>,
+    user: WorkerUser,
+) -> i32 {
+    let agent = match doctor_agent::find(requested) {
+        Ok(agent) => agent,
+        Err(line) => {
+            eprintln!("{line}");
+            return doctor_agent::NO_AGENT;
+        }
+    };
+    let report = match hosts.is_empty() {
+        true => doctor::local_report(),
+        false => doctor::hosts_report(&hosts, user),
+    };
+    print!("{}", report.human());
+    agent.start(&doctor_agent::Handoff {
+        report_json: serde_json::to_string_pretty(&report).unwrap_or_default(),
+        recheck: recheck_argv(hosts, user),
+    })
+}
+
+/// This xcom's `doctor` with the same hosts and worker user.
+fn recheck_argv(hosts: Vec<String>, user: WorkerUser) -> Vec<String> {
+    let xcom = std::env::current_exe().map_or("xcom".into(), |p| p.display().to_string());
+    let mut argv = vec![xcom, "doctor".into()];
+    argv.extend(hosts);
+    if user == WorkerUser::Agents {
+        argv.extend(["--worker-user".into(), "agents".into()]);
+    }
+    argv
 }
 
 fn trust_action(action: TrustAction) -> anyhow::Result<()> {

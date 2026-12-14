@@ -19,13 +19,14 @@ output is byte-identical to a local build. The measured results, in
 Workers and runs are Linux only, and a worker must have the same CPU
 architecture as home: another one is refused, because proc-macros and output
 would differ. xcom places CPU processes only and has no GPU code. On macOS the
-binary can pair, join, trust, be discovered and announce itself with
-`xcom serve`; it cannot run work or be a worker.
+binary can pair, join, trust, be discovered, announce itself with
+`xcom serve` and run `xcom sudo`; it cannot run work or be a worker.
 
 A worker needs bubblewrap (`bwrap` on PATH) and FUSE: `fusermount3` (package
 `fuse3`) and a `/dev/fuse` that the worker's user can read and write. Without
 them `xcom run` exits 69 with "bwrap is not on PATH" or "cannot mount xcomfs".
-`xcom doctor HOST` checks both.
+`xcom doctor HOST` checks both, and `xcom doctor HOST --agent` hands what
+fails to your coding agent ("When a check fails").
 
 The machines in those reports are described by hardware profile only. The
 protocol is specified in `docs/spec/`, with conformance suites in
@@ -175,6 +176,44 @@ Check M1 on a Linux machine from the repository root: `cargo nextest run`,
 then `bench/m1_loopback.sh`. `M1_TRANSPORT=tls bench/m1_loopback.sh` runs the
 same checks against a worker that is a real `xcom serve` with its own key,
 over TLS on loopback.
+
+## When a check fails
+
+Each failed line of `xcom doctor` carries a fix. Every machine is different,
+so a fix can need more than one line. `xcom doctor --agent` runs the same
+checks, then hands them to your own coding agent:
+
+```
+home$ xcom doctor --agent                       # claude if it is on PATH, else codex
+home$ xcom doctor tls:192.0.2.41:7620 --agent=codex
+```
+
+It writes the report (`doctor-report.json`) and a troubleshooting guide
+(`AGENTS.md`, from `docs/doctor-agent.md`) to a new directory that only you
+can read. It then starts `claude` or `codex` there, and removes the directory
+when the agent exits. xcom itself sends nothing over the network. The guide
+maps each check to its causes, the read-only commands that confirm them, and
+the fix. It tells the agent to explain before it changes anything, and to
+never read xcom's keys. Put each HOST before `--agent`.
+
+An agent session has no terminal in which to type a password. For a fix that
+needs root, the guide tells the agent to use `xcom sudo`:
+
+```
+xcom sudo -- apt-get install bubblewrap fuse3
+```
+
+A dialog shows the exact command and asks for your password. On Linux the
+dialog is zenity or kdialog; on macOS it is osascript. xcom runs
+`sudo -A -k -- COMMAND` with itself as sudo's askpass program, so the password
+goes from the dialog to sudo and is never on disk, in the environment, in argv
+or on the command's standard input. `-k` makes sudo ignore any cached login and
+keep none, so one approval runs one command; a `NOPASSWD` rule that covers the
+command runs it with no dialog. The command is argv, with no shell, and reads
+the standard input of `xcom sudo`. With no dialog, or a command over 1000
+characters, nothing runs: xcom prints the `sudo` line for you to run and exits
+75. A cancelled dialog or a refused password exits 77. Each case where nothing
+ran ends with a line that starts `xcom sudo: nothing ran`.
 
 ## Watching a run
 

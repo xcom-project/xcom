@@ -20,6 +20,7 @@ pub mod discover;
 pub mod discover_cmd;
 #[cfg(target_os = "linux")]
 pub mod doctor;
+pub mod doctor_agent;
 #[cfg(target_os = "linux")]
 pub mod eligibility;
 #[cfg(target_os = "linux")]
@@ -58,6 +59,7 @@ pub mod seen;
 pub mod serve;
 #[cfg(target_os = "linux")]
 pub mod sessions;
+pub mod shell;
 #[cfg(target_os = "linux")]
 pub mod shutdown;
 #[cfg(target_os = "linux")]
@@ -67,6 +69,7 @@ pub mod sink;
 pub mod ssh;
 #[cfg(target_os = "linux")]
 pub mod stub;
+pub mod sudo;
 pub mod tls;
 pub mod token_cmd;
 #[cfg(target_os = "linux")]
