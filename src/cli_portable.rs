@@ -1,6 +1,7 @@
 //! The xcom command line where there is no worker (macOS and other Unix):
-//! the device identity, the trust store, pairing by code, mDNS discovery, and
-//! an `xcom serve` that only announces. Runs and workers need Linux.
+//! the device identity, the trust store, pairing by code, mDNS discovery, an
+//! `xcom serve` that only announces, `xcom doctor` of this machine and the
+//! MCP server. Runs and workers need Linux.
 
 use clap::{Parser, Subcommand};
 
@@ -11,7 +12,7 @@ use xcom::trust::Role;
 #[command(
     name = "xcom",
     version,
-    about = "xcom on a platform with no worker: pair, trust and discover"
+    about = "xcom on a platform with no worker: pair, trust, discover and check"
 )]
 struct Cli {
     #[command(subcommand)]
@@ -39,6 +40,17 @@ enum Commands {
         #[command(subcommand)]
         action: TrustAction,
     },
+    /// Check this machine: its device key, its paired workers and the xcom
+    /// on PATH, each failure with its fix. Workers are checked from Linux.
+    Doctor {
+        /// Print one JSON object for programs instead of lines for people.
+        #[arg(long)]
+        json: bool,
+    },
+    /// Serve the Model Context Protocol on standard input and output. Here
+    /// it lists paired machines and runs doctor; the run tools need Linux
+    /// (docs/mcp.md).
+    Mcp,
     /// Announce this machine by mDNS and close every connection. This
     /// platform cannot run work, so nothing is served.
     Serve {
@@ -119,6 +131,8 @@ pub fn main() {
     };
     let (what, result) = match cli.command {
         Commands::Sudo { command } => std::process::exit(xcom::sudo::run(&command)),
+        Commands::Doctor { json } => std::process::exit(xcom::doctor_local::run_local(json)),
+        Commands::Mcp => std::process::exit(xcom::mcp::run()),
         Commands::Id { json } => ("id", device_cmd::id(json)),
         Commands::Pair(args) => ("pair", xcom::pair_cmd::run(args)),
         Commands::Join(args) => ("join", xcom::join_cmd::run(args)),

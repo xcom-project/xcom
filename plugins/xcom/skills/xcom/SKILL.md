@@ -5,7 +5,7 @@ description: Run long, independent, CPU-heavy processes on paired machines with 
 
 # xcom: run a job across paired machines
 
-xcom starts a command on this machine and places its separate processes on other machines that this one has paired with. The command's own exit status and output stay the same as at home. The MCP server `xcom` (tools `run`, `status`, `events`, `output`, `cancel`, `runs`, `machines`) starts a run in the background and lets you poll it.
+xcom starts a command on this machine and places its separate processes on other machines that this one has paired with. The command's own exit status and output stay the same as at home. The MCP server `xcom` (tools `run`, `status`, `events`, `output`, `cancel`, `runs`, `machines`, `doctor`) starts a run in the background and lets you poll it. `doctor` checks this machine and gives a fix for each problem.
 
 ## When xcom fits
 
@@ -80,5 +80,6 @@ Never retry a run only because a worker had a problem. The result is already cor
 ## Limits to tell the user
 
 - `run` starts a command on this machine with the user's privileges. It can change files. State what you will run before you call it.
-- xcom needs Linux for `run`, and the `xcom` binary on `PATH`.
+- xcom needs Linux for `run`. When `run` fails, or a tool says this machine cannot run, call `doctor` and give the user the `fix` of each failed or warned check.
+- If the xcom tools are not in this conversation, the plugin's server did not start. In Claude Desktop, plain chat never starts it: tell the user to open Cowork or the Code tab, or Claude Code. Elsewhere, the xcom program is missing: tell the user to install it from https://xcom-project.github.io/xcom/, restart Claude, and run `xcom doctor` in a terminal.
 - Another tool, `xcom top RUN_ID`, shows a run on a terminal.

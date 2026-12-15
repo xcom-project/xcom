@@ -7,56 +7,14 @@ use std::io::{BufRead, BufReader, Read, Seek, SeekFrom};
 use std::os::unix::fs::OpenOptionsExt;
 use std::path::{Path, PathBuf};
 
-use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+use super::args::{EventsAfter, LogSpan, RunId};
 use super::error::ToolError;
 use crate::live::event::EVENT_VERSION;
 use crate::live::hub::now_ms;
 use crate::live::rundir::{self, RunDir};
 use crate::live::state::{RunState, Snapshot};
-
-/// A run id with 128 random bits. A program outside xcom is given no other
-/// kind, and no prefix of one.
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
-#[serde(try_from = "String")]
-pub struct RunId(String);
-
-impl TryFrom<String> for RunId {
-    type Error = String;
-
-    fn try_from(text: String) -> Result<Self, String> {
-        match rundir::is_unguessable_id(&text) {
-            true => Ok(RunId(text)),
-            false => Err(format!(
-                "{text:?} is not a run id: expected YYYYMMDDTHHMMSS- and 32 lower-case hex digits, \
-                 as `run` and `runs` give it"
-            )),
-        }
-    }
-}
-
-impl RunId {
-    pub fn as_str(&self) -> &str {
-        &self.0
-    }
-}
-
-#[derive(Debug, Clone, Copy, Deserialize, Serialize, PartialEq, Eq)]
-#[serde(rename_all = "lowercase")]
-pub enum Stream {
-    Stdout,
-    Stderr,
-}
-
-impl Stream {
-    fn file(self) -> &'static str {
-        match self {
-            Stream::Stdout => "stdout.log",
-            Stream::Stderr => "stderr.log",
-        }
-    }
-}
 
 pub struct Store {
     root: PathBuf,
@@ -109,24 +67,11 @@ pub struct Run {
     dir: RunDir,
 }
 
-/// Which events a caller wants.
-pub struct EventsAfter {
-    pub after: u64,
-    pub limit: usize,
-}
-
 pub struct EventsPage {
     pub events: Vec<Value>,
     pub next_after: u64,
     pub more: bool,
     pub ended: bool,
-}
-
-/// Which bytes of a log a caller wants.
-pub struct LogSpan {
-    pub stream: Stream,
-    pub offset: u64,
-    pub limit: usize,
 }
 
 pub struct LogChunk {
@@ -315,21 +260,6 @@ mod tests {
             cut_at_character(&[0xff, b'x'], 1),
             ("\u{fffd}".to_string(), 1)
         );
-    }
-
-    #[test]
-    fn a_run_id_is_the_long_form_only() {
-        let long = "20261117T142530-0123456789abcdef0123456789abcdef";
-        assert!(RunId::try_from(long.to_string()).is_ok());
-        for bad in [
-            "20261117T142530-4f2a",
-            "../x",
-            "",
-            &long[..20],
-            &long.to_uppercase(),
-        ] {
-            assert!(RunId::try_from(bad.to_string()).is_err(), "{bad}");
-        }
     }
 
     #[test]

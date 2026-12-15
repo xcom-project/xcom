@@ -1,5 +1,7 @@
-#![cfg(target_os = "linux")]
-//! `xcom mcp` through the real binary, over a pipe (`docs/mcp.md`).
+//! `xcom mcp` through the real binary, over a pipe (`docs/mcp.md`). The
+//! tests that start or read runs need Linux; the protocol, `machines` and
+//! `doctor` are tested everywhere.
+#![cfg_attr(not(target_os = "linux"), allow(dead_code, unused_imports))]
 
 mod common;
 
@@ -58,22 +60,14 @@ impl Home {
     }
 
     fn server(&self) -> Server {
-        let mut child = self
-            .xcom(&["mcp"])
-            .stdin(Stdio::piped())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::null())
-            .spawn()
-            .expect("xcom mcp starts");
-        let stdin = child.stdin.take().unwrap();
-        let out = BufReader::new(child.stdout.take().unwrap());
-        Server {
-            child,
-            stdin: Some(stdin),
-            out,
-            next_id: 1,
-            schemas: Vec::new(),
-        }
+        Server::spawn(self.xcom(&["mcp"]))
+    }
+
+    /// A server whose PATH is `dir` alone.
+    fn server_with_path(&self, dir: &Path) -> Server {
+        let mut command = self.xcom(&["mcp"]);
+        command.env("PATH", dir);
+        Server::spawn(command)
     }
 
     /// An argv that starts `count` fake rustc processes at once.
@@ -98,6 +92,26 @@ struct Server {
     next_id: u64,
     /// Every structured result seen, with the tool that gave it.
     schemas: Vec<(String, Value)>,
+}
+
+impl Server {
+    fn spawn(mut command: Command) -> Server {
+        let mut child = command
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::null())
+            .spawn()
+            .expect("xcom mcp starts");
+        let stdin = child.stdin.take().unwrap();
+        let out = BufReader::new(child.stdout.take().unwrap());
+        Server {
+            child,
+            stdin: Some(stdin),
+            out,
+            next_id: 1,
+            schemas: Vec::new(),
+        }
+    }
 }
 
 fn meta() -> Value {
@@ -472,7 +486,7 @@ fn a_pre_2026_host_that_opens_with_initialize_is_served_in_the_old_shape() {
     let list = server.rpc_raw("tools/list", json!({}));
     assert_eq!(
         list["result"]["tools"].as_array().unwrap().len(),
-        7,
+        8,
         "{list}"
     );
     assert!(list["result"].get("resultType").is_none(), "{list}");
@@ -480,10 +494,10 @@ fn a_pre_2026_host_that_opens_with_initialize_is_served_in_the_old_shape() {
     assert_eq!(ping["result"], json!({}));
     let call = server.rpc_raw(
         "tools/call",
-        json!({"name": "runs", "arguments": {}, "_meta": {"progressToken": 5}}),
+        json!({"name": "machines", "arguments": {}, "_meta": {"progressToken": 5}}),
     );
     assert!(
-        call["result"]["structuredContent"]["runs"].is_array(),
+        call["result"]["structuredContent"]["devices"].is_array(),
         "{call}"
     );
     assert!(call["result"].get("resultType").is_none());
@@ -505,7 +519,7 @@ fn every_tool_has_a_valid_name_an_input_schema_and_an_output_schema() {
     let names: Vec<&str> = tools.iter().map(|t| t["name"].as_str().unwrap()).collect();
     assert_eq!(
         names,
-        ["run", "status", "events", "output", "cancel", "runs", "machines"]
+        ["run", "status", "events", "output", "cancel", "runs", "machines", "doctor"]
     );
     for tool in tools {
         let name = tool["name"].as_str().unwrap();
@@ -525,16 +539,18 @@ fn every_tool_has_a_valid_name_an_input_schema_and_an_output_schema() {
     let by = |name: &str| tools.iter().find(|t| t["name"] == name).unwrap();
     assert_eq!(by("run")["annotations"]["destructiveHint"], true);
     assert_eq!(by("run")["annotations"]["readOnlyHint"], false);
-    for read_only in ["status", "events", "output", "runs", "machines"] {
+    for read_only in ["status", "events", "output", "runs", "machines", "doctor"] {
         let a = &by(read_only)["annotations"];
         assert_eq!(a["readOnlyHint"], true, "{read_only}");
         assert_eq!(a["idempotentHint"], true, "{read_only}");
     }
     assert_eq!(by("machines")["inputSchema"]["properties"], json!({}));
+    assert_eq!(by("doctor")["inputSchema"]["properties"], json!({}));
 }
 
 // ---------- run, status, events ----------
 
+#[cfg(target_os = "linux")]
 #[test]
 fn run_returns_an_id_whose_directory_is_already_written() {
     let home = Home::new("run");
@@ -557,6 +573,7 @@ fn run_returns_an_id_whose_directory_is_already_written() {
     assert_results_conform(&mut server);
 }
 
+#[cfg(target_os = "linux")]
 #[test]
 fn run_ids_are_not_guessable() {
     let home = Home::new("entropy");
@@ -570,6 +587,7 @@ fn run_ids_are_not_guessable() {
     assert_eq!(tails.len(), 4);
 }
 
+#[cfg(target_os = "linux")]
 #[test]
 fn status_and_events_match_the_files_also_after_the_run_ends() {
     let home = Home::new("match");
@@ -620,6 +638,7 @@ fn status_and_events_match_the_files_also_after_the_run_ends() {
     assert_results_conform(&mut server);
 }
 
+#[cfg(target_os = "linux")]
 #[test]
 fn polling_with_after_returns_every_event_once_and_in_order() {
     let home = Home::new("poll");
@@ -651,6 +670,7 @@ fn polling_with_after_returns_every_event_once_and_in_order() {
 
 // ---------- output ----------
 
+#[cfg(target_os = "linux")]
 #[test]
 fn output_reads_a_detached_runs_logs_in_pieces_that_join_to_the_whole() {
     let home = Home::new("output");
@@ -695,6 +715,7 @@ fn output_reads_a_detached_runs_logs_in_pieces_that_join_to_the_whole() {
     assert_results_conform(&mut server);
 }
 
+#[cfg(target_os = "linux")]
 #[test]
 fn output_of_a_run_that_was_not_detached_says_where_its_output_went() {
     let home = Home::new("output-attached");
@@ -708,6 +729,7 @@ fn output_of_a_run_that_was_not_detached_says_where_its_output_went() {
 
 // ---------- cancel ----------
 
+#[cfg(target_os = "linux")]
 #[test]
 fn cancel_says_requested_until_the_summary_says_ended() {
     let home = Home::new("cancel-stubborn");
@@ -740,6 +762,7 @@ fn cancel_says_requested_until_the_summary_says_ended() {
     assert_results_conform(&mut server);
 }
 
+#[cfg(target_os = "linux")]
 #[test]
 fn cancel_stops_a_command_that_listens_and_the_summary_records_it() {
     let home = Home::new("cancel-polite");
@@ -757,6 +780,7 @@ fn cancel_stops_a_command_that_listens_and_the_summary_records_it() {
     assert_eq!(summary["signal"], 15, "{summary}");
 }
 
+#[cfg(target_os = "linux")]
 #[test]
 fn cancel_never_signals_a_process_that_is_not_the_run() {
     let home = Home::new("cancel-pid");
@@ -809,6 +833,7 @@ fn run_dir_of(home: &Home, (pid, ticks): (u32, Option<u64>)) -> String {
     id.to_string()
 }
 
+#[cfg(target_os = "linux")]
 #[test]
 fn cancel_never_signals_a_reused_pid_that_is_named_like_xcom() {
     let home = Home::new("cancel-reuse");
@@ -832,6 +857,7 @@ fn cancel_never_signals_a_reused_pid_that_is_named_like_xcom() {
     let _ = bystander.wait();
 }
 
+#[cfg(target_os = "linux")]
 #[test]
 fn cancel_does_not_signal_a_run_that_recorded_no_start_time() {
     let home = Home::new("cancel-unrecorded");
@@ -848,6 +874,7 @@ fn cancel_does_not_signal_a_run_that_recorded_no_start_time() {
 
 // ---------- confinement ----------
 
+#[cfg(target_os = "linux")]
 #[test]
 fn a_run_id_that_is_not_an_id_is_refused_before_any_file_is_touched() {
     let home = Home::new("traversal");
@@ -881,6 +908,7 @@ fn a_run_id_that_is_not_an_id_is_refused_before_any_file_is_touched() {
     assert_eq!(server.tool_code("status", json!({})), -32602);
 }
 
+#[cfg(target_os = "linux")]
 #[test]
 fn an_id_that_names_no_run_is_an_execution_failure_with_the_next_step() {
     let home = Home::new("unknown");
@@ -892,6 +920,7 @@ fn an_id_that_names_no_run_is_an_execution_failure_with_the_next_step() {
     }
 }
 
+#[cfg(target_os = "linux")]
 #[test]
 fn a_run_directory_that_is_a_link_is_not_followed() {
     let home = Home::new("symlink");
@@ -912,6 +941,7 @@ fn a_run_directory_that_is_a_link_is_not_followed() {
     assert_eq!(runs["runs"], json!([]));
 }
 
+#[cfg(target_os = "linux")]
 #[test]
 fn a_log_file_that_is_a_link_is_not_followed() {
     let home = Home::new("symlink-log");
@@ -927,6 +957,7 @@ fn a_log_file_that_is_a_link_is_not_followed() {
     assert!(!result.to_string().contains("do not read"));
 }
 
+#[cfg(target_os = "linux")]
 #[test]
 fn a_run_from_before_long_ids_is_not_served() {
     let home = Home::new("legacy-id");
@@ -940,6 +971,7 @@ fn a_run_from_before_long_ids_is_not_served() {
 
 // ---------- arguments and failures ----------
 
+#[cfg(target_os = "linux")]
 #[test]
 fn bad_run_arguments_are_32602() {
     let home = Home::new("args-run");
@@ -962,6 +994,7 @@ fn bad_run_arguments_are_32602() {
     }
 }
 
+#[cfg(target_os = "linux")]
 #[test]
 fn bad_arguments_of_the_read_tools_are_32602() {
     let home = Home::new("args-read");
@@ -990,6 +1023,7 @@ fn bad_arguments_of_the_read_tools_are_32602() {
     );
 }
 
+#[cfg(target_os = "linux")]
 #[test]
 fn a_run_that_cannot_start_is_an_error_with_a_next_step() {
     let home = Home::new("cannot-start");
@@ -1006,6 +1040,7 @@ fn a_run_that_cannot_start_is_an_error_with_a_next_step() {
     assert!(text.contains("xcom doctor"), "{text}");
 }
 
+#[cfg(target_os = "linux")]
 #[test]
 fn run_places_a_program_it_is_given() {
     let home = Home::new("programs");
@@ -1088,6 +1123,7 @@ fn machines_with_nothing_paired_is_an_empty_list() {
     assert!(!home.state().join("device.key").exists());
 }
 
+#[cfg(target_os = "linux")]
 #[test]
 fn runs_lists_the_newest_first_and_honours_the_limit() {
     let home = Home::new("runs");
@@ -1112,6 +1148,7 @@ fn runs_lists_the_newest_first_and_honours_the_limit() {
     assert_results_conform(&mut server);
 }
 
+#[cfg(target_os = "linux")]
 #[test]
 fn two_server_processes_give_the_same_answers() {
     let home = Home::new("two");
@@ -1140,4 +1177,129 @@ fn two_server_processes_give_the_same_answers() {
         "the run outlives the server that started it"
     );
     assert_results_conform(&mut b);
+}
+
+// ---------- doctor, and the run tools off Linux ----------
+
+#[test]
+fn doctor_gives_this_machines_report_and_a_failed_check_is_not_a_tool_error() {
+    let home = Home::new("doctor");
+    let bin = home.dir.path().join("bin");
+    std::fs::create_dir_all(&bin).unwrap();
+    std::os::unix::fs::symlink(XCOM, bin.join("xcom")).unwrap();
+    let mut server = home.server_with_path(&bin);
+    let report = server.tool("doctor", json!({}));
+    // Nothing paired, no bwrap on this PATH: each only warns, on every platform.
+    assert_eq!(report["ok"], true, "{report}");
+    assert_eq!(report["hosts"][0]["host"], "this machine");
+    let checks = report["hosts"][0]["checks"].as_array().unwrap();
+    let check = |name: &str| {
+        checks
+            .iter()
+            .find(|c| c["check"] == name)
+            .unwrap_or_else(|| panic!("no {name} in {report}"))
+            .clone()
+    };
+    assert_eq!(check("device_key")["status"], "warn");
+    assert_eq!(check("xcom_on_path")["status"], "pass", "{report}");
+    let paired = check("worker_paired");
+    assert_eq!(
+        paired["status"], "warn",
+        "a run with no worker still runs at home"
+    );
+    assert!(
+        paired["fix"].as_str().unwrap().contains("xcom pair"),
+        "{paired}"
+    );
+    if cfg!(target_os = "linux") {
+        let bwrap = check("bwrap_userns");
+        assert_eq!(bwrap["status"], "warn", "{bwrap}");
+        assert!(
+            bwrap["detail"]
+                .as_str()
+                .unwrap()
+                .starts_with("bwrap is not on PATH"),
+            "{bwrap}"
+        );
+        assert!(bwrap["fix"].as_str().unwrap().contains("bubblewrap"));
+        // FUSERMOUNT_PATH or NixOS's wrapper may still find fusermount3.
+        let fuse = check("fuse");
+        assert!(
+            fuse["status"] == "warn" || fuse["status"] == "pass",
+            "{fuse}"
+        );
+    } else {
+        assert_eq!(check("platform")["status"], "warn");
+    }
+    assert!(!home.state().join("device.key").exists());
+    assert_eq!(server.tool_code("doctor", json!({"x": 1})), -32602);
+    assert_results_conform(&mut server);
+
+    let cli = home
+        .xcom(&["doctor", "--json"])
+        .env("PATH", &bin)
+        .output()
+        .unwrap();
+    assert_eq!(cli.status.code(), Some(0));
+    let cli: Value = serde_json::from_slice(&cli.stdout).unwrap();
+    assert_eq!(
+        cli, report,
+        "the tool gives what `xcom doctor --json` prints"
+    );
+
+    let other = home.dir.path().join("other");
+    std::fs::create_dir_all(&other).unwrap();
+    let fake = other.join("xcom");
+    std::fs::write(&fake, "#!/bin/sh\n").unwrap();
+    std::fs::set_permissions(&fake, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+    let mut shadowed = home.server_with_path(&other);
+    let failed = shadowed.tool("doctor", json!({}));
+    assert_eq!(failed["ok"], false, "{failed}");
+    let on_path = failed["hosts"][0]["checks"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| c["check"] == "xcom_on_path")
+        .unwrap()
+        .clone();
+    assert_eq!(on_path["status"], "fail", "{on_path}");
+}
+
+#[cfg(not(target_os = "linux"))]
+#[test]
+fn off_linux_the_run_tools_say_they_need_linux_and_name_doctor() {
+    let home = Home::new("needs-linux");
+    let mut server = home.server();
+    let id = "20261117T142530-0123456789abcdef0123456789abcdef";
+    for (tool, args) in [
+        ("run", json!({"argv": ["true"]})),
+        ("status", json!({"run_id": id})),
+        ("events", json!({"run_id": id})),
+        ("output", json!({"run_id": id})),
+        ("cancel", json!({"run_id": id})),
+        ("runs", json!({})),
+    ] {
+        let text = server.tool_error(tool, args);
+        assert!(text.contains("need Linux"), "{tool}: {text}");
+        assert!(text.contains("doctor"), "{tool}: {text}");
+    }
+    for (tool, args) in [
+        ("run", json!({})),
+        ("run", json!({"argv": []})),
+        ("run", json!({"argv": ["true"], "cwd": "relative"})),
+        ("status", json!({})),
+        ("status", json!({"run_id": "../x"})),
+        ("events", json!({"run_id": id, "limit": 0})),
+        ("output", json!({"run_id": id, "stream": "stdin"})),
+        ("cancel", json!({"run_id": id, "extra": 1})),
+        ("runs", json!({"limit": 1000})),
+    ] {
+        assert_eq!(
+            server.tool_code(tool, args.clone()),
+            -32602,
+            "{tool} {args}: checked as on Linux"
+        );
+    }
+    let listed = server.rpc("tools/list", json!({}));
+    assert_eq!(listed["result"]["tools"].as_array().unwrap().len(), 8);
 }

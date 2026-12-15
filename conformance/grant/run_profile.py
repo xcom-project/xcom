@@ -264,7 +264,8 @@ class Xcom:
 
     def trust_worker(self, who, device_id):
         name = "w-" + re.sub(r"[^A-Za-z0-9]", "", device_id)[:12]
-        done = self.command(who, "trust", "add", device_id, "--name", name, "--role", "worker")
+        # The issuer under test supplies device_id, so options go first and `--` ends them.
+        done = self.command(who, "trust", "add", "--name", name, "--role", "worker", "--", device_id)
         if done.returncode != 0:
             raise Failure(f"xcom trust add as {who} failed: {done.stderr.strip()}")
 

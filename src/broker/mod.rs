@@ -124,11 +124,22 @@ pub fn run(args: RunArgs) -> Ending {
     let interrupts = Interrupts::install();
     let session = match Session::start(&args, &hub) {
         Ok(session) => session,
+        // A signal during start-up can end the workers first, and with them
+        // the start: the run still ends by that signal, not as a failure.
         Err(failure) => {
-            let code = failure.code;
-            failure.print();
-            recorder.finish(&hub, End::before_start(code));
-            return Ending::Code(code);
+            let pending = interrupts.pending();
+            let code = pending.map_or(failure.code, |signo| 128 + signo);
+            if pending.is_none() {
+                failure.print();
+            }
+            recorder.finish(
+                &hub,
+                End {
+                    signal: pending,
+                    ..End::before_start(code)
+                },
+            );
+            return pending.map_or(Ending::Code(code), Ending::Signal);
         }
     };
     let (ending, ran, live) = match interrupts.pending() {

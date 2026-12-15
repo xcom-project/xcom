@@ -12,7 +12,7 @@
 #   rK.pool2.xcom.jsonl      xcom's placement log
 #   rK.pool2.workstation-b.samples    workstation-b's busy ticks every 0.25 s through the arm
 #   rounds.log     the order and the clock times of each arm
-# Each arm's own output directory is pruned with scratch-clean.
+# Each arm's own output directory is removed once its numbers are read.
 set -uo pipefail
 [ $# -ge 2 ] || { sed -n 2,3p "$0" >&2; exit 2; }
 workload=$1 out=$2 rounds=${3:-9}
@@ -38,11 +38,11 @@ run_arm() { # run_arm ROUND ARM
             sleep 1
             box workstation-b "cat $root/out/$label.samples" >"$out/r$r.pool2.workstation-b.samples"
             box workstation-a "cat $root/out/$label/xcom.jsonl" >"$out/r$r.pool2.xcom.jsonl"
-            box workstation-b "scratch-clean $root/out/$label.samples $root/out/$label.stop" >/dev/null 2>&1
+            box workstation-b "rm -rf $root/out/$label.samples $root/out/$label.stop" >/dev/null 2>&1
             ;;
     esac
-    box workstation-a "scratch-clean $root/out/$label" >/dev/null 2>&1
-    [ "$arm" = one-workstation-b ] && box workstation-b "scratch-clean $root/out/$label" >/dev/null 2>&1
+    box workstation-a "rm -rf $root/out/$label" >/dev/null 2>&1
+    [ "$arm" = one-workstation-b ] && box workstation-b "rm -rf $root/out/$label" >/dev/null 2>&1
     echo "$(date -u +%FT%TZ) round $r $arm $(cut -c1-200 "$f")" >>"$out/rounds.log"
 }
 

@@ -174,7 +174,7 @@ PY
     box workstation-a "cat $M/out/$lab/xcom.jsonl" >"$out/r$k.$name.xcom.jsonl"
     box workstation-a "cat $M/out/$lab/stderr.txt" >"$out/r$k.$name.stderr.txt"
     case $freeze in 0|p*|c*) ;; *) box workstation-b "cat $D/freezer.log" >"$out/r$k.$name.freezer.log" ;; esac
-    # scratch-clean starts a sweep that took about a core on workstation-a, so the out directories
+    # The out directories
     # go at the end, not between arms.
     done_dirs="$done_dirs $M/out/$lab"
     worker_down || log "r$k $name: worker still listening"
@@ -193,6 +193,6 @@ for k in $(seq 1 "$rounds"); do
     done
 done
 worker_down >/dev/null 2>&1
-box workstation-a "scratch-clean $done_dirs $D" >/dev/null 2>&1
-box workstation-b "scratch-clean $D" >/dev/null 2>&1
-log "done; state dirs under $D handed to scratch-clean on both boxes"
+box workstation-a "rm -rf $done_dirs $D" >/dev/null 2>&1
+box workstation-b "rm -rf $D" >/dev/null 2>&1
+log "done; state dirs under $D removed on both boxes"

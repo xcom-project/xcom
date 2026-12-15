@@ -15,6 +15,7 @@ pub fn tools() -> Vec<Value> {
         cancel(),
         runs(),
         machines(),
+        doctor(),
     ]
 }
 
@@ -333,4 +334,35 @@ fn machines() -> Value {
     let description = "The devices paired with this machine, their roles (`worker`: work may be placed on it) and the \
 address each was last seen at. Read-only: pairing needs a person at both machines.";
     tool("machines", description, (input, output), read_only())
+}
+
+fn doctor() -> Value {
+    let input = object(json!({}), &[]);
+    let check = object(
+        json!({
+            "check": {"type": "string"},
+            "status": {"type": "string", "enum": ["pass", "fail", "warn", "skip"]},
+            "detail": {"type": "string"},
+            "fix": nullable("string"),
+        }),
+        &["check", "status", "detail", "fix"],
+    );
+    let host = object(
+        json!({
+            "host": {"type": "string"},
+            "checks": {"type": "array", "items": check},
+        }),
+        &["host", "checks"],
+    );
+    let output = object(
+        json!({
+            "ok": {"type": "boolean", "description": "No check failed. `warn` does not fail the report."},
+            "hosts": {"type": "array", "items": host},
+        }),
+        &["ok", "hosts"],
+    );
+    let description = "Check this machine for what xcom needs, as `xcom doctor --json`: the device key, the paired \
+workers, that the `xcom` on PATH is this one, and on Linux bubblewrap and FUSE. Each failed check has a `fix`. Call it \
+when `run` fails or a tool says this machine cannot run. Read-only; nothing goes over the network.";
+    tool("doctor", description, (input, output), read_only())
 }

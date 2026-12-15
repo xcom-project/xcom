@@ -8,12 +8,14 @@ use std::path::Path;
 use std::process::{Command, Stdio};
 use std::time::Duration;
 
-use serde::Serialize;
-
 use crate::broker::export_report;
 use crate::broker::ExportPolicy;
 use crate::device;
 use crate::discover::reference;
+use crate::doctor_local::{
+    fail, paired_workers, pass, print_report, skip, warn, BWRAP_FIX, FUSE_FIX,
+};
+pub use crate::doctor_local::{local_report, run_local, Check, HostReport, Report, Status};
 use crate::fingerprint;
 use crate::private_dir::PrivateDir;
 use crate::ssh::{self, output_text, Endpoint, Master, WorkerUser};
@@ -28,130 +30,14 @@ pub struct DoctorArgs {
     pub json: bool,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "lowercase")]
-pub enum Status {
-    Pass,
-    Fail,
-    /// Not run, because a check it needs failed.
-    Skip,
-    /// Did not work, and the design has a fallback for it.
-    Warn,
-}
-
-#[derive(Debug, Serialize)]
-pub struct Check {
-    pub check: &'static str,
-    pub status: Status,
-    pub detail: String,
-    pub fix: Option<String>,
-}
-
-#[derive(Debug, Serialize)]
-pub struct HostReport {
-    pub host: String,
-    pub checks: Vec<Check>,
-}
-
-#[derive(Debug, Serialize)]
-pub struct Report {
-    pub ok: bool,
-    pub hosts: Vec<HostReport>,
-}
-
 /// Exit 0 only when every check of every host passes.
 pub fn run(args: &DoctorArgs) -> i32 {
     print_report(&hosts_report(&args.hosts, args.user), args.json)
 }
 
-/// `xcom doctor` with no worker: this machine's device key and trust store.
-pub fn run_local(json: bool) -> i32 {
-    print_report(&local_report(), json)
-}
-
 /// The checks of each worker in `hosts`.
 pub fn hosts_report(hosts: &[String], user: WorkerUser) -> Report {
     Report::of(hosts.iter().map(|h| examine(h, user)).collect())
-}
-
-/// The checks of this machine alone.
-pub fn local_report() -> Report {
-    Report::of(vec![HostReport {
-        host: "this machine".into(),
-        checks: vec![check_device_key(), check_trust_store()],
-    }])
-}
-
-fn print_report(report: &Report, json: bool) -> i32 {
-    match json {
-        true => println!("{}", serde_json::to_string(report).unwrap_or_default()),
-        false => print!("{}", report.human()),
-    }
-    match report.ok {
-        true => 0,
-        false => 1,
-    }
-}
-
-/// Reads the key only; a missing key is made on first use, not by a check.
-fn check_device_key() -> Check {
-    const NAME: &str = "device_key";
-    let path = match device::key_path() {
-        Ok(path) => path,
-        Err(e) => return fail(NAME, format!("{e:#}"), "set HOME or XDG_STATE_HOME"),
-    };
-    match device::check_private_file(&path) {
-        Err(device::KeyFileProblem::Missing) => warn(
-            NAME,
-            format!(
-                "none yet at {}; `xcom id`, `xcom serve` or a tls: worker makes it",
-                path.display()
-            ),
-        ),
-        Err(problem) => fail(
-            NAME,
-            problem.to_string(),
-            format!("chmod 600 {}", path.display()),
-        ),
-        Ok(()) => match device::DeviceKey::load(&path) {
-            Ok(key) => pass(NAME, format!("{} ({})", key.id(), path.display())),
-            Err(e) => fail(
-                NAME,
-                format!("{e:#}"),
-                "move the file away; `xcom id` makes a new device",
-            ),
-        },
-    }
-}
-
-fn check_trust_store() -> Check {
-    const NAME: &str = "trust_store";
-    let path = match trust::store_path() {
-        Ok(path) => path,
-        Err(e) => return fail(NAME, format!("{e:#}"), "set HOME or XDG_STATE_HOME"),
-    };
-    match trust::TrustStore::load(&path) {
-        Err(e) => fail(
-            NAME,
-            format!("{e:#}"),
-            "restore the file from a copy, or remove it and pair again with `xcom trust add`",
-        ),
-        Ok(store) if store.peers().is_empty() => warn(
-            NAME,
-            format!("no paired devices in {}; pair one with `xcom trust add ID --name NAME --role worker`", path.display()),
-        ),
-        Ok(store) => {
-            let peers: Vec<String> = store
-                .peers()
-                .iter()
-                .map(|p| {
-                    let roles: Vec<&str> = p.roles.iter().map(|r| r.label()).collect();
-                    format!("{} ({})", p.name, roles.join("+"))
-                })
-                .collect();
-            pass(NAME, format!("{} paired: {}", peers.len(), peers.join(", ")))
-        }
-    }
 }
 
 /// The checks of a worker reached over TLS: it answers, a device is paired
@@ -207,29 +93,18 @@ fn check_tls_reachable(endpoint: &tls::TlsEndpoint) -> Check {
 
 fn check_worker_paired() -> Check {
     const NAME: &str = "worker_paired";
-    let loaded = trust::store_path().and_then(|p| trust::TrustStore::load(&p));
-    match loaded {
+    match paired_workers() {
         Err(e) => fail(
             NAME,
             format!("{e:#}"),
             "see the trust_store check of `xcom doctor`",
         ),
-        Ok(store) => {
-            let workers: Vec<&str> = store
-                .peers()
-                .iter()
-                .filter(|p| p.can(trust::Role::Worker))
-                .map(|p| p.name.as_str())
-                .collect();
-            match workers.is_empty() {
-                true => fail(
-                    NAME,
-                    "no device is paired as a worker",
-                    "on the worker run `xcom id`, then here `xcom trust add ID --name NAME --role worker`",
-                ),
-                false => pass(NAME, workers.join(", ")),
-            }
-        }
+        Ok(workers) if workers.is_empty() => fail(
+            NAME,
+            "no device is paired as a worker",
+            "on the worker run `xcom id`, then here `xcom trust add ID --name NAME --role worker`",
+        ),
+        Ok(workers) => pass(NAME, workers.join(", ")),
     }
 }
 
@@ -270,78 +145,6 @@ pub fn run_exports(policy: &ExportPolicy, json: bool) -> i32 {
         false => print!("{}", report.human()),
     }
     0
-}
-
-impl Report {
-    pub fn of(hosts: Vec<HostReport>) -> Self {
-        let ok = hosts
-            .iter()
-            .flat_map(|h| &h.checks)
-            .all(|c| matches!(c.status, Status::Pass | Status::Warn));
-        Report { ok, hosts }
-    }
-
-    pub fn human(&self) -> String {
-        let mut out = String::new();
-        for host in &self.hosts {
-            out.push_str(&format!("{}\n", host.host));
-            host.checks.iter().for_each(|c| out.push_str(&c.human()));
-        }
-        out
-    }
-}
-
-impl Check {
-    fn human(&self) -> String {
-        let status = match self.status {
-            Status::Pass => "PASS",
-            Status::Fail => "FAIL",
-            Status::Skip => "SKIP",
-            Status::Warn => "WARN",
-        };
-        let mut line = format!("  {status}  {:<18} {}\n", self.check, self.detail);
-        if let Some(fix) = &self.fix {
-            let fix = fix.replace('\n', "\n        ");
-            line.push_str(&format!("        fix: {fix}\n"));
-        }
-        line
-    }
-}
-
-fn pass(check: &'static str, detail: impl Into<String>) -> Check {
-    Check {
-        check,
-        status: Status::Pass,
-        detail: detail.into(),
-        fix: None,
-    }
-}
-
-fn fail(check: &'static str, detail: impl Into<String>, fix: impl Into<String>) -> Check {
-    Check {
-        check,
-        status: Status::Fail,
-        detail: detail.into(),
-        fix: Some(fix.into()),
-    }
-}
-
-fn warn(check: &'static str, detail: impl Into<String>) -> Check {
-    Check {
-        check,
-        status: Status::Warn,
-        detail: detail.into(),
-        fix: None,
-    }
-}
-
-fn skip(check: &'static str, needs: &str) -> Check {
-    Check {
-        check,
-        status: Status::Skip,
-        detail: format!("needs {needs}"),
-        fix: None,
-    }
 }
 
 /// Checks that run over ssh, in order.
@@ -644,12 +447,7 @@ impl OnWorker<'_> {
         let probe = "bwrap --unshare-user --unshare-pid --unshare-net --dev-bind / / true";
         match self.script(probe) {
             Ok(_) => pass(NAME, format!("bwrap runs as {}", self.user.name())),
-            Err(e) => fail(
-                NAME,
-                format!("{e:#}"),
-                "install bubblewrap and allow unprivileged user namespaces \
-                 (user.max_user_namespaces above 0; kernel.unprivileged_userns_clone=1 where it exists)",
-            ),
+            Err(e) => fail(NAME, format!("{e:#}"), BWRAP_FIX),
         }
     }
 
@@ -660,11 +458,7 @@ impl OnWorker<'_> {
                      [ -r /dev/fuse ] && [ -w /dev/fuse ] || { echo '/dev/fuse is not readable and writable' >&2; exit 1; }";
         match self.script(probe) {
             Ok(_) => pass(NAME, "fusermount3 and /dev/fuse"),
-            Err(e) => fail(
-                NAME,
-                format!("{e:#}"),
-                "install fuse3 (fusermount3, setuid) and make /dev/fuse mode 0666",
-            ),
+            Err(e) => fail(NAME, format!("{e:#}"), FUSE_FIX),
         }
     }
 
@@ -734,20 +528,6 @@ fn release_of(version: &str) -> &str {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn a_skip_fails_the_report() {
-        let host = HostReport {
-            host: "h".into(),
-            checks: vec![pass("a", ""), skip("b", "a")],
-        };
-        assert!(!Report::of(vec![host]).ok);
-        let host = HostReport {
-            host: "h".into(),
-            checks: vec![pass("a", "")],
-        };
-        assert!(Report::of(vec![host]).ok);
-    }
 
     #[test]
     fn the_pin_instruction_names_the_key_and_the_file() {

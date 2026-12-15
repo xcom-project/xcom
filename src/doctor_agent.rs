@@ -207,6 +207,8 @@ mod tests {
             "tls_reachable",
             "worker_paired",
             "tls_session",
+            "xcom_on_path",
+            "platform",
         ];
         for check in checks {
             assert!(

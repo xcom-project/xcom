@@ -1,6 +1,6 @@
 {
   "name": "xcom",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "Run long, independent, CPU-heavy processes across paired machines, and follow the run with xcom's MCP server.",
   "author": { "name": "xcom project" },
   "homepage": "https://github.com/xcom-project/xcom",

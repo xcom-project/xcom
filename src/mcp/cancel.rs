@@ -6,9 +6,9 @@ use std::os::unix::fs::OpenOptionsExt;
 
 use serde_json::{json, Value};
 
+use super::args::RunId;
 use super::error::ToolError;
 use super::store::Run;
-use super::tools::RunArgument;
 use crate::live::detach::RUN_ENV;
 use crate::live::hub::now_ms;
 use crate::live::rundir::process_start_ticks;
@@ -28,8 +28,8 @@ enum Process {
     NotRecorded,
 }
 
-pub fn request(argument: RunArgument) -> Result<Value, ToolError> {
-    let run = super::store::Store::open()?.run(&argument.run_id)?;
+pub fn request(id: &RunId) -> Result<Value, ToolError> {
+    let run = super::store::Store::open()?.run(id)?;
     if run.is_ended() {
         return Ok(ended(&run));
     }

@@ -180,7 +180,7 @@ def start_worker(xcom, folder, home_ids):
     env = dict(os.environ, XCOM_STATE_DIR=state)
     for n, home in enumerate(home_ids):
         subprocess.run(
-            [xcom, "trust", "add", home, "--name", f"home{n}", "--role", "home"],
+            [xcom, "trust", "add", "--name", f"home{n}", "--role", "home", "--", home],
             env=env, check=True, capture_output=True,
         )
     out = os.path.join(folder, "serve.out")

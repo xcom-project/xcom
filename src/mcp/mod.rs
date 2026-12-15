@@ -1,13 +1,20 @@
 //! `xcom mcp`: a stateless Model Context Protocol server over stdio for xcom
 //! runs (`docs/mcp.md`). It keeps nothing between requests: every call reads
-//! or writes a run directory (`docs/spec/events.md`).
+//! or writes a run directory (`docs/spec/events.md`). Off Linux it serves
+//! `machines` and `doctor`, and the run tools say they need Linux.
 
+mod args;
+#[cfg(target_os = "linux")]
 mod cancel;
 mod error;
 mod machines;
 mod protocol;
+#[cfg(target_os = "linux")]
+mod reads;
 mod schema;
+#[cfg(target_os = "linux")]
 mod start;
+#[cfg(target_os = "linux")]
 mod store;
 mod tools;
 

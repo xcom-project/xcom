@@ -267,5 +267,19 @@ class FirstGrant(unittest.TestCase):
         self.assertEqual(str(said.exception), "no issue granted, so the step has no grant: issues [{'error': 'refused'}]")
 
 
+class TrustWorker(unittest.TestCase):
+    def test_the_issuers_device_id_cannot_become_an_option(self):
+        calls = []
+
+        class Done:
+            returncode, stderr = 0, ""
+
+        with tempfile.TemporaryDirectory() as work:
+            xcom = run_profile.Xcom("xcom", work)
+            xcom.command = lambda who, *args: calls.append(args) or Done()
+            xcom.trust_worker("home", "--role=home")
+        self.assertEqual(calls, [("trust", "add", "--name", "w-rolehome", "--role", "worker", "--", "--role=home")])
+
+
 if __name__ == "__main__":
     unittest.main()

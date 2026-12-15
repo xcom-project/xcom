@@ -616,7 +616,12 @@ mod tests {
         let (listener, addr) = nonblocking_listener();
         let client = TcpStream::connect(addr).unwrap();
         let tcp = accepted(&listener);
-        let gate = Admission::new(LIMITS);
+        // The byte comes 200 ms late; a 5 s wait leaves a loaded gate box room
+        // (a 300 ms wait failed on a busy gate machine).
+        let gate = Admission::new(Limits {
+            first_byte: Duration::from_secs(5),
+            ..LIMITS
+        });
         let ticket = gate.admit_from(source(1), &tcp).unwrap();
         let sender = std::thread::spawn(move || {
             std::thread::sleep(Duration::from_millis(200));
@@ -624,7 +629,7 @@ mod tests {
             client.write_all(&[0x16]).unwrap();
             client
         });
-        assert!(ticket.wait_for_first_byte(&tcp, Duration::from_secs(1)));
+        assert!(ticket.wait_for_first_byte(&tcp, Duration::from_secs(5)));
         drop(sender.join().unwrap());
     }
 

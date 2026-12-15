@@ -165,9 +165,11 @@ home$   xcom doctor tls:192.0.2.41:7620
 home$   xcom run --workers tls:192.0.2.41:7620 -- cargo build --release
 ```
 
-`xcom doctor HOST` checks a worker. With no host it checks only this
-machine's key and trust store, and it is a Linux command: the macOS build has
-no `doctor`.
+`xcom doctor HOST` checks a worker, on Linux. With no host it checks this
+machine: its key, trust store and paired workers, that the first `xcom` on
+PATH is this one, and on Linux bubblewrap and FUSE, which only warn there
+because a home that places all its work on workers needs neither. The macOS
+build has this local `doctor` too.
 `xcom serve` listens on the loopback address unless `--listen` says
 otherwise, and the machine's firewall must allow the port. ssh workers work
 as before. The design is in `docs/spec/security.md`.
@@ -244,12 +246,14 @@ An agent can run xcom two ways. Through the command line it runs
 started, then `xcom top --json ID` for the state and `xcom top` for a person. Through
 MCP it calls `xcom mcp`, a stateless server on standard input and output
 (protocol 2026-07-28, with the old `initialize` handshake answered for older
-hosts). Its seven tools are `run`, `status`, `events`, `output`, `cancel`,
-`runs` and `machines`; a run is started once and polled by id, and every call
-reads the run directory, so two servers agree and a run outlives the server
-that started it. `machines` is read-only: pairing needs a person at both
-machines. The design, the errors and the security rules are in `docs/mcp.md`.
-`xcom mcp` needs Linux, as `xcom run` does.
+hosts). Its eight tools are `run`, `status`, `events`, `output`, `cancel`,
+`runs`, `machines` and `doctor`; a run is started once and polled by id, and
+every call reads the run directory, so two servers agree and a run outlives
+the server that started it. `machines` is read-only: pairing needs a person at
+both machines. `doctor` checks this machine, as `xcom doctor --json` does. The
+design, the errors and the security rules are in `docs/mcp.md`. `xcom mcp`
+also runs on macOS, where `machines` and `doctor` work and the run tools say
+they need Linux, as `xcom run` does.
 
 Claude Code, with the plugin (a skill that says when xcom fits and how to read
 a run, the server, and a prompt before `run` starts a command):

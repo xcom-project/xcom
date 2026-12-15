@@ -139,6 +139,28 @@ means that this machine has paired with nothing yet. See "Pair two machines".
 | The file is a link | `ls -l "$DIR/trust"` | Replace the link with the file it points to. |
 | The file is damaged | The detail names a parse error. | Restore the file from a copy. Else ask the person, then move it away and pair again. |
 
+### `xcom_on_path`: the xcom that MCP hosts start
+
+A terminal, and an MCP host set up with `claude mcp add xcom -- xcom mcp`,
+start xcom by the name `xcom`, so the first `xcom` on PATH must be the program
+that ran the check. PATH is searched as the shell does: an empty entry is
+the current directory, and a file you cannot execute is passed over.
+Another xcom first on PATH fails the check. No xcom on
+PATH only warns, because the Claude plugin's launcher also looks in
+`~/.cargo/bin`, `~/.local/bin`, `/opt/homebrew/bin` and `/usr/local/bin`.
+
+| Cause | Confirm | Fix |
+|---|---|---|
+| The directory of xcom is not on PATH | `command -v xcom` prints nothing | Put the directory on PATH. The installer puts xcom in `~/.cargo/bin`. |
+| An older xcom comes first | `type -a xcom` lists more than one | Remove the older copy, or put the right directory first on PATH. |
+| The host starts with another PATH than the shell | The check passes in a terminal, but the MCP server fails | Restart the host from a shell that has the PATH, or give the host the full path to xcom. |
+
+### `platform`: runs need Linux
+
+Only off Linux, and always `warn`: it does not fail the report. `xcom run`
+and the MCP run tools need Linux. This machine can pair, trust and discover,
+and serve the MCP `machines` and `doctor` tools. Nothing to fix.
+
 ### `host`: the worker's name
 
 The name given to `xcom doctor` is not a host name, an IP address, or
@@ -184,7 +206,10 @@ Only with `--worker-user agents`. The ssh login user must run any command as
 ### `bwrap_userns`: bubblewrap and user namespaces
 
 The worker runs each placed process in a sandbox made by bubblewrap
-(`bwrap`). The check runs
+(`bwrap`). On Linux the check also runs on this machine, as a `warn`:
+this machine needs bwrap only to be a worker or to run work locally. Here
+the check runs this xcom's `--version` in a read-only sandbox and stops it
+after 10 s; for that result, run the confirming commands here. The check runs
 `bwrap --unshare-user --unshare-pid --unshare-net --dev-bind / / true`. Without
 bwrap, `xcom run` exits 69 with "bwrap is not on PATH".
 
@@ -200,7 +225,10 @@ Every fix in this table needs root. Use `xcom sudo` for each command.
 
 ### `fuse`: fusermount3 and /dev/fuse
 
-The worker mounts home's files with FUSE. Without it, `xcom run` exits 69
+The worker mounts home's files with FUSE. On Linux the check also runs on
+this machine, as a `warn`, for the same reason as `bwrap_userns`. It looks for
+fusermount3 as the mount does: `FUSERMOUNT_PATH`, then NixOS's
+`/run/wrappers/bin/fusermount3`, then PATH. Without it, `xcom run` exits 69
 with "cannot mount xcomfs". The check needs three things: `fusermount3` on
 PATH, `/dev/fuse` as a character device, and read and write access to it.
 
@@ -242,9 +270,12 @@ The home could not connect to `HOST:PORT`. The default port is 7620.
 
 ### `worker_paired`: a worker in the trust store
 
+In this machine's report it is a `warn`, not a failure: with no worker, a run
+still runs everything at home. In a `tls:` worker's report it fails, and
+`tls_session` is skipped.
 No device in this machine's trust store has the role `worker`. Run
 `xcom trust list` to see the paired devices and their roles. To fix, pair
-the worker. See "Pair two machines".
+the worker with `xcom pair`. See "Pair two machines".
 
 ### `tls_session`: a session with the worker
 

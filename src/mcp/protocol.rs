@@ -25,7 +25,8 @@ that run_id until `status` is `ended`. `events` (with `after`) gives the detail 
 the command's stdout and stderr. At the end read `exit` (the command's own result), `problems` \
 and each machine's `state`: a worker that was lost or refused did not help, even when the \
 command succeeded. `cancel` only asks; the run has stopped when `status` says `ended`. Use xcom \
-for long, independent, CPU-heavy processes, each well over 0.25 s.";
+for long, independent, CPU-heavy processes, each well over 0.25 s. When `run` fails or a tool says \
+this machine cannot run, call `doctor`: it checks this machine and gives a fix for each problem.";
 
 /// Which shape of request and result the caller speaks.
 #[derive(Clone, Copy, PartialEq, Eq)]

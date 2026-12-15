@@ -52,6 +52,18 @@ pub fn serve_stdio(mount: PathBuf, launcher: Box<dyn Launcher>) -> Result<()> {
     agent::serve_stdio_with(launcher, Some(start))
 }
 
+/// The fusermount3 a mount uses: FUSERMOUNT_PATH, else NixOS's setuid
+/// wrapper, else the name, found on PATH.
+pub fn fusermount() -> PathBuf {
+    if let Some(path) = std::env::var_os("FUSERMOUNT_PATH") {
+        return path.into();
+    }
+    match Path::new(NIXOS_FUSERMOUNT).exists() {
+        true => NIXOS_FUSERMOUNT.into(),
+        false => "fusermount3".into(),
+    }
+}
+
 /// Runs before any thread starts, so setting the variable is sound.
 pub fn point_at_fusermount() {
     if std::env::var_os("FUSERMOUNT_PATH").is_none() && Path::new(NIXOS_FUSERMOUNT).exists() {

@@ -201,3 +201,21 @@ fn agent_and_json_do_not_go_together() {
     assert!(!out.status.success());
     assert!(setup.argv("claude").is_none());
 }
+
+#[test]
+fn a_tls_worker_with_nothing_paired_fails_worker_paired_and_skips_the_session() {
+    let setup = Setup::with_agents(&[]);
+    let out = setup.run(&["doctor", "tls:127.0.0.1:1", "--json"]);
+    assert_eq!(out.status.code(), Some(1), "{}", text(&out.stderr));
+    let report: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    let checks = report["hosts"][0]["checks"].as_array().unwrap();
+    let check = |name: &str| checks.iter().find(|c| c["check"] == name).unwrap().clone();
+    let paired = check("worker_paired");
+    assert_eq!(paired["status"], "fail", "{paired}");
+    assert_eq!(paired["detail"], "no device is paired as a worker");
+    assert_eq!(
+        paired["fix"],
+        "on the worker run `xcom id`, then here `xcom trust add ID --name NAME --role worker`"
+    );
+    assert_eq!(check("tls_session")["status"], "skip");
+}

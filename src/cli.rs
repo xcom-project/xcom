@@ -167,7 +167,8 @@ terminal also repairs it.")]
     },
     /// Check that each worker is ready, with the fix for each problem; with
     /// --exports, list what a run started here would export. With neither,
-    /// check this machine's device key and trust store. A worker over TLS
+    /// check this machine: its device key, trust store and paired workers,
+    /// the xcom on PATH, bubblewrap and FUSE. A worker over TLS
     /// is written `tls:HOST[:PORT]`. With --agent, your own coding agent
     /// then helps you fix what failed.
     Doctor {

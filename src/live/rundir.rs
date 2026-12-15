@@ -11,6 +11,7 @@ use serde::{Deserialize, Serialize};
 
 use super::event::{Body, Event, EVENT_VERSION};
 use super::state::RunState;
+pub use crate::run_id::{is_run_id, is_unguessable_id};
 
 /// The names of the files of a run directory that the spec lists.
 pub const FILES: &[&str] = &[
@@ -221,14 +222,6 @@ fn write_private(path: &Path, bytes: &[u8]) -> Result<()> {
         .with_context(|| format!("cannot write {}", path.display()))
 }
 
-/// Hex digits after the dash of an id made today.
-const TAIL_DIGITS: usize = 32;
-
-/// Hex digits after the dash of an id made before ids carried 128 bits. They
-/// stay readable by `xcom top`; a server that hands ids to other programs
-/// takes only the long form (`is_unguessable_id`).
-const LEGACY_TAIL_DIGITS: usize = 4;
-
 /// `YYYYMMDDTHHMMSS-` and 32 lower-case hex digits: the start in UTC, then
 /// 128 random bits. Ids sort by start time. The tail was four digits from the
 /// pid and the clock, which left under 16 bits to guess.
@@ -242,30 +235,6 @@ fn random_tail() -> Result<u128> {
     ring::rand::SecureRandom::fill(&ring::rand::SystemRandom::new(), &mut bytes)
         .map_err(|_| anyhow::anyhow!("the system random source failed"))?;
     Ok(u128::from_be_bytes(bytes))
-}
-
-/// An id of today's form or of the old one.
-pub fn is_run_id(text: &str) -> bool {
-    matches!(tail_of(text), Some(tail) if [TAIL_DIGITS, LEGACY_TAIL_DIGITS].contains(&tail.len()))
-}
-
-/// An id with 128 random bits: the only kind a program outside xcom is given.
-pub fn is_unguessable_id(text: &str) -> bool {
-    matches!(tail_of(text), Some(tail) if tail.len() == TAIL_DIGITS)
-}
-
-/// The hex tail of `text` when its first 16 bytes are `YYYYMMDDTHHMMSS-` and
-/// the tail is lower-case hex.
-fn tail_of(text: &str) -> Option<&str> {
-    let bytes = text.as_bytes();
-    let stamp_ok = bytes.len() > 16
-        && bytes[..8].iter().all(u8::is_ascii_digit)
-        && bytes[8] == b'T'
-        && bytes[9..15].iter().all(u8::is_ascii_digit)
-        && bytes[15] == b'-';
-    let tail = text.get(16..).filter(|_| stamp_ok)?;
-    let hex = |b: &u8| b.is_ascii_digit() || (b'a'..=b'f').contains(b);
-    tail.bytes().all(|b| hex(&b)).then_some(tail)
 }
 
 /// Civil time in UTC from Unix seconds (Howard Hinnant's `civil_from_days`).

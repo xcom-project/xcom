@@ -4,7 +4,9 @@
 //! the broker needs pidfds. The device identity, the trust store, the TLS
 //! channel, pairing by code and mDNS discovery run anywhere with a Unix
 //! socket API, so a Mac can pair with a worker and see which paired devices
-//! are on the network. Those modules carry no `cfg`; the rest do.
+//! are on the network. `xcom doctor` of this machine and the MCP server run
+//! there too; the MCP run tools say they need Linux. Those modules carry no
+//! `cfg`; the rest do.
 
 pub mod admission;
 #[cfg(target_os = "linux")]
@@ -21,6 +23,7 @@ pub mod discover_cmd;
 #[cfg(target_os = "linux")]
 pub mod doctor;
 pub mod doctor_agent;
+pub mod doctor_local;
 #[cfg(target_os = "linux")]
 pub mod eligibility;
 #[cfg(target_os = "linux")]
@@ -34,7 +37,6 @@ pub mod join_cmd;
 pub mod launcher;
 #[cfg(target_os = "linux")]
 pub mod live;
-#[cfg(target_os = "linux")]
 pub mod mcp;
 pub mod mdns;
 pub mod pair;
@@ -54,6 +56,7 @@ pub mod push;
 pub mod remote;
 #[cfg(target_os = "linux")]
 pub mod rerun;
+pub mod run_id;
 pub mod seen;
 #[cfg(target_os = "linux")]
 pub mod serve;

@@ -116,7 +116,7 @@ def agent_pids(parent):
 
 def run_environment():
     # The repository sits beside the project, so the job's output is one
-    # directory that `scratch-clean` can remove.
+    # directory that one rm -rf removes.
     env = dict(os.environ, TERM="xterm-256color", XCOM_STATE_DIR=f"{WORK}/state",
                CARGO_TARGET_DIR=f"{WORK}/target", HOME=f"{WORK}/home",
                GIT_DIR=f"{WORK}/gitdir", GIT_WORK_TREE=f"{WORK}/proj")
@@ -235,7 +235,7 @@ def main():
     if "--lose-after" in sys.argv:
         lose_after = float(sys.argv[sys.argv.index("--lose-after") + 1])
     if os.path.exists(WORK):
-        sys.exit(f"{WORK} exists from an earlier capture; remove it with scratch-clean")
+        sys.exit(f"{WORK} exists from an earlier capture; remove it with rm -rf")
     os.makedirs(out, exist_ok=True)
     make_workspace(f"{WORK}/proj")
     rec = Recording(xcom, run_environment(), lose_after)

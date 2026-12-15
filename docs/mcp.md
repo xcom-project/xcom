@@ -2,7 +2,7 @@
 
 `xcom mcp` lets an agent start an xcom run, poll it and read its result, with no terminal and no session. It speaks the Model Context Protocol over standard input and output, version 2026-07-28. It keeps no state of its own: every call reads or writes the run directory that `docs/spec/events.md` defines. Two `xcom mcp` processes on one state directory give the same answers, and a run outlives the server that started it.
 
-Like `xcom run`, it needs Linux.
+It runs on Linux and macOS. The run tools need Linux, as `xcom run` does; off Linux they check their arguments, then answer that they need Linux (see "Tools").
 
 ## Guidelines used
 
@@ -22,7 +22,7 @@ Like `xcom run`, it needs Linux.
 
 The choice is (a), with start-then-poll tools. Reasons:
 
-- `rmcp` is a fine crate (Apache-2.0, 3.10.0 released 2026-11-12, 32 open issues on its README). `cargo tree` on a probe crate with `rmcp` (no default features, `server` and `transport-io`) shows 60 packages besides the probe, of which 37 (`rmcp` and 36 more, `tokio` among them) are not in xcom's own tree of 82. Measured with `cargo tree -e normal` on a Linux builder. xcom ships one binary that it pushes to workers and checks by hash, so each crate grows what a worker must trust and fetch. The server is a line loop, a router and seven functions that read files; the crate would replace the line loop, the errors and the router, about 430 of the 1,600 lines.
+- `rmcp` is a fine crate (Apache-2.0, 3.10.0 released 2026-11-12, 32 open issues on its README). `cargo tree` on a probe crate with `rmcp` (no default features, `server` and `transport-io`) shows 60 packages besides the probe, of which 37 (`rmcp` and 36 more, `tokio` among them) are not in xcom's own tree of 82. Measured with `cargo tree -e normal` on a Linux builder. xcom ships one binary that it pushes to workers and checks by hash, so each crate grows what a worker must trust and fetch. The server is a line loop, a router and eight functions that read files; the crate would replace the line loop, the errors and the router, about 430 of the 1,600 lines.
 - Whether `rmcp` is stateless by default is not confirmed by any source read here. A hand-written server makes statelessness a fact of the code.
 - The Tasks extension is rejected for now. Without a host that supports it, a run would have no way to be followed. The portable pattern is `run`, then `status` and `events` until the run ends. The cost: no protocol-level task listing and no standard cancel.
 - (d) is rejected: it spawns a process per poll and parses text that was made for people. The server links the same `RunDir` and `RunState` that `xcom top` uses, so the views cannot disagree.
@@ -62,7 +62,7 @@ The cost is a deviation from SEP-2575, which says a request missing `_meta` fiel
 
 ## Tools
 
-Seven tools. Each has an `inputSchema` (`type: object`, `additionalProperties: false`) and an `outputSchema`; the schemas are the output of `tools/list`. A result carries `structuredContent` and the same JSON, compact, as one text block. Tool names and fields use `snake_case`.
+Eight tools. Each has an `inputSchema` (`type: object`, `additionalProperties: false`) and an `outputSchema`; the schemas are the output of `tools/list`. A result carries `structuredContent` and the same JSON, compact, as one text block. Tool names and fields use `snake_case`.
 
 | Tool | Annotations | Does |
 |---|---|---|
@@ -73,6 +73,9 @@ Seven tools. Each has an `inputSchema` (`type: object`, `additionalProperties: f
 | `cancel` | not read-only, destructive, idempotent | Asks a run to stop. |
 | `runs` | read-only, idempotent | The recent runs. |
 | `machines` | read-only, idempotent | The paired devices. |
+| `doctor` | read-only, idempotent | This machine's checks, each failure with its fix. |
+
+The server runs on Linux and macOS. Off Linux, `machines` and `doctor` work, the list still has all eight tools, and `run`, `status`, `events`, `output`, `cancel` and `runs` check their arguments as on Linux (a bad one is -32602), then answer `isError` with a text that says the run tools need Linux and to call `doctor` or run `xcom doctor`.
 
 A host must not trust the annotations (the spec says so). Nothing here relies on them; they are hints for a host's prompt.
 
@@ -131,6 +134,10 @@ Input: `limit` (1 to 50, default 20). Output: `runs`, newest first: `run_id`, `s
 
 No input. Output: `devices`: `name`, `device_id`, `roles` (`worker`, `home`), `paired_via`, `paired_unix`, and `last_seen_address` (`IP:PORT` from the file `seen`, or null). It reads the trust store and `seen`. It makes no key, writes nothing and changes no trust: pairing needs a person at both machines (`docs/spec/security.md`), and no tool over MCP pairs, trusts or removes a device.
 
+### doctor
+
+No input. Output: the object `xcom doctor --json` prints for this machine: `ok`, and `hosts` with one entry, `this machine`, whose `checks` each have `check`, `status` (`pass`, `fail`, `warn`, `skip`), `detail` and `fix` (a string, or null). The checks are `device_key`, `trust_store`, `worker_paired` (a device paired as a worker; a `warn` when none is, since a run then stays at home), `xcom_on_path` (the `xcom` that PATH gives first is this server's binary; another one first fails, none only warns, since the Claude plugin's launcher also looks in `~/.cargo/bin`), and on Linux `bwrap_userns` and `fuse`, which only warn here because a home that places all its work on workers needs neither; off Linux, `platform` says that runs need Linux, as a `warn`. A `warn` can carry a `fix`. A failed check is not a tool failure: the result is not `isError`, and `ok` is false. The troubleshooting guide for each check is `docs/doctor-agent.md`.
+
 ## Errors
 
 | Case | Answer |
@@ -150,7 +157,8 @@ No input. Output: `devices`: `name`, `device_id`, `roles` (`worker`, `home`), `p
 | Guessing a run id | The id was `YYYYMMDDTHHMMSS-` and four hex digits: the time is known, and the pid and clock left under 16 bits. An id is now `YYYYMMDDTHHMMSS-` and 32 hex digits from the system random source (`ring`): 128 bits. The server takes only the long form, and never a prefix. The directory is 0700, so this is a second layer. |
 | A reused pid for `cancel` | See `cancel`. |
 | `run` reads files | It starts xcom, which reads what it reads today. The server adds no file read. Its argument `programs` goes through the CLI's own check. |
-| Pairing or trust changes | None. `machines` is read-only. |
+| Pairing or trust changes | None. `machines` and `doctor` are read-only. |
+| `doctor` runs programs | It looks up `xcom` and `bwrap` on PATH, and `fusermount3` as a worker's mount does (`FUSERMOUNT_PATH`, NixOS's wrapper, then PATH). On Linux it runs one probe, `bwrap --unshare-user --unshare-pid --unshare-net --die-with-parent --ro-bind / / -- XCOM --version`, where XCOM is the server's own binary by its absolute path: nothing from PATH runs inside, the view is read-only, and the probe is stopped after 10 s. It opens `/dev/fuse` and closes it. It reads the device key and the trust store, makes no key, writes nothing, and sends nothing over the network. |
 | A tool that runs commands | `run` is marked destructive and open world. The Claude Code plugin asks before it (`plugins/xcom/`). |
 
 ## Not built
@@ -169,8 +177,13 @@ No input. Output: `devices`: `name`, `device_id`, `roles` (`worker`, `home`), `p
 |---|---|
 | The loop, the framing, the threads | `src/mcp/mod.rs` |
 | Methods, versions, errors | `src/mcp/protocol.rs` |
-| Tool definitions and schemas | `src/mcp/tools.rs` |
+| The tool router, and the needs-Linux answer | `src/mcp/tools.rs` |
+| The run tools' arguments, checked on every platform | `src/mcp/args.rs` |
+| Tool definitions and schemas | `src/mcp/schema.rs` |
 | The run directory, confined | `src/mcp/store.rs` |
+| `status`, `events`, `output`, `runs` | `src/mcp/reads.rs` |
 | `run` and `cancel` | `src/mcp/start.rs`, `src/mcp/cancel.rs` |
+| `machines` | `src/mcp/machines.rs` |
+| `doctor`'s checks | `src/doctor_local.rs` |
 
 The tests are `tests/mcp.rs`, through the real binary, with a loopback worker.

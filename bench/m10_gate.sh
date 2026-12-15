@@ -6,7 +6,7 @@
 # (N=144 units, P=the box's threads, every unit timed). Leaves in OUT_DIR:
 #   idle.json  BOX.WORKLOAD.solo.times  BOX.WORKLOAD.rK.times  BOX.WORKLOAD.rK.json
 # Feed the .times files to bench/m10_ceiling.py. Deletes nothing but the box's
-# own out/ run directories, through scratch-clean.
+# own out/ run directories.
 set -uo pipefail
 [ $# -eq 2 ] || { sed -n 2,3p "$0" >&2; exit 2; }
 box=$1 out=$2
@@ -38,6 +38,6 @@ for wl in sweep gamesim; do
         r "$root/bin/m10_payload.sh $wl $n $slots $label times" >"$out/$box.$wl.r$k.json"
         r "cat $root/out/$label/times.txt" >"$out/$box.$wl.r$k.times"
         cat "$out/$box.$wl.r$k.json"
-        r "scratch-clean $root/out/$label" >/dev/null 2>&1
+        r "rm -rf $root/out/$label" >/dev/null 2>&1
     done
 done

@@ -1,15 +1,15 @@
 //! `run`: `xcom run --detach`, in this server's own binary. It returns the
 //! id once the run directory is written.
 
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
-use serde::Deserialize;
 use serde_json::{json, Value};
 
+use super::args::{Request, RunId};
 use super::error::ToolError;
-use super::store::{RunId, Store};
+use super::store::Store;
 use crate::live::detach::RUN_ENV;
 
 /// How long to wait for `start.json` after `--detach` gave up waiting for
@@ -19,17 +19,7 @@ const RECORD_WAIT: Duration = Duration::from_secs(5);
 /// What xcom said on standard error, at most, in a failure.
 const SAID_AT_MOST: usize = 4000;
 
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct RunArguments {
-    argv: Vec<String>,
-    cwd: Option<String>,
-    workers: Option<String>,
-    programs: Option<Vec<String>>,
-}
-
-pub fn run(arguments: RunArguments) -> Result<Value, ToolError> {
-    let request = check(arguments)?;
+pub fn run(request: Request) -> Result<Value, ToolError> {
     if !request.cwd.as_ref().is_none_or(|cwd| cwd.is_dir()) {
         return Err(ToolError::failed(format!(
             "cwd {} is not a directory on this machine. Give a directory that exists.",
@@ -45,57 +35,6 @@ pub fn run(arguments: RunArguments) -> Result<Value, ToolError> {
         "run_dir": run.path(),
         "command_started": run.command_started(),
     }))
-}
-
-struct Request {
-    argv: Vec<String>,
-    cwd: Option<PathBuf>,
-    workers: String,
-    programs: Vec<String>,
-}
-
-/// The arguments the schema cannot say: no NUL byte anywhere, absolute
-/// paths, and no worker that ssh would read as an option.
-fn check(arguments: RunArguments) -> Result<Request, ToolError> {
-    let workers = arguments.workers.unwrap_or_else(|| "auto".to_string());
-    let programs = arguments.programs.unwrap_or_default();
-    if arguments.argv.is_empty() {
-        return Err(ToolError::invalid_params(
-            "`argv` needs at least the program to run",
-        ));
-    }
-    let every = arguments
-        .argv
-        .iter()
-        .chain(programs.iter())
-        .chain(arguments.cwd.iter())
-        .chain(std::iter::once(&workers));
-    if every.into_iter().any(|text| text.contains('\0')) {
-        return Err(ToolError::invalid_params(
-            "no argument has a NUL byte in it",
-        ));
-    }
-    for path in programs.iter().chain(arguments.cwd.iter()) {
-        if !path.starts_with('/') {
-            return Err(ToolError::invalid_params(format!(
-                "{path:?} is not an absolute path; give its full path"
-            )));
-        }
-    }
-    if let Some(bad) = workers
-        .split(',')
-        .find(|w| w.is_empty() || w.starts_with('-'))
-    {
-        return Err(ToolError::invalid_params(format!(
-            "workers item {bad:?} is empty or starts with `-`; give `auto`, `loopback`, `tls:HOST[:PORT]` or a host name"
-        )));
-    }
-    Ok(Request {
-        argv: arguments.argv,
-        cwd: arguments.cwd.map(PathBuf::from),
-        workers,
-        programs,
-    })
 }
 
 /// Runs `xcom run --detach` and returns the id it printed.

@@ -277,18 +277,18 @@ recover_cut_rounds() {
 }
 
 # prune_attempt DIR: after a round's results are written, its build output goes
-# from both boxes (disks were filling). cleanup removes every
+# from both boxes (disks were filling). It removes every
 # cargo target under DIR, then each arm's moved tree; the arm's *.log files move
 # to DIR/ARM.logs first, so only results stay (json, jsonl, logs, md).
 read -r -d '' prune_loop <<'EOP'
 dir=$1
-scratch-clean --targets-under "$dir" >/dev/null
+find "$dir" -type d -name target -prune -exec rm -rf {} +
 for arm in one split pool interrupted; do
     [ -d "$dir/$arm" ] || continue
     if ls "$dir/$arm"/*.log >/dev/null 2>&1; then
         mkdir -p "$dir/$arm.logs" && mv "$dir/$arm"/*.log "$dir/$arm.logs/"
     fi
-    scratch-clean "$dir/$arm" >/dev/null
+    rm -rf "$dir/$arm"
 done
 echo "$(du -sk "$dir" | cut -f1)"
 EOP

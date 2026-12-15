@@ -71,7 +71,7 @@ singles_phase() {
     done
     for p in ${pids[@]+"${pids[@]}"}; do wait "$p"; done
     for b in "${solo[@]}"; do
-        box "$b" "scratch-clean $(root_of "$b")/out/$(label "one-$b")" >/dev/null 2>&1
+        box "$b" "rm -rf $(root_of "$b")/out/$(label "one-$b")" >/dev/null 2>&1
     done
     log "one-box arms: $(for b in "${solo[@]}"; do cut -c1-90 "$out/r$k.one-$b.json" | tr -d '\n'; echo -n ' | '; done)"
 }
@@ -90,10 +90,10 @@ pool_arm() { # pool_arm SERIES
     nap 1
     for w in $S_WORKERS; do
         box "$w" "cat $(root_of "$w")/out/$lab.samples" >"$out/r$k.$s.$w.samples"
-        box "$w" "scratch-clean $(root_of "$w")/out/$lab.samples $(root_of "$w")/out/$lab.stop" >/dev/null 2>&1
+        box "$w" "rm -rf $(root_of "$w")/out/$lab.samples $(root_of "$w")/out/$lab.stop" >/dev/null 2>&1
     done
     box workstation-a "cat $root/out/$lab/xcom.jsonl" >"$out/r$k.$s.xcom.jsonl"
-    box workstation-a "scratch-clean $root/out/$lab" >/dev/null 2>&1
+    box workstation-a "rm -rf $root/out/$lab" >/dev/null 2>&1
     log "$s $(cut -c1-120 "$f" | tr -d '\n')"
 }
 
