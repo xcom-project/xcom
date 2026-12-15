@@ -2,7 +2,7 @@
 # The package is xcom-cli; the library and the program it installs are both
 # named xcom, so `cargo install xcom-cli` gives a binary called `xcom`.
 name = "xcom-cli"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2021"
 description = "Place compile processes on other machines at exec time"
 license = "MIT OR Apache-2.0"
@@ -42,7 +42,7 @@ rustls = { version = "0.23.46", default-features = false, features = ["ring", "s
 ring = "0.17"
 rustix = { version = "1.1", features = ["event", "fs", "net", "pipe", "process", "stdio", "system"] }
 serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+serde_json = "1.0.157"
 # The binary pushed to a worker is cached and checked by its sha256.
 sha2 = "0.10"
 xcom-proto = { version = "0.1.0", path = "crates/xcom-proto", features = ["serde"] }
