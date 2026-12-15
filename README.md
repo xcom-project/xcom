@@ -255,13 +255,19 @@ design, the errors and the security rules are in `docs/mcp.md`. `xcom mcp`
 also runs on macOS, where `machines` and `doctor` work and the run tools say
 they need Linux, as `xcom run` does.
 
-Claude Code, with the plugin (a skill that says when xcom fits and how to read
-a run, the server, and a prompt before `run` starts a command):
+The Claude plugin (a skill that says when xcom fits and how to read a run, the
+server, and a prompt before `run` starts a command) installs from this
+repository, which is its marketplace. In Claude Code:
 
 ```
 /plugin marketplace add xcom-project/xcom
 /plugin install xcom@xcom
 ```
+
+In Claude Desktop: Plugins, Add, Add marketplace, Add from a repository,
+`xcom-project/xcom`, Sync, then Add to this computer on xcom. The tools work in
+Cowork and the Code tab. Install `xcom` first; `plugins/xcom/README.md` has
+the details and what to do when the tools do not appear.
 
 Or only the server, in Claude Code (checked with `claude mcp add --help`):
 

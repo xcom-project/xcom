@@ -22,19 +22,32 @@ answer that they need Linux. There is no Windows build.
 
 ## Install the plugin
 
-**Claude Code** (terminal, IDE, or the desktop app's Code tab): run
-`/plugin directory` and install xcom from the directory (Claude Code 2.1.287 or
-later), or add this repository as a marketplace:
+This repository is the plugin's marketplace. xcom is not in Anthropic's plugin
+directory: the directory takes plugins that run local programs only from
+verified organisations.
+
+**Claude Code** (terminal or IDE):
 
 ```
 /plugin marketplace add xcom-project/xcom
 /plugin install xcom@xcom
 ```
 
-**Claude Desktop**: open the plugins page (Customize, then Plugins), find xcom in the directory
-and install it. The tools work in Cowork and in the Code tab, where the app
-starts the plugin's server on your computer. Plain chat loads only the skill,
-because chat does not start local servers.
+**Claude Desktop**:
+
+1. Open Plugins, then Add, then Add marketplace, then Add from a repository.
+2. Enter `xcom-project/xcom` and select Sync.
+3. Select Add to this computer on xcom, and confirm the warning that the plugin
+   can run code on this computer.
+
+Desktop installs through Claude Code's plugin manager, so the plugin is then
+also in Claude Code on the same computer. The tools work in Cowork and in the
+Code tab, where the app starts the plugin's server on your computer. Plain
+chat loads only the skill, because chat does not start local servers.
+
+To update, refresh the marketplace (`/plugin marketplace update xcom` in Claude
+Code, or Check for updates under Manage marketplaces in Desktop). To remove it,
+use `/plugin uninstall xcom@xcom` or the plugin's Remove menu.
 
 ## What the plugin contains
 
